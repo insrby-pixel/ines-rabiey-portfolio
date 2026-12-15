@@ -16,8 +16,8 @@ const TRACK_COLOR = { games: "#6b4a86", ux: "#256072", marketing: "#a8432c" };
 const NEW_TAB = 'target="_blank" rel="noreferrer"';
 
 const ALT = {
-  en: "A stylized 3D desk: a gold name plate that reads Ines Rabiey, UX, Game and Marketing, next to a monitor, a purple handheld console and a phone. On the wall, an envelope marked Email, a LinkedIn polaroid, a shelf with books and a framed diploma, and sticky notes.",
-  fr: "Un bureau 3D stylisé : une plaque dorée où l’on lit Ines Rabiey, UX, jeux et marketing, à côté d’un écran, d’une console portable violette et d’un téléphone. Au mur, une enveloppe marquée Courriel, un polaroïd LinkedIn, une étagère avec des livres et un diplôme encadré, et des papillons adhésifs.",
+  en: "A stylized 3D desk: a gold name plate that reads Ines Rabiey, Games, UX Design and Marketing, next to a monitor, a purple handheld console and a phone. On the wall, an envelope marked Email, a LinkedIn polaroid, a shelf with books and a framed diploma, and sticky notes.",
+  fr: "Un bureau 3D stylisé : une plaque dorée où l’on lit Ines Rabiey, jeux, design UX et marketing, à côté d’un écran, d’une console portable violette et d’un téléphone. Au mur, une enveloppe marquée Courriel, un polaroïd LinkedIn, une étagère avec des livres et un diplôme encadré, et des papillons adhésifs.",
 };
 const ENLARGE = { en: "Enlarge the picture", fr: "Agrandir l’image" };
 const CLOSE = { en: "Close the picture", fr: "Fermer l’image" };
