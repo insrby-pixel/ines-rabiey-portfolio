@@ -1,0 +1,460 @@
+/* The desk: a still picture, the 3D canvas on top of it, and invisible buttons over each object.
+   --a, --w and --h keep the scene at its own proportions and make sure every object stays on screen.
+   --cx0, --cy0, --cw and --ch say which part of the picture holds the objects. build.mjs sets them. */
+.stage {
+  --a: 1.84;
+  --h: max(100svh, 100vw/var(--a), min((100svh - 146px) / var(--ch), 96vw/(var(--cw) * var(--a))));
+  --w: calc(var(--h) * var(--a));
+  position: relative;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  background: #b39a6c;
+  isolation: isolate;
+}
+.cam {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: min(0px, max(100vw - var(--w), 50vw - var(--w) * (var(--cx0) + var(--cw) / 2)));
+  top: min(0px, max(100svh - var(--h), 54px + (100svh - 146px - var(--h) * var(--ch))/2 - var(--h) * var(--cy0)));
+  transform-origin: 0 0;
+  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.cam img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#c3 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.live #c3 {
+  opacity: 1;
+}
+.live .cam img {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 7px clamp(12px, 2vw, 24px);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.nav > * {
+  pointer-events: auto;
+}
+.nav a,
+.nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav a:hover,
+.nav button:hover {
+  background: #fbf5e680;
+}
+.nav .cta,
+.nav .cta:hover {
+  background: #fbf5e6e6;
+  color: #2b2a1f;
+}
+
+.spot {
+  position: absolute;
+  left: var(--dx);
+  top: var(--dy);
+  width: var(--dw);
+  height: var(--dh);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2b2a1f;
+  text-decoration: none;
+  outline: 0;
+  font-size: 1rem;
+  z-index: 2;
+  cursor: pointer;
+}
+.spot b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border-radius: 50%;
+  background: #fff6d8;
+  border: 4px solid #a8432c;
+  transition: opacity 0.2s;
+}
+.spot b::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: #fff6d8;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ping 2.8s infinite;
+}
+.spot:nth-of-type(2n) b::after {
+  animation-delay: 0.8s;
+}
+.spot:nth-of-type(3n) b::after {
+  animation-delay: 1.6s;
+}
+[id^="spot-note"] b {
+  display: none;
+}
+#spot-games b {
+  left: 53%;
+  top: 56%;
+}
+.stage:has(#spot-games:hover) .tag,
+.stage:has(#spot-games:focus-visible) .tag {
+  opacity: 0.12;
+}
+#spot-ux b {
+  left: 50%;
+  top: 60%;
+}
+#spot-marketing b {
+  top: 40%;
+}
+#spot-books b {
+  left: 60%;
+  top: 99%;
+}
+#spot-letter b {
+  left: 93%;
+  top: 92%;
+}
+#spot-invite b {
+  left: 88%;
+  top: 88%;
+}
+#spot-resume b {
+  left: 8%;
+  top: 10%;
+}
+@keyframes ping {
+  0%,
+  45% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(3.1);
+  }
+}
+.spot span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translate(-50%, -8px);
+  display: grid;
+  text-align: center;
+  padding: 10px 22px 11px;
+  border-radius: 18px;
+  background: #fbf5e6;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px -12px #2a1608;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s,
+    transform 0.25s;
+  z-index: 5;
+}
+.spot span i {
+  font: 400 1.05rem/1.15 var(--serif);
+  color: #a8432c;
+}
+#spot-games,
+#spot-ux {
+  z-index: 1;
+}
+.spot:hover,
+.spot:focus-visible {
+  z-index: 4 !important;
+}
+.spot:hover span,
+.spot:focus-visible span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.spot:hover b,
+.spot:focus-visible b {
+  opacity: 0;
+}
+.spot:focus-visible span {
+  outline: 3px solid #2b2a1f;
+  outline-offset: 2px;
+}
+#spot-resume span {
+  left: auto;
+  right: 0;
+  transform: translate(0, -8px);
+}
+#spot-resume:hover span,
+#spot-resume:focus-visible span {
+  transform: none;
+}
+#spot-games span,
+#spot-marketing span {
+  top: calc(100% + 2px);
+}
+/* the note that switches language: its label only shows while the pointer is around the sticky notes */
+.spot.sw > span {
+  display: none;
+}
+.spot.sw em {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  transform: translateX(-50%) translateY(-6px);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 5px 13px 6px;
+  border-radius: 99px;
+  background: #fbf5e6;
+  color: #a8432c;
+  font:
+    600 0.86rem/1.15 Geist,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px -8px #2a1608;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    background 0.2s,
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.near .spot.sw em,
+.spot.sw:focus-visible em {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.spot.sw em i {
+  font-style: normal;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.25s,
+    opacity 0.2s,
+    margin 0.25s;
+}
+.spot.sw:hover em,
+.spot.sw:focus-visible em {
+  background: #a8432c;
+  color: #fff;
+  transform: translateX(-50%) translateY(8px) scale(1.12);
+}
+.spot.sw:hover em i,
+.spot.sw:focus-visible em i {
+  max-width: 1.4em;
+  opacity: 1;
+  margin-left: 6px;
+}
+#spot-note1.sw em {
+  left: 2px;
+  transform: translateY(-6px);
+  transform-origin: 0 0;
+}
+.near #spot-note1.sw em {
+  transform: none;
+}
+#spot-note1.sw:hover em,
+#spot-note1.sw:focus-visible em {
+  transform: translateY(8px) scale(1.08);
+}
+/* the other notes' own labels sit one line lower, so both can show */
+[id^="spot-note"]:not(.sw) span {
+  top: calc(100% + 42px);
+}
+/* first visit only */
+#hello {
+  text-wrap: balance;
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, calc(-100% - 12px));
+  width: max-content;
+  max-width: min(27vw, 460px);
+  text-align: center;
+  font: 400 clamp(1.1rem, 1.55vw, 1.6rem)/1.2 var(--serif);
+  color: #33230f;
+  opacity: 0;
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+#hello.on {
+  opacity: 1;
+}
+#hello .to {
+  display: none;
+}
+@media (hover: none) {
+  #hello .pt {
+    display: none;
+  }
+  #hello .to {
+    display: inline;
+  }
+}
+.zoomed #hello {
+  opacity: 0;
+  transition: none;
+}
+.hint .spot b {
+  transform: scale(1.5);
+}
+.hint .spot span {
+  opacity: 0 !important;
+}
+.zoomed .spot b::after,
+.inworld .spot b::after {
+  animation: none;
+}
+.tag {
+  position: absolute;
+  z-index: 3;
+  left: clamp(16px, 2.4vw, 34px);
+  bottom: clamp(10px, 2svh, 18px);
+  color: #fdf1d6;
+  transition: opacity 0.3s;
+}
+h1 {
+  font-size: clamp(1.26rem, min(1.932vw, 3.528svh), 1.848rem);
+}
+h1 em {
+  font-style: normal;
+  display: inline-block;
+  margin: 0 0.06em;
+  transform: rotate(-2deg);
+  color: #a8432c;
+  -webkit-text-stroke: 0.22em #fbf5e6;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 3px #3a1e0a88);
+}
+.tag p {
+  font-size: 0.9rem;
+  margin-top: 5px;
+  color: #f6e3bd;
+}
+.tag p i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a5d39a;
+  margin: 0 7px 1px 14px;
+}
+
+.skip {
+  position: absolute;
+  z-index: 3;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(10px, 2svh, 18px);
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  color: #fdf1d6;
+  border: 1.5px solid #fdf1d6a0;
+  background: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition:
+    opacity 0.3s,
+    background 0.2s;
+}
+.skip:hover {
+  background: #fdf1d6;
+  color: #2b2a1f;
+}
+#ask {
+  position: fixed;
+  z-index: 7;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 130%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 10px 24px;
+  border-radius: 99px;
+  background: #fbf5e6;
+  color: #2b2a1f;
+  font-weight: 500;
+  box-shadow: 0 18px 40px -14px #2a1608;
+  visibility: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s 0.4s;
+  white-space: nowrap;
+}
+#ask.on {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+#ask p {
+  margin-right: 8px;
+}
+#ask button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--c);
+  color: #fff;
+  font-weight: 600;
+}
+.zoomed .nav,
+.zoomed .tag,
+.zoomed .skip,
+.zoomed .spot {
+  opacity: 0;
+  pointer-events: none;
+}
+.zoomed #scene {
+  pointer-events: none;
+}
+.zoomed #ask {
+  display: none;
+}
+.nav .src svg {
+  flex: none;
+}

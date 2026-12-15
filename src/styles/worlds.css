@@ -1,0 +1,322 @@
+/* A "world" is what opens when you click the console, the computer or the phone.
+   The 3D fills the screen; the text sits around it in three blocks. */
+#world {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  color: #fdf1d6;
+  opacity: 0;
+  transition: opacity 0.35s 0.3s;
+}
+#world.on {
+  opacity: 1;
+}
+#world.off {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#world.solo,
+#world.bk {
+  background: var(--bg) radial-gradient(circle at 50% 48%, #fff3d017 0 25vw, #fff3d00d 25vw 33vw, transparent 33vw);
+}
+.inworld {
+  overflow: hidden;
+}
+.inworld .stage {
+  z-index: 10;
+}
+#ws {
+  position: absolute;
+  inset: 0;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  outline: 0;
+  touch-action: pan-y;
+}
+#ws::-webkit-scrollbar {
+  display: none;
+}
+#ws div {
+  height: 90%;
+}
+#ws div:last-child {
+  height: 100%;
+}
+.wt {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px clamp(12px, 2vw, 26px);
+  pointer-events: none;
+}
+.wt > * {
+  pointer-events: auto;
+}
+.wt .back {
+  margin-right: auto;
+}
+.ic {
+  display: grid;
+  justify-items: center;
+  min-width: 68px;
+  min-height: 44px;
+  padding: 0 6px 4px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.ic img {
+  width: 50px;
+  height: 50px;
+  display: block;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ic:hover img {
+  transform: translateY(-4px) rotate(-5deg) scale(1.1);
+}
+.ic:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#wl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+#wl path {
+  fill: none;
+  stroke: #fdf1d6;
+  stroke-width: 1.75;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s;
+}
+#wl circle {
+  fill: #fdf1d6;
+  transition: r 0.3s;
+}
+#wl.hide path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+#wl.hide circle {
+  r: 0;
+  transition: none;
+}
+.wset {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(1 - 1.8 * var(--ex, 0));
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.incase .wset {
+  transform: translateY(-70%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.55s cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 0.35s,
+    visibility 0s 0.5s;
+}
+.incase #wl {
+  opacity: 0;
+}
+.wc,
+.wc article {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wc article {
+  animation: rise 0.55s 0.15s both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.co {
+  position: absolute;
+  width: clamp(190px, 19vw, 280px);
+}
+.co h4 {
+  font:
+    600 0.95rem/1.2 Geist,
+    system-ui,
+    sans-serif;
+  color: #f5cf8a;
+  margin-bottom: 12px;
+}
+.co p {
+  font-size: 1.03rem;
+  line-height: 1.45;
+}
+.co .num {
+  font: 400 clamp(2.184rem, 3.864vw, 3.696rem)/0.95 var(--serif);
+  letter-spacing: -0.01em;
+}
+.c0 {
+  left: clamp(20px, 5vw, 90px);
+  top: 28%;
+}
+.c1 {
+  right: clamp(24px, 5vw, 90px);
+  top: 30%;
+}
+.c2 {
+  left: clamp(20px, 5vw, 90px);
+  bottom: 19%;
+}
+.wc h3 {
+  position: absolute;
+  left: 50%;
+  top: clamp(16px, 3.2svh, 28px);
+  transform: translateX(-50%);
+  font-size: clamp(1.428rem, 2.184vw, 1.932rem);
+  white-space: nowrap;
+}
+.wc article:not(.intro) h3 {
+  max-width: 22vw;
+  white-space: normal;
+  text-wrap: balance;
+  left: clamp(20px, 5vw, 90px);
+  top: 12%;
+  transform: none;
+  font-size: clamp(1.596rem, 2.436vw, 2.268rem);
+}
+.wc {
+  --gb: max(19%, 124px);
+}
+.ck {
+  flex: none;
+  margin: -3px -4px -3px 2px;
+}
+.wc .go {
+  position: absolute;
+  right: clamp(24px, 5vw, 90px);
+  bottom: var(--gb);
+  pointer-events: auto;
+}
+.ctb {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fdf1d6;
+  pointer-events: auto;
+  border-radius: 22px;
+  opacity: 0;
+  animation: rise2 0.4s 0.75s forwards;
+}
+@keyframes rise2 {
+  to {
+    opacity: 1;
+  }
+}
+.ctb span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  width: max-content;
+  max-width: clamp(120px, 13vw, 240px);
+  text-align: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.ctb:hover span,
+.ctb:focus-visible span {
+  background: #fdf1d6;
+  color: #2b2a1f;
+}
+.ctb:focus-visible {
+  outline: 3px solid #fdf1d6;
+  outline-offset: 6px;
+}
+.wn button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #fdf1d6;
+  font-weight: 500;
+  font-size: 0.93rem;
+  white-space: nowrap;
+}
+.wn button:hover {
+  background: #fdf1d64d;
+}
+.wn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 2.2svh, 20px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 99px;
+  background: #1c140cd0;
+  pointer-events: auto;
+  max-width: calc(100vw - 24px);
+}
+.wn [aria-current] {
+  background: #fdf1d6 !important;
+  color: #2b2a1f;
+  font-weight: 600;
+}
+.wn .ar {
+  padding: 0;
+  width: 44px;
+  flex: none;
+  font-size: 1.1rem;
+}
+.wset[data-at="0"][data-track="games"] .wn {
+  display: none;
+}
+.more {
+  position: absolute;
+  right: clamp(24px, 5vw, 90px);
+  bottom: calc(max(19%, 124px) - 42px);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.last .more {
+  opacity: 0.95;
+}
+.more i {
+  display: inline-block;
+  font-style: normal;
+  animation: bob 1.5s infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.incase .more {
+  opacity: 0;
+}

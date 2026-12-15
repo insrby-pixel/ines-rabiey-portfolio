@@ -1,0 +1,271 @@
+/* The freelance book. It is CSS 3D, not WebGL, so the form inside stays a real form. */
+#w-books {
+  pointer-events: none;
+}
+.bt {
+  position: absolute;
+  left: 50%;
+  top: clamp(14px, 3svh, 26px);
+  transform: translateX(-50%);
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  white-space: nowrap;
+}
+.sv li {
+  position: absolute;
+  width: clamp(170px, 17.5vw, 270px);
+}
+.sv li::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f5cf8a;
+  margin-bottom: 10px;
+}
+.sv h4 {
+  font: 400 clamp(1.26rem, 1.764vw, 1.764rem)/1.05 var(--serif);
+  margin-bottom: 8px;
+}
+.bk .more {
+  bottom: 8px;
+}
+.sv p {
+  font-size: clamp(0.98rem, 1.12vw, 1.2rem);
+  line-height: 1.42;
+  color: #fdf1d6e6;
+}
+.sv li:nth-child(1) {
+  left: clamp(20px, 4.6vw, 110px);
+  top: 24%;
+}
+.sv li:nth-child(2) {
+  left: clamp(20px, 4.6vw, 110px);
+  top: 56%;
+}
+.sv li:nth-child(3) {
+  right: clamp(20px, 4.6vw, 110px);
+  top: 24%;
+}
+.sv li:nth-child(4) {
+  right: clamp(20px, 4.6vw, 110px);
+  top: 56%;
+}
+.pr {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(34px, 5.4svh, 52px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: 500;
+  color: #f5cf8a;
+}
+#book {
+  --pw: min(27vw, (100svh - 176px) * 0.78, 440px);
+  --ph: calc(var(--pw)/0.78);
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 2px);
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) * -1);
+  perspective: 2200px;
+  transform: translateX(calc(-25% * var(--cl, 0))) scale(calc(1 - 0.45 * var(--ex, 0)));
+  color: #2b2a1f;
+  font-size: max(13px, calc(var(--pw) * 0.0375));
+  line-height: 1.35;
+  pointer-events: auto;
+}
+.leaf {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+.pg {
+  position: absolute;
+  inset: 0;
+  padding: 8% 8.5% 6.5%;
+  background: #fbf3df linear-gradient(90deg, #5a3a1e30, transparent 7%);
+  border-radius: 2px 8px 8px 2px;
+  box-shadow:
+    0 0 0 8px #5f7a3c,
+    0 34px 50px -22px #1a1608cc;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.sv,
+.pr,
+.bt {
+  opacity: calc(1 - 1.6 * var(--cl, 0));
+}
+.base {
+  opacity: calc((1 - var(--cl, 0)) * 40);
+}
+.shut .pg.cover {
+  cursor: pointer;
+}
+.turn1 {
+  transform: rotateY(calc(-180deg * (1 - var(--cl, 0))));
+}
+.turn1 #pgl {
+  transform: rotateY(180deg);
+  background: #fbf3df linear-gradient(270deg, #5a3a1e30, transparent 7%);
+  border-radius: 8px 2px 2px 8px;
+}
+.bk.on .turn1 {
+  animation: open 0.9s 0.05s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+@keyframes open {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+.pg.cover {
+  background: #7d9455;
+  color: #fbf3df;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.pg.cover {
+  background:
+    linear-gradient(90deg, #00000030, transparent 9%),
+    linear-gradient(transparent 10%, #b5713f 10% 13%, transparent 13% 87%, #b5713f 87% 90%, transparent 90%), #7d9455;
+}
+.pg.cover h2 {
+  font-size: 3.864em;
+}
+.pg.cover p {
+  font-size: 1.25em;
+}
+.pg h3 {
+  font-size: 1.974em;
+  line-height: 1;
+  color: #4a6428;
+}
+.st {
+  display: grid;
+  gap: 0.75em;
+  counter-reset: s;
+}
+.st li {
+  counter-increment: s;
+  position: relative;
+  padding-left: 2.5em;
+  display: grid;
+}
+.st li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: 0.02em;
+  font: 400 2.268em/0.85 var(--serif);
+  color: #d99a36;
+}
+.st b {
+  font-weight: 600;
+  font-size: 1.08em;
+}
+.st span {
+  color: #5c5645;
+}
+.ways {
+  margin-top: auto;
+  display: grid;
+  gap: 0.6em;
+  justify-items: start;
+}
+.pg .pill {
+  min-height: 40px;
+  padding: 0 0.95em;
+  font-size: 0.97em;
+}
+#ask-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  min-height: 0;
+}
+#ask-form label {
+  display: grid;
+  gap: 0.2em;
+  font-weight: 500;
+  font-size: 0.95em;
+}
+#ask-form .gr {
+  flex: 1;
+  grid-template-rows: auto 1fr;
+  min-height: 74px;
+}
+#ask-form input,
+#ask-form select,
+#ask-form textarea {
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  min-height: 38px;
+  padding: 0.4em 0.7em;
+  border: 1.5px solid #2b2a1f40;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #2b2a1f;
+  resize: none;
+}
+#ask-form :focus {
+  outline: 0;
+  border-color: #4a6428;
+  box-shadow: 0 0 0 3px #4a642833;
+}
+#ask-form .go {
+  background: #4a6428;
+  color: #fbf3df;
+  min-height: 46px;
+  font-size: 1.05em;
+}
+#ask-form small {
+  color: #5c5645;
+  text-align: center;
+}
+#toast {
+  visibility: hidden;
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 160%);
+  padding: 14px 24px;
+  border-radius: 99px;
+  background: #2b2a1f;
+  color: #fbf5e6;
+  font-weight: 500;
+  transition: transform 0.3s;
+  max-width: calc(100vw - 24px);
+}
+#toast.on {
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.me {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A field people never see. Bots fill it in, and that gives them away. */
+.trap {
+  position: absolute;
+  left: -9999px;
+}

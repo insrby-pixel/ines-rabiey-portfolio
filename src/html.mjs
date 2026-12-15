@@ -1,0 +1,259 @@
+// Turns the text in content/ into the HTML of the page. All of it is in the page from the start,
+// so search engines, screen readers and people without 3D get everything.
+
+export const EMAIL = "inesrabiey@yahoo.com";
+export const REPOSITORY = "https://github.com/insrby-pixel/ines-rabiey-portfolio";
+const LINKEDIN = "https://www.linkedin.com/in/irbey/";
+const CALENDAR = "https://cal.com/inesrabiey/30min";
+const PLATFORMS = {
+  Contra: "https://contra.com/ines_rabiey_23m7b1yj",
+  Upwork: "https://www.upwork.com/freelancers/~013666163f96608640",
+  Fiverr: "https://www.fiverr.com/insrby",
+};
+const RESUME = { en: "Ines_Rabiey_Resume_Game_Design.pdf", fr: "Ines_Rabiey_CV_Conception_de_jeux.pdf" };
+const TRACKS = ["games", "ux", "marketing"];
+const TRACK_COLOR = { games: "#6b4a86", ux: "#256072", marketing: "#a8432c" };
+const NEW_TAB = 'target="_blank" rel="noreferrer"';
+
+const ALT = {
+  en: "A stylized 3D desk: a gold name plate that reads Ines Rabiey, UX, Game and Marketing, next to a monitor, a purple handheld console and a phone. On the wall, an envelope marked Email, a LinkedIn polaroid, a shelf with books and a framed diploma, and sticky notes.",
+  fr: "Un bureau 3D stylisé : une plaque dorée où l’on lit Ines Rabiey, UX, jeux et marketing, à côté d’un écran, d’une console portable violette et d’un téléphone. Au mur, une enveloppe marquée Courriel, un polaroïd LinkedIn, une étagère avec des livres et un diplôme encadré, et des papillons adhésifs.",
+};
+const ENLARGE = { en: "Enlarge the picture", fr: "Agrandir l’image" };
+const CLOSE = { en: "Close the picture", fr: "Fermer l’image" };
+const SOURCE = { en: ["Code", "Source code of this site, on GitHub"], fr: ["Code", "Code source de ce site, sur GitHub"] };
+// On the live site the form sends the request itself, so the button and the note say something else.
+const LIVE_FORM = {
+  en: { send: "Send request", note: "Goes straight to my inbox. Nothing is shared.", done: "Request sent. Thank you!" },
+  fr: { send: "Envoyer la demande", note: "Directement dans ma boîte de réception. Rien n’est partagé.", done: "Demande envoyée. Merci!" },
+};
+// What the server calls the services in the book, in the same order, plus "not sure yet".
+const SERVICE_NAMES = ["UX design and research", "Game design", "Marketing and launch strategy", "Narrative design", "Not sure yet"];
+
+// French puts a space before % : ; and », and inside big numbers. These must never break onto a new line.
+const keepTogether = (s) =>
+  s
+    .replace(/ (%|\$|:|»|;)/g, "\u00a0$1")
+    .replace(/(\d) (?=\d{3}\b|k\b)/g, "$1\u00a0")
+    .replace(/(\d) h\b/g, "$1\u00a0h")
+    .replace(/« /g, "«\u00a0");
+const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const t = (s) => escape(keepTogether(s));
+const list = (items, draw) => items.map(draw).join("\n");
+
+// A mouse click, not an arrow: the button opens something, it does not scroll.
+const CLICK_ICON = `<svg class="ck" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.2 9.2l3.9 11.2 2.2-4.9 4.9-2.2z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 3v3M3 8.4h3M4.6 4.6l2.1 2.1M12.3 4.6l-1.6 1.9M4.6 12.3l1.9-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const CODE_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.5 6.5L3 12l5.5 5.5M15.5 6.5L21 12l-5.5 5.5M13.6 4.5l-3.2 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Invisible buttons over the objects. Their place comes from the 3D scene itself (tools/stills.mjs measures it).
+function spot({ key, label, line, positions, tag = "button", attributes = 'type="button"', badge = "" }) {
+  const style = [];
+  for (const [letter, view] of [
+    ["d", positions.desktop[key]],
+    ["m", positions.mobile[key]],
+  ]) {
+    view?.forEach((value, i) => style.push(`--${letter}${"xywh"[i]}:${value}%`));
+  }
+  const classes = ["spot", badge && "sw", !positions.mobile[key] && "nomob"].filter(Boolean).join(" ");
+  return `<${tag} class="${classes}" id="spot-${key}" data-k="${key}" style="${style.join(";")}" ${attributes}><b aria-hidden="true"></b>${badge}<span>${t(label)}<i>${t(line)}</i></span></${tag}>`;
+}
+
+function spots(c, lang, positions, links) {
+  const o = c.objects;
+  const make = (key, tag, attributes) => spot({ key, ...o[key], positions, tag, attributes });
+  const badge = `<em>${t(c.ui.swL)} <i aria-hidden="true">→</i></em>`;
+  const other = lang === "en" ? 1 : 0; // the note that switches language
+  const note = (i, tag, attributes) =>
+    spot({
+      key: `note${i + 1}`,
+      label: c.notes[i].label,
+      line: c.notes[i].line,
+      positions,
+      tag,
+      attributes,
+      badge: i === other ? badge : "",
+    });
+  return [
+    make("games"),
+    make("ux"),
+    make("marketing"),
+    make("books"),
+    make("letter", "a", `href="mailto:${EMAIL}" data-mail`),
+    make("invite", "a", `href="${LINKEDIN}" ${NEW_TAB}`),
+    make("resume", "a", `href="${links.resume}" ${NEW_TAB}`),
+    note(0, "a", `href="${links.en}" hreflang="en"`),
+    note(1, "a", `href="${links.fr}" hreflang="fr"`),
+    note(2, "a", `href="mailto:${EMAIL}?subject=${encodeURIComponent(c.notes[2].label)}" data-mail`),
+    note(3, "button", 'type="button" data-go="books"'),
+  ].join("\n");
+}
+
+function projectText(c, track, project, i) {
+  const { ui } = c;
+  return `<article data-i="${i + 1}" hidden>
+<h3>${t(project.name)}</h3>
+<div class="co c0"><h4>${t(ui.a)}</h4><p>${t(project.challenge)}</p></div>
+<div class="co c1"><h4>${t(ui.b)}</h4><p>${t(project.whatIDid)}</p></div>
+<div class="co c2"><h4>${t(ui.c)}</h4><p class="num">${t(project.result.value)}</p><p>${t(project.result.label)}</p></div>
+<button class="go" type="button" data-case="${i + 1}">${t(ui.read)} ${CLICK_ICON}</button>
+</article>`;
+}
+
+function caseStudy(c, track, project, i, pictures, assets) {
+  const lang = c.lang.slice(0, 2);
+  const { ui } = c;
+  const s = project.caseStudy;
+  const id = `${track}-${i + 1}`;
+  const files = pictures.caseStudies[track][project.slug];
+  const facts = [
+    [ui.role, s.role],
+    [ui.team, s.team],
+    [ui.where, s.where],
+    [ui.when, s.platform],
+  ];
+  return `<article class="case" id="case-${id}" data-k="${track}" aria-labelledby="title-${id}" tabindex="-1" hidden><div class="cin">
+<header><p class="kick">${t(project.name)}</p><h2 id="title-${id}">${t(s.title)}</h2><dl>${facts.map(([name, value]) => `<div><dt>${t(name)}</dt><dd>${t(value)}</dd></div>`).join("")}</dl></header>
+<div class="shots n${files.length}">${files.map((file) => `<button type="button" data-zoom aria-label="${t(ENLARGE[lang])}: ${t(project.name)}"><img data-src="${assets}images/${file}.webp" alt=""${pictures.showWhole.includes(file) ? ' class="whole"' : ""}></button>`).join("")}</div>
+<ul class="stats s${s.numbers.length}">${s.numbers.map((n) => `<li><strong>${t(n.value)}</strong><span>${t(n.label)}</span></li>`).join("")}</ul>
+<section class="why"><h3>${t(ui.problem)}</h3><p>${t(s.problem)}</p><h3>${t(ui.goal)}</h3><p>${t(s.goal)}</p></section>
+<section class="did"><h3>${t(ui.did)}</h3><ol>${s.steps.map((step) => `<li><h4>${t(step.title)}</h4><p>${t(step.text)}</p></li>`).join("")}</ol></section>
+<section class="res"><h3>${t(ui.outcome)}</h3><p>${t(s.outcome)}</p></section>
+<footer><ul class="chips" aria-label="${t(ui.skills)}">${s.skills.map((skill) => `<li>${t(skill)}</li>`).join("")}</ul>${s.links.map((link) => `<a class="pill" href="${link.url}" ${NEW_TAB}>${t(link.text)} <span aria-hidden="true">↗</span></a>`).join("")}</footer>
+</div></article>`;
+}
+
+function worldLayer(c, track, pictures, assets) {
+  const projects = c.projects[track];
+  const cartridges =
+    track !== "games"
+      ? ""
+      : list(
+          projects,
+          (p, i) =>
+            `<button class="ctb" type="button" data-n="${i + 1}" aria-label="${t(p.name)}. ${t(p.caseStudy.title)}"><span>${t(p.name)}</span></button>`,
+        );
+  return `<div class="wset" id="w-${track}" data-track="${track}" hidden>
+<div class="wc"><article class="intro" data-i="0"><h3>${t(c.objects[track].line)}</h3>${cartridges}</article>
+${list(projects, (p, i) => projectText(c, track, p, i))}</div>
+<nav class="wn" aria-label="${t(c.objects[track].label)}"><button type="button" class="ar" data-d="-1" aria-label="${t(c.ui.prev)}">←</button>${projects.map((p, i) => `<button type="button" data-n="${i + 1}">${t(p.name)}</button>`).join("")}<button type="button" class="ar" data-d="1" aria-label="${t(c.ui.next)}">→</button></nav>
+</div>
+${list(projects, (p, i) => caseStudy(c, track, p, i, pictures, assets))}`;
+}
+
+function freelanceBook(c, lang, live) {
+  const b = c.book;
+  const f = { ...b.form, ...(live ? LIVE_FORM[lang] : {}) };
+  const options = [...b.services.map((s) => s.name), f.unsure]
+    .map((name, i) => `<option value="${SERVICE_NAMES[i]}">${t(name)}</option>`)
+    .join("");
+  const form = `<form id="ask-form" data-subject="${t(f.subject)}"${live ? ` data-endpoint="/api/request" data-done="${t(f.done)}"` : ""}>
+<label>${t(f.name)}<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>${t(f.email)}<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+<label>${t(f.need)}<select name="need">${options}</select></label>
+<label class="gr">${t(f.message)}<textarea name="msg" required maxlength="3000" placeholder="${t(f.hint)}"></textarea></label>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit">${t(f.send)}</button><small>${t(f.note)}</small></form>`;
+  const left = `<section class="pg" id="pgl"><h3>${t(b.howTitle)}</h3><ol class="st">${b.steps.map((s) => `<li><b>${t(s.title)}</b><span>${t(s.text)}</span></li>`).join("")}</ol>
+<div class="ways"><a class="pill" href="${CALENDAR}" ${NEW_TAB}>${t(b.call)} <span aria-hidden="true">↗</span></a><p>${t(b.hireMeOn)}</p><div class="pf">${Object.entries(
+    PLATFORMS,
+  )
+    .map(([name, url]) => `<a class="pill" href="${url}" ${NEW_TAB}>${name} <span aria-hidden="true">↗</span></a>`)
+    .join("")}</div></div></section>`;
+  return `<div class="wset" id="w-books" data-track="books" hidden>
+<h3 class="bt">${t(b.title)}</h3>
+<ul class="sv">${b.services.map((s) => `<li><h4>${t(s.name)}</h4><p>${t(s.text)}</p></li>`).join("")}</ul>
+<div id="book"><div class="leaf base"><section class="pg" id="pgr"><h3>${t(f.title)}</h3>${form}</section></div>
+<div class="leaf turn1"><section class="pg cover" id="pgc" aria-hidden="true"><h2>${t(b.cover)}</h2></section>${left}</div></div>
+<p class="pr">${t(b.price)}</p></div>`;
+}
+
+function projectList(c) {
+  return `<h2>${t(c.ui.list)}</h2><p>${t(c.ui.listSub)}</p>
+${list(TRACKS, (track) => `<section style="--c:${TRACK_COLOR[track]}"><h3>${t(c.objects[track].label)}</h3><ul>${c.projects[track].map((p, i) => `<li><button type="button" data-open="${track}" data-n="${i + 1}"><b>${t(p.name)}</b><span>${t(p.caseStudy.title)}</span></button></li>`).join("")}</ul></section>`)}`;
+}
+
+// What the scripts need to know: the same text, without the case studies.
+function scriptContent(c, lang, pictures, paths) {
+  const projects = {};
+  for (const track of TRACKS) {
+    projects[track] = c.projects[track].map(({ caseStudy: study, ...project }) => {
+      if (track !== "games") return project;
+      const year = study.platform.match(/\d{4}.*/)[0];
+      return { ...project, tags: [project.genre, year], cover: pictures.covers[project.slug] || pictures.screens.games[project.slug][0] };
+    });
+  }
+  return {
+    lang,
+    ui: c.ui,
+    notes: c.notes,
+    names: Object.fromEntries(Object.entries(c.objects).map(([key, o]) => [key, o.label])),
+    projects,
+    pictures: pictures.screens,
+    videos: pictures.videos,
+    languageNote: lang === "en" ? 1 : 0,
+    assets: paths.assets,
+    deskScript: paths.desk,
+  };
+}
+
+export function renderPage({ lang, content: c, positions, pictures, paths, live, site }) {
+  const { ui } = c;
+  const links = { ...paths.pages, resume: paths.resume + RESUME[lang] };
+  const other = lang === "en" ? "fr" : "en";
+  const suffix = lang === "fr" ? "-fr" : "";
+  const [cx0, cy0, cw, ch] = positions.desktop.content.map((v) => (v / 100).toFixed(4));
+  const monitor = positions.desktop.ux;
+  const tagline = t(c.tagline).replace(/\*(.+?)\*/g, "<em>$1</em>"); // *words* become the sticker
+  const plainTagline = escape(c.tagline.replace(/\*/g, ""));
+  const here = lang === "fr" ? "/fr/" : "/";
+  const head = live
+    ? `<link rel="canonical" href="${site}${here}"><link rel="alternate" hreflang="en" href="${site}/"><link rel="alternate" hreflang="fr" href="${site}/fr/">
+<meta property="og:type" content="website"><meta property="og:url" content="${site}${here}"><meta property="og:title" content="${t(c.title)}"><meta property="og:description" content="${plainTagline}"><meta property="og:image" content="${site}/assets/scene/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">`
+    : `<meta name="robots" content="noindex">`;
+
+  return `<!DOCTYPE html>
+<html lang="${c.lang}"><head><meta charset="utf-8">
+<title>${t(c.title)}</title>
+<meta name="description" content="${plainTagline} ${t(c.place)}">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#cdbb92">
+${head}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="${paths.styles}">
+</head><body>
+
+<!-- The desk -->
+<div class="stage" id="stage" style="--cx0:${cx0};--cy0:${cy0};--cw:${cw};--ch:${ch}">
+<canvas id="c3" aria-hidden="true"></canvas>
+<div id="scene">
+<div class="cam" id="cam"><picture><source media="(max-width:760px)" srcset="${paths.assets}scene/desk-mobile${suffix}.webp"><img src="${paths.assets}scene/desk-desktop${suffix}.webp" alt="${t(ALT[lang])}" fetchpriority="high"></picture>
+${spots(c, lang, positions, links)}
+<p id="hello" style="left:${(monitor[0] + monitor[2] / 2).toFixed(2)}%;top:${monitor[1]}%"><span class="pt">${t(ui.hello)}</span><span class="to">${t(ui.helloT)}</span></p>
+</div>
+<nav class="nav" aria-label="Menu"><a class="src" href="${REPOSITORY}" ${NEW_TAB} aria-label="${t(SOURCE[lang][1])}" title="${t(SOURCE[lang][1])}">${CODE_ICON}<span>${SOURCE[lang][0]}</span></a><a href="${links.resume}" ${NEW_TAB}>${t(ui.resume)}</a><a href="${links[other]}" lang="${other}" hreflang="${other}">${t(c.otherLanguage)}</a><a class="cta" href="mailto:${EMAIL}" data-mail>${t(ui.email)}</a></nav>
+<div class="tag"><p class="me"><img src="${paths.assets}lettering/plate${suffix}.webp" alt="Ines Rabiey, ${t(ui.mytitle)}" width="1120" height="392"></p><h1>${tagline}</h1><p>${t(c.place)}<span><i aria-hidden="true"></i>${t(c.availability)}</span></p></div>
+<button class="skip" type="button" data-open="list">${t(ui.skip)}</button>
+<div id="ask" role="status"><p>${t(ui.nudge)}</p>${TRACKS.map((track) => `<button type="button" data-open="${track}" style="--c:${TRACK_COLOR[track]}">${t(c.objects[track].label)}</button>`).join("")}</div>
+</div>
+<div class="panel" id="panel" role="dialog" tabindex="-1" aria-label="${t(ui.list)}"><button class="back" id="back" type="button">← ${t(ui.back)}</button><div id="p-list">${projectList(c)}</div></div>
+</div>
+
+<!-- What opens from it -->
+<div id="world" role="dialog" aria-modal="true" hidden>
+<div id="ws" tabindex="0"></div>
+<svg id="wl" aria-hidden="true">${'<path pathLength="1"/>'.repeat(3)}${'<circle r="6"/>'.repeat(3)}</svg>
+${list(TRACKS, (track) => worldLayer(c, track, pictures, paths.assets))}
+${freelanceBook(c, lang, live)}
+<p class="more">${t(ui.more)} <i aria-hidden="true">↓</i></p>
+<div class="wt"><button class="back" id="wback" type="button">← ${t(ui.back)}</button><a class="ic" href="${links.resume}" ${NEW_TAB}><img src="${paths.assets}scene/icon-resume.webp" alt="" width="96" height="96">${t(ui.resume)}</a><a class="ic" href="mailto:${EMAIL}" data-mail><img src="${paths.assets}scene/icon-letter.webp" alt="" width="96" height="96">${t(ui.email)}</a></div>
+<div id="cbar" hidden><button type="button" data-c="-1">← ${t(ui.prev)}</button><button type="button" id="cback">↑ ${t(ui.close)}</button><button type="button" data-c="1">${t(ui.next)} →</button></div>
+</div>
+<dialog id="zoom"><button type="button" aria-label="${t(CLOSE[lang])}"><img alt=""></button></dialog>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="content">${JSON.stringify(scriptContent(c, lang, pictures, paths)).replace(/</g, "\\u003c")}</script>
+<script type="module" src="${paths.page}"></script>
+</body></html>
+`;
+}

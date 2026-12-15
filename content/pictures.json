@@ -1,0 +1,50 @@
+{
+  "videos": ["plush-parade-outfits", "plush-parade-themes", "lucky-me-level", "lucky-me-dojo"],
+  "screens": {
+    "games": {
+      "reckless-rivals": [
+        "reckless-rivals-key-art",
+        "reckless-rivals-screen-1",
+        "reckless-rivals-screen-2",
+        "reckless-rivals-screen-3",
+        "reckless-rivals-map-tall"
+      ],
+      "plush-parade": ["plush-parade-key-art", "plush-parade-outfits", "plush-parade-themes"],
+      "lucky-me": ["lucky-me-key-art", "lucky-me-level", "lucky-me-dojo"],
+      "card-game": [],
+      "fire-keeper": ["fire-keeper-gameplay", "fire-keeper-logo"]
+    },
+    "ux": {
+      "reckless-rivals": ["reckless-rivals-three-screens", "reckless-rivals-map", "reckless-rivals-key-art"],
+      "thesis": [],
+      "plush-parade": ["plush-parade-outfits", "plush-parade-collections", "plush-parade-themes"],
+      "lucky-me": ["lucky-me-dojo", "lucky-me-level", "lucky-me-key-art"],
+      "cravemate": ["cravemate-match", "cravemate-screens"]
+    }
+  },
+  "covers": { "fire-keeper": "fire-keeper-logo", "card-game": "card-game" },
+  "caseStudies": {
+    "games": {
+      "reckless-rivals": ["reckless-rivals-key-art", "reckless-rivals-three-screens"],
+      "plush-parade": ["plush-parade-key-art", "plush-parade-outfits"],
+      "lucky-me": ["lucky-me-key-art", "lucky-me-level"],
+      "card-game": ["card-game"],
+      "fire-keeper": ["fire-keeper-gameplay", "fire-keeper-logo"]
+    },
+    "ux": {
+      "reckless-rivals": ["reckless-rivals-three-screens", "reckless-rivals-map"],
+      "thesis": ["thesis-model"],
+      "plush-parade": ["plush-parade-outfits", "plush-parade-collections"],
+      "lucky-me": ["lucky-me-dojo", "lucky-me-level"],
+      "cravemate": ["cravemate-match", "cravemate-screens"]
+    },
+    "marketing": {
+      "video": ["plush-parade-themes", "plush-parade-key-art"],
+      "creators": ["plush-parade-key-art", "plush-parade-collections"],
+      "chat": ["discord-drawing"],
+      "launch": ["rivershine-key-art", "rivershine-stable"],
+      "mail": ["newsletter-banner"]
+    }
+  },
+  "showWhole": ["thesis-model", "cravemate-match"]
+}

@@ -1,0 +1,48 @@
+/* Buttons used in more than one place. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 99px;
+  background: #fdf1d6;
+  color: #2b2a1f;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.go:hover {
+  transform: translateY(-2px);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  background: none;
+  text-decoration: none;
+  font-weight: 500;
+}
+.pill:hover {
+  border-color: currentColor;
+}
+.back {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 0;
+  background: #fbf5e6;
+  color: #2b2a1f;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.back:hover {
+  background: #fff;
+}

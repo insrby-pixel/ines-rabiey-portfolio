@@ -1,0 +1,23 @@
+# Addresses from the previous version of the site, so old links in applications and emails keep working.
+/ux                         /#ux                          301
+/ux/fr                      /fr/#ux                       301
+/game                       /#games                       301
+/game/fr                    /fr/#games                    301
+/marketing                  /#marketing                   301
+/marketing/fr               /fr/#marketing                301
+/freelance                  /#freelance                   301
+/freelance/fr               /fr/#freelance                301
+/work/reckless-rivals       /#ux/reckless-rivals          301
+/work/reckless-rivals/fr    /fr/#ux/reckless-rivals       301
+/work/plush-parade          /#games/plush-parade          301
+/work/plush-parade/fr       /fr/#games/plush-parade       301
+/work/lucky-me              /#ux/lucky-me                 301
+/work/lucky-me/fr           /fr/#ux/lucky-me              301
+/work/thesis                /#ux/thesis                   301
+/work/thesis/fr             /fr/#ux/thesis                301
+/work/card-game             /#games/card-game             301
+/work/card-game/fr          /fr/#games/card-game          301
+/work/fire-keeper           /#games/fire-keeper           301
+/work/fire-keeper/fr        /fr/#games/fire-keeper        301
+/work/cravemate             /#ux/cravemate                301
+/work/cravemate/fr          /fr/#ux/cravemate             301

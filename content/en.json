@@ -1,0 +1,962 @@
+{
+  "lang": "en",
+  "title": "Ines Rabiey | Design & Marketing Portfolio",
+  "tagline": "I design *fun, clear experiences* people stick with.",
+  "place": "Toronto | English & French",
+  "availability": "Open to full-time roles",
+  "otherLanguage": "Français",
+  "objects": {
+    "games": {
+      "label": "Game portfolio",
+      "line": "Game on!"
+    },
+    "ux": {
+      "label": "UX portfolio",
+      "line": "Let’s monitor the situation"
+    },
+    "marketing": {
+      "label": "Marketing portfolio",
+      "line": "A good call to action"
+    },
+    "books": {
+      "label": "Freelance",
+      "line": "Book me"
+    },
+    "letter": {
+      "label": "Email me",
+      "line": "Contact me!"
+    },
+    "invite": {
+      "label": "LinkedIn",
+      "line": "Let’s connect!"
+    },
+    "resume": {
+      "label": "Resume",
+      "line": "See the big picture"
+    }
+  },
+  "notes": [
+    {
+      "paper": "English",
+      "label": "English",
+      "line": "You’re here"
+    },
+    {
+      "paper": "Français",
+      "label": "Français",
+      "line": "Switch to French"
+    },
+    {
+      "paper": "Full time",
+      "label": "Full time",
+      "line": "Email me about a role!"
+    },
+    {
+      "paper": "Freelance",
+      "label": "Freelance",
+      "line": "Open the book"
+    }
+  ],
+  "ui": {
+    "swL": "Lire en français",
+    "hello": "Hover over a skill to learn more",
+    "helloT": "Tap a skill to learn more",
+    "pickSub": "Choose a cartridge, or press Start",
+    "pick": "Pick a cartridge",
+    "pct": "%",
+    "dipA": "MSc",
+    "dipB": "User Experience",
+    "plate": "My resume",
+    "spine": "Book me",
+    "env": "Email",
+    "tag": "UX, Game and Marketing",
+    "mytitle": "UX, Game and Marketing",
+    "a": "The challenge",
+    "b": "What I did",
+    "c": "Result",
+    "read": "Read the full case study",
+    "back": "Back to the desk",
+    "resume": "Resume",
+    "email": "Email me",
+    "more": "Keep scrolling to go back to the desk",
+    "prev": "Previous",
+    "next": "Next",
+    "close": "Back to the project",
+    "problem": "The problem",
+    "goal": "My goal",
+    "did": "What I did",
+    "outcome": "What changed",
+    "skills": "Skills used",
+    "role": "Role",
+    "team": "Team",
+    "where": "Where",
+    "when": "Platform",
+    "nudge": "Pick something on the desk to learn more",
+    "skip": "Show Outline",
+    "list": "All projects",
+    "listSub": "Pick one to go straight to it.",
+    "copied": "Copied",
+    "gameP": "Game portfolio",
+    "uxP": "UX portfolio",
+    "marketP": "Marketing portfolio"
+  },
+  "projects": {
+    "games": [
+      {
+        "slug": "reckless-rivals",
+        "name": "Reckless Rivals",
+        "genre": "PvP strategy",
+        "challenge": "A fast, original PvP game needed a reason for players to come back.",
+        "whatIDid": "Owned currency and reward systems, designed the tutorial, campaign and tuned enemy bots through 3 in-person playtests.",
+        "result": {
+          "value": "3 → 10+ min",
+          "label": "typical session length"
+        },
+        "caseStudy": {
+          "title": "A reward economy that gives players a reason to come back",
+          "role": "UX and game designer",
+          "team": "Studio of 10",
+          "where": "Artifact 5, for publisher Overcut",
+          "platform": "Google Play | 2024",
+          "problem": "A fast paced, original PvP game needed to increase their player retention, and enemy bots that felt fair at every skill level.",
+          "goal": "Own currency and rewards, design the campaign, and build bots that scale with the player.",
+          "steps": [
+            {
+              "title": "Economy",
+              "text": "Worked on currency, reward and crafting systems, documented in GDDs and economy models and simulations."
+            },
+            {
+              "title": "Retention",
+              "text": "Pitched daily rewards system with blind boxes and reward titles based on gameplay time."
+            },
+            {
+              "title": "Progression",
+              "text": "Designed the campaign and contributed to XP, crafting and upgrades."
+            },
+            {
+              "title": "Enemy bots",
+              "text": "Designed roles, behaviours and difficulty, tuned with playtests, Discord focus groups and outsourced tests."
+            }
+          ],
+          "outcome": "Players said it felt unlike anything they’d played, and retention rose with each update.",
+          "numbers": [
+            {
+              "value": "3 → 10+ min",
+              "label": "typical session length"
+            },
+            {
+              "value": "3 × ~20",
+              "label": "players at in-person playtests"
+            }
+          ],
+          "skills": ["Economy design", "Systems design", "Progression", "Difficulty tuning", "Playtesting", "GDDs"],
+          "links": []
+        }
+      },
+      {
+        "slug": "plush-parade",
+        "name": "Plush Parade",
+        "genre": "Cozy shop sim",
+        "challenge": "Creating a shorter-term project from conception to launch, adapting the mechanics while keeping it fun.",
+        "whatIDid": "Co-designed it from concept to Steam launch, with the progression and a blind-box collection mechanic.",
+        "result": {
+          "value": "67%",
+          "label": "of demo players played 1+ hour"
+        },
+        "caseStudy": {
+          "title": "A cozy shop sim people play for hours",
+          "role": "Co-designer, concept to launch",
+          "team": "Two-person studio",
+          "where": "Cozy Bee Games",
+          "platform": "Steam | 2026",
+          "problem": "Early concepts stacked customization, shop management, narrative and collections. Too dense for a shorter relaxing cozy game project.",
+          "goal": "Co-design a simple, low-stress game players would keep coming back to.",
+          "steps": [
+            {
+              "title": "Progression",
+              "text": "Collections unlock with store revenue; fashion pieces, colours and patterns unlock through random rolls."
+            },
+            {
+              "title": "Collecting",
+              "text": "Designed a blind-box mechanic inspired by Pop Mart collectibles."
+            },
+            {
+              "title": "Story",
+              "text": "Wrote a ~6,000-word narrative design document."
+            },
+            {
+              "title": "Testing",
+              "text": "Ran a Discord beta with 50–100 players."
+            }
+          ],
+          "outcome": "Released on Steam and featured by Wholesome Games and GameTrailers.",
+          "numbers": [
+            {
+              "value": "67%",
+              "label": "of demo players played 1+ hour"
+            },
+            {
+              "value": "86%",
+              "label": "played 30+ minutes"
+            },
+            {
+              "value": "93%",
+              "label": "positive reviews"
+            }
+          ],
+          "skills": ["Game design", "Progression", "Narrative design", "3D outfits (Blender)", "Playtesting", "Steam launch"],
+          "links": [
+            {
+              "text": "View on Steam",
+              "url": "https://store.steampowered.com/app/3943690/Plush_Parade/"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "lucky-me",
+        "name": "Lucky Me",
+        "genre": "Puzzle shooter",
+        "challenge": "Clones in the game copy your every move, and new players got confused fast. Menus didn’t have level progression.",
+        "whatIDid": "Proposed clearer first levels and a step-by-step introduction, plus menus and level progression built around the game’s musical identity.",
+        "result": {
+          "value": "Steam demo",
+          "label": "playable now"
+        },
+        "caseStudy": {
+          "title": "Onboarding players to a mirror mechanic intuitively.",
+          "role": "UX designer",
+          "team": "Studio of 10",
+          "where": "Artifact 5",
+          "platform": "Steam demo | 2023–2025",
+          "problem": "A puzzle shooter where enemies copy your previous moves. New players got confused fast.",
+          "goal": "Teach timing and controls by playing, not by reading and clear tutorial steps.",
+          "steps": [
+            {
+              "title": "First levels",
+              "text": "Tested, selected and proposed clearer, easier opening levels."
+            },
+            {
+              "title": "Step by step",
+              "text": "Proposed introducing each mechanic one at a time."
+            },
+            {
+              "title": "Rhythm level",
+              "text": "Proposed a level where you fire on every beat, built with the level designer and programmers."
+            },
+            {
+              "title": "Music identity",
+              "text": "Designed menus and progression around the game’s sound."
+            }
+          ],
+          "outcome": "A better-paced start that keeps the mechanic’s originality, playable now as a Steam demo.",
+          "numbers": [
+            {
+              "value": "Steam demo",
+              "label": "playable now"
+            }
+          ],
+          "skills": ["Onboarding", "Level pacing", "Wireframes", "Figma UI system", "Menus"],
+          "links": [
+            {
+              "text": "View on Steam",
+              "url": "https://store.steampowered.com/app/1712270/Lucky_Me/"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "card-game",
+        "name": "Unannounced card game Project",
+        "genre": "Card game",
+        "challenge": "Turning a client’s rough idea into a complete, market-ready card game.",
+        "whatIDid": "Building a client’s early card game idea from the ground up as the sole designer across mechanics, flow, physical prototyping, and marketing.",
+        "result": {
+          "value": "Playtested",
+          "label": "with real players"
+        },
+        "caseStudy": {
+          "title": "A card game, tested with real players",
+          "role": "Game and product designer",
+          "team": "Client + me",
+          "where": "Freelance, client under NDA",
+          "platform": "Tabletop | 2026",
+          "problem": "A client had an early card game idea and needed it designed and tested. Details stay private.",
+          "goal": "Turn it into a playable game with a clear identity, and validate it with real players.",
+          "steps": [
+            {
+              "title": "Design",
+              "text": "Designed the rules, UX, card layouts and visual identity."
+            },
+            {
+              "title": "Prototype",
+              "text": "Designed, printed and cut the card sets ready for players."
+            },
+            {
+              "title": "Playtest",
+              "text": "Ran it end to end: questions, venue, setup, rules and feedback."
+            },
+            {
+              "title": "Iterate",
+              "text": "Refined the rules and components from the results."
+            }
+          ],
+          "outcome": "The issues I flagged before the playtest were the ones players raised.",
+          "numbers": [
+            {
+              "value": "Playtested",
+              "label": "with real players"
+            }
+          ],
+          "skills": ["Rules design", "Visual identity", "Prototyping", "Playtest facilitation", "Client work"],
+          "links": []
+        }
+      },
+      {
+        "slug": "fire-keeper",
+        "name": "Fire Keeper",
+        "genre": "Cozy, eerie exploration",
+        "challenge": "A weekend jam, a team of three and a fixed deadline.",
+        "whatIDid": "Led production, and owned UX, 2D and 3D assets and Unreal Blueprints.",
+        "result": {
+          "value": "One weekend",
+          "label": "a playable prototype, on itch.io"
+        },
+        "caseStudy": {
+          "title": "A cozy, eerie exploration prototype in one weekend",
+          "role": "Production lead, UX",
+          "team": "Team of 3",
+          "where": "GAMERella 2024, weekend game jam",
+          "platform": "PC, itch.io | 2024",
+          "problem": "A weekend jam, a team of three and a fixed deadline.",
+          "goal": "Build a playable prototype before the deadline.",
+          "steps": [
+            {
+              "title": "Production",
+              "text": "Led production and direction."
+            },
+            {
+              "title": "Core loop",
+              "text": "Designed a day and night loop with two warmth meters to manage."
+            },
+            {
+              "title": "Assets",
+              "text": "Owned UX, 2D and 3D assets."
+            },
+            {
+              "title": "Build",
+              "text": "Owned the Unreal Blueprints and the itch.io page."
+            }
+          ],
+          "outcome": "A playable prototype, submitted on time and up on itch.io.",
+          "numbers": [
+            {
+              "value": "One weekend",
+              "label": "from idea to playable"
+            }
+          ],
+          "skills": ["Production", "Unreal Blueprints", "2D and 3D assets", "UX", "Scoping"],
+          "links": [
+            {
+              "text": "Play on itch.io",
+              "url": "https://toastytrio.itch.io/firekeeper"
+            }
+          ]
+        }
+      }
+    ],
+    "ux": [
+      {
+        "slug": "reckless-rivals",
+        "name": "Reckless Rivals",
+        "headline": "Getting players past the tutorial",
+        "challenge": "Players were quitting during the tutorial or right after their first match.",
+        "whatIDid": "Shortened the tutorial, made it skippable and simplified the menu, based on playtests, focus groups and A/B tests.",
+        "result": {
+          "value": "~30%",
+          "label": "less early drop-off"
+        },
+        "caseStudy": {
+          "title": "Getting players past the tutorial",
+          "role": "UX and game designer",
+          "team": "Studio of 10",
+          "where": "Artifact 5, for publisher Overcut",
+          "platform": "Google Play | 2024",
+          "problem": "Unusual controls, energy to manage and several attacks at once overwhelmed new players. They were quitting during the tutorial or right after their first match.",
+          "goal": "Find out why players were leaving, and redesign their first experience without losing the game’s depth.",
+          "steps": [
+            {
+              "title": "Research",
+              "text": "Tested with 3 in-person playtests (~20 players each), ~5 Discord focus groups, and A/B tests on the intro, UI and art."
+            },
+            {
+              "title": "Onboarding",
+              "text": "Spread the attacks across levels, so players win with one skill before learning the next. Cut long explanations and made the tutorial skippable."
+            },
+            {
+              "title": "First match",
+              "text": "Replaced the intro with quick 2D sketches, simplified the menu, rewarded new players earlier and made the first match easier."
+            },
+            {
+              "title": "Design system",
+              "text": "Owned the wireframes and built the Figma design system used by artists and programmers."
+            }
+          ],
+          "outcome": "The main drop-off moved from the tutorial to several games later, and retention rose with each update.",
+          "numbers": [
+            {
+              "value": "~30%",
+              "label": "less early drop-off"
+            },
+            {
+              "value": "3 → 10+ min",
+              "label": "typical session length"
+            }
+          ],
+          "skills": ["Onboarding (FTUE)", "User research", "A/B testing", "Wireframes", "Figma design system", "Mobile"],
+          "links": []
+        }
+      },
+      {
+        "slug": "thesis",
+        "name": "MSc thesis",
+        "headline": "When more senses make games better",
+        "challenge": "There was little evidence on when engaging other senses helps players, and when it gets in their way.",
+        "whatIDid": "Interviewed 10 players to design 5 sensory scenarios, then ran a survey where 96 players rated them.",
+        "result": {
+          "value": "96 players",
+          "label": "in the study"
+        },
+        "caseStudy": {
+          "title": "When more senses make games better (and when they don’t)",
+          "role": "Researcher",
+          "team": "Solo, with a faculty supervisor",
+          "where": "MSc thesis, HEC Montréal",
+          "platform": "Research | 2025",
+          "problem": "Games rely on sight and sound. There was little evidence on when engaging other senses helps players, and when it gets in their way.",
+          "goal": "Understand how multisensory feedback affects decisions, focus and experience, and turn it into design recommendations.",
+          "steps": [
+            {
+              "title": "Interviews",
+              "text": "Ran 10 semi-structured interviews with players to design the scenarios."
+            },
+            {
+              "title": "Survey",
+              "text": "96 players rated 5 scenarios, adding touch, smell or taste, plus one with mismatched cues."
+            },
+            {
+              "title": "Analysis",
+              "text": "Analysed the results with Friedman and Wilcoxon tests, plus qualitative coding."
+            },
+            {
+              "title": "Guidance",
+              "text": "Recommended optional sensory settings, added gradually and matched to the game’s theme."
+            }
+          ],
+          "outcome": "Combining sight, sound, touch and smell worked best. Too many or mismatched cues caused overload, and players want to turn them on and off.",
+          "numbers": [
+            {
+              "value": "96",
+              "label": "players in the study"
+            },
+            {
+              "value": "10",
+              "label": "interviews"
+            }
+          ],
+          "skills": ["Mixed-methods research", "Interviews", "Survey design", "Statistics", "Accessibility"],
+          "links": [
+            {
+              "text": "Read the thesis (PDF)",
+              "url": "https://biblos.hec.ca/biblio/memoires/rabiey_ines_m2025.pdf"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "plush-parade",
+        "name": "Plush Parade",
+        "headline": "A cozy shop sim people play for hours",
+        "challenge": "The first concepts had too many systems for a short, relaxing cozy game.",
+        "whatIDid": "Designed the landing and dress-up screens and the overall UX flows, and created 3D outfits, icons and the logo font.",
+        "result": {
+          "value": "93%",
+          "label": "positive reviews"
+        },
+        "caseStudy": {
+          "title": "A cozy shop sim people play for hours",
+          "role": "Co-designer, concept to launch",
+          "team": "Two-person studio",
+          "where": "Cozy Bee Games",
+          "platform": "Steam | 2026",
+          "problem": "Early concepts stacked customization, shop management, narrative and collections. Too dense for a short, relaxing cozy game.",
+          "goal": "Keep the game simple and low-stress, from concept to launch.",
+          "steps": [
+            {
+              "title": "A real desk",
+              "text": "Built the interface like a desk: a PC to manage the shop, a notebook to design outfits, a crafting table to get new pieces."
+            },
+            {
+              "title": "Visuals",
+              "text": "Created 3D outfits (from Blender to Unreal), icons and the logo font."
+            },
+            {
+              "title": "Simplify",
+              "text": "Cut back economy shifts, market effects and the storyline to keep the project short."
+            },
+            {
+              "title": "Testing",
+              "text": "Ran a Discord beta with 50–100 players."
+            }
+          ],
+          "outcome": "Released on Steam with 93% positive reviews, and featured by Wholesome Games and GameTrailers.",
+          "numbers": [
+            {
+              "value": "93%",
+              "label": "positive reviews"
+            },
+            {
+              "value": "67%",
+              "label": "of demo players played 1+ hour"
+            },
+            {
+              "value": "86%",
+              "label": "played 30+ minutes"
+            }
+          ],
+          "skills": ["UI design", "Wireframes", "Icons", "Beta testing", "Concept to launch"],
+          "links": [
+            {
+              "text": "View on Steam",
+              "url": "https://store.steampowered.com/app/3943690/Plush_Parade/"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "lucky-me",
+        "name": "Lucky Me",
+        "headline": "Onboarding players to a mirror mechanic",
+        "challenge": "Clones in the game copy your every move, and new players got confused fast. They had to learn it without heavy tutorial text.",
+        "whatIDid": "Owned the wireframes and built the game’s Figma design system.",
+        "result": {
+          "value": "Steam demo",
+          "label": "playable now"
+        },
+        "caseStudy": {
+          "title": "Onboarding players to a mirror mechanic intuitively",
+          "role": "UX designer",
+          "team": "Studio of 10",
+          "where": "Artifact 5",
+          "platform": "Steam demo | 2023–2025",
+          "problem": "A puzzle shooter where enemies copy your previous moves. New players got confused fast.",
+          "goal": "Teach timing, and cause and effect, without heavy tutorial text.",
+          "steps": [
+            {
+              "title": "Wireframes",
+              "text": "Owned the game’s wireframes."
+            },
+            {
+              "title": "Design system",
+              "text": "Built the game’s UI design system in Figma."
+            },
+            {
+              "title": "Onboarding",
+              "text": "Proposed easier first levels and a step-by-step introduction to each mechanic."
+            },
+            {
+              "title": "Menus",
+              "text": "Themed the menus around music: the start menu is a cassette, and you pick campaign levels from CDs and cassettes."
+            }
+          ],
+          "outcome": "A better-paced start that keeps the mechanic’s originality, playable now as a Steam demo.",
+          "numbers": [
+            {
+              "value": "Steam demo",
+              "label": "playable now"
+            }
+          ],
+          "skills": ["Wireframes", "Figma design system", "Onboarding", "Menu UX", "PC"],
+          "links": [
+            {
+              "text": "View on Steam",
+              "url": "https://store.steampowered.com/app/1712270/Lucky_Me/"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "cravemate",
+        "name": "CraveMate",
+        "headline": "Ending the “where should we eat?” debate",
+        "challenge": "Groups get stuck when everyone has different cravings and dietary needs.",
+        "whatIDid": "Designed preference chips, invite links and real-time group matching.",
+        "result": {
+          "value": "Concept",
+          "label": "not user-tested yet"
+        },
+        "caseStudy": {
+          "title": "Ending the “where should we eat?” debate",
+          "role": "UX and UI designer",
+          "team": "Solo",
+          "where": "Personal concept",
+          "platform": "Figma",
+          "problem": "The idea came from my own struggle to find something a big group of friends all want to eat. Recommendation apps are made for one person.",
+          "goal": "Design the shortest path from “what should we eat?” to “let’s go”.",
+          "steps": [
+            {
+              "title": "Preferences",
+              "text": "Quick chips for cravings, diet, distance, and walking or ordering in."
+            },
+            {
+              "title": "Invite",
+              "text": "Friends join the group through a shared link."
+            },
+            {
+              "title": "Match",
+              "text": "Compares everyone’s cravings, then suggests a nearby restaurant or a list of places that fit, to go or in person."
+            },
+            {
+              "title": "Input",
+              "text": "Chat-style input, with filters for special diets."
+            }
+          ],
+          "outcome": "A concept, not user-tested yet.",
+          "numbers": [
+            {
+              "value": "Concept",
+              "label": "designed in Figma"
+            }
+          ],
+          "skills": ["Product design", "User flows", "UI design", "Mobile app", "Figma"],
+          "links": []
+        }
+      }
+    ],
+    "marketing": [
+      {
+        "slug": "video",
+        "name": "Growing a quiet TikTok",
+        "app": "TikTok",
+        "challenge": "The studio’s TikTok was mostly inactive, and the social media budget was small.",
+        "whatIDid": "Made every video myself, from the idea and gameplay capture to editing, voiceover and captions.",
+        "result": {
+          "value": "+992%",
+          "label": "views in my first week"
+        },
+        "caseStudy": {
+          "title": "Growing a quiet TikTok",
+          "role": "Community manager",
+          "team": "Only marketing person",
+          "where": "Cozy Bee Games",
+          "platform": "TikTok, Instagram, X | 2026",
+          "problem": "The studio’s TikTok was mostly inactive, and the social media budget was small.",
+          "goal": "Reach more of the right audience through organic content.",
+          "steps": [
+            {
+              "title": "From idea to edit",
+              "text": "Made every video myself: idea, gameplay capture, and editing in Premiere Pro and CapCut."
+            },
+            {
+              "title": "Voiceover",
+              "text": "Recorded the voiceovers and wrote the captions."
+            },
+            {
+              "title": "Consistency",
+              "text": "Posted daily on TikTok, twice a week on Instagram and once a week on X."
+            },
+            {
+              "title": "Audience",
+              "text": "Reached an audience that is 86% female, in line with the target market."
+            }
+          ],
+          "outcome": "Views jumped in my first week, on an account that had been inactive (Feb 17–23). Demo, gameplay and trending-sound videos worked best.",
+          "numbers": [
+            {
+              "value": "+992%",
+              "label": "views in week one"
+            },
+            {
+              "value": "86%",
+              "label": "female audience, on target"
+            },
+            {
+              "value": "+1,500",
+              "label": "Instagram followers in ~6 weeks"
+            }
+          ],
+          "skills": ["Short-form video", "Premiere Pro", "CapCut", "Copywriting", "Content calendar", "Organic growth"],
+          "links": []
+        }
+      },
+      {
+        "slug": "creators",
+        "name": "Creator outreach",
+        "app": "Creators",
+        "challenge": "A new game meant a new audience, and the creators from our last launch weren’t the right fit.",
+        "whatIDid": "Researched 1,000+ creators, narrowed them down with my scorecard, and pitched the game to Wholesome Games and GameTrailers.",
+        "result": {
+          "value": "~300",
+          "label": "creators reached"
+        },
+        "caseStudy": {
+          "title": "A creator program built from scratch",
+          "role": "Community manager",
+          "team": "Only marketing person",
+          "where": "Cozy Bee Games, Plush Parade",
+          "platform": "TikTok, YouTube | 2026",
+          "problem": "A new game meant a new audience, and the creators from our last launch weren’t the right fit.",
+          "goal": "Find the right creators and get the game in front of their audiences.",
+          "steps": [
+            {
+              "title": "Research",
+              "text": "Listed 1,000+ TikTok and YouTube creators, with their contact details."
+            },
+            {
+              "title": "Scorecard",
+              "text": "Scored them on size, audience fit and values, and narrowed the list down to ~300."
+            },
+            {
+              "title": "Pitch",
+              "text": "Pitched the game to Wholesome Games and GameTrailers myself."
+            },
+            {
+              "title": "Giveaways",
+              "text": "Organized Steam key giveaways."
+            }
+          ],
+          "outcome": "Wholesome Games and GameTrailers both featured Plush Parade.",
+          "numbers": [
+            {
+              "value": "~300",
+              "label": "creators reached"
+            },
+            {
+              "value": "1,000+",
+              "label": "creators researched"
+            },
+            {
+              "value": "2",
+              "label": "features landed"
+            }
+          ],
+          "skills": ["Influencer marketing", "Creator outreach", "Audience research", "Pitching", "Campaign tracking"],
+          "links": []
+        }
+      },
+      {
+        "slug": "chat",
+        "name": "Discord community",
+        "app": "Discord",
+        "challenge": "Two game launches needed one home for players, testers and news.",
+        "whatIDid": "Ran announcements, a community design vote and a beta, and drew 30+ custom bee emotes.",
+        "result": {
+          "value": "~10K",
+          "label": "members at the launch peak"
+        },
+        "caseStudy": {
+          "title": "Running a Discord community",
+          "role": "Community manager",
+          "team": "Only marketing person",
+          "where": "Cozy Bee Games",
+          "platform": "Discord | 2025–2026",
+          "problem": "Two game launches needed one home for players, testers and news.",
+          "goal": "Keep the community active and useful before, during and after each launch.",
+          "steps": [
+            {
+              "title": "Involve",
+              "text": "Designed a Makeship plushie with the community: votes on its look, 4 sketches, then a final vote for the one that got made."
+            },
+            {
+              "title": "Emotes",
+              "text": "Designed 30+ custom bee emotes for the server."
+            },
+            {
+              "title": "Listen",
+              "text": "Ran a beta with 50–100 testers. It led to bug fixes, polished dialogue and player requests for customization, UI and controls."
+            },
+            {
+              "title": "Protect",
+              "text": "Set up a clear process for creator issues: pause, escalate to PR, stay transparent, update contracts."
+            }
+          ],
+          "outcome": "The community still has 7,000+ members, well after the launch peak.",
+          "numbers": [
+            {
+              "value": "~10K",
+              "label": "members at the launch peak"
+            },
+            {
+              "value": "7,000+",
+              "label": "members today"
+            },
+            {
+              "value": "30+",
+              "label": "custom bee emotes"
+            }
+          ],
+          "skills": ["Community management", "Discord", "Events", "Moderation process", "Emote design"],
+          "links": []
+        }
+      },
+      {
+        "slug": "launch",
+        "name": "The Ranch of Rivershine",
+        "app": "Steam",
+        "challenge": "A small studio with a small budget, and only a few weeks before the 1.0 launch.",
+        "whatIDid": "Chose the launch window with the owner, rebuilt the creator list and organized creators into three tiers.",
+        "result": {
+          "value": "~1.5 weeks",
+          "label": "in Top Sellers and New & Trending"
+        },
+        "caseStudy": {
+          "title": "Launching The Ranch of Rivershine",
+          "role": "Community manager",
+          "team": "Only marketing person",
+          "where": "Cozy Bee Games",
+          "platform": "Steam | 2025",
+          "problem": "A small studio with a small budget. I joined a few weeks before the 1.0 launch, and the creator list was only names, with no data.",
+          "goal": "Reach Steam’s main pages and turn wishlists into sales.",
+          "steps": [
+            {
+              "title": "Timing",
+              "text": "Chose a May launch window with the owner, when no big releases were competing."
+            },
+            {
+              "title": "Creator data",
+              "text": "Rebuilt the list with view counts, filters and a scorecard for each creator."
+            },
+            {
+              "title": "Budget",
+              "text": "Organized creators into three tiers and split the paid budget evenly: about 3 launch streams and 8–10 short-form pieces."
+            },
+            {
+              "title": "Reach",
+              "text": "Sent keys to smaller creators before release and translated the game into Quebec French."
+            }
+          ],
+          "outcome": "The game reached Top Sellers and New & Trending, and one unpaid ambassador video got ~150K views.",
+          "numbers": [
+            {
+              "value": "~1.5 weeks",
+              "label": "in Top Sellers and New & Trending"
+            },
+            {
+              "value": "93%",
+              "label": "positive across 1,600+ reviews"
+            },
+            {
+              "value": "~150K",
+              "label": "views on one unpaid video"
+            }
+          ],
+          "skills": ["Go-to-market", "Launch strategy", "Influencer marketing", "Budget allocation", "Localization EN–FR"],
+          "links": []
+        }
+      },
+      {
+        "slug": "mail",
+        "name": "Newsletter & LinkedIn",
+        "app": "LinkedIn",
+        "challenge": "An asset management firm needed clear, regular updates for its clients.",
+        "whatIDid": "Wrote the content, built the template and scheduled each send, along with the firm’s LinkedIn posts.",
+        "result": {
+          "value": "100+",
+          "label": "clients, every month"
+        },
+        "caseStudy": {
+          "title": "A monthly client newsletter",
+          "role": "Administrative assistant",
+          "team": "Owned the newsletter",
+          "where": "Value Contrarian Asset Management",
+          "platform": "Email, LinkedIn | 2020–2021",
+          "problem": "An asset management firm needed clear, regular updates for its clients.",
+          "goal": "Own the monthly newsletter and the firm’s LinkedIn presence.",
+          "steps": [
+            {
+              "title": "Writing",
+              "text": "Wrote the content of every issue."
+            },
+            {
+              "title": "Template",
+              "text": "Built the newsletter template."
+            },
+            {
+              "title": "Sending",
+              "text": "Managed the mailing list and scheduled each send in Outlook."
+            },
+            {
+              "title": "LinkedIn",
+              "text": "Wrote and scheduled the firm’s LinkedIn posts."
+            }
+          ],
+          "outcome": "Clients received a clear update in their inbox every month.",
+          "numbers": [
+            {
+              "value": "100+",
+              "label": "clients, every month"
+            }
+          ],
+          "skills": ["B2B content", "Email marketing", "Copywriting", "LinkedIn", "Scheduling"],
+          "links": []
+        }
+      }
+    ]
+  },
+  "book": {
+    "title": "Book me",
+    "cover": "Freelance services",
+    "price": "Small tasks from $15 | Projects from $400 | Custom work $35/hour, in USD",
+    "services": [
+      {
+        "name": "UX and product",
+        "text": "UX reviews, app and game UI, websites and Steam pages"
+      },
+      {
+        "name": "Game design",
+        "text": "Systems and features, playtests with a report, prioritized fixes"
+      },
+      {
+        "name": "Marketing and community",
+        "text": "Launches, creator outreach, Discord, short videos"
+      },
+      {
+        "name": "Words and visuals",
+        "text": "English ↔ French translation, narrative writing, logos and branding"
+      }
+    ],
+    "howTitle": "How it works",
+    "steps": [
+      {
+        "title": "Tell me about it",
+        "text": "a few words are enough"
+      },
+      {
+        "title": "Advice and quote",
+        "text": "scope, price and dates in writing"
+      },
+      {
+        "title": "The work",
+        "text": "weekly check-ins, early feedback"
+      },
+      {
+        "title": "Handoff",
+        "text": "every file is yours"
+      }
+    ],
+    "call": "Book a free 30-min call",
+    "hireMeOn": "Or hire me on",
+    "form": {
+      "title": "Tell me about it",
+      "name": "Name",
+      "email": "Email",
+      "need": "What do you need?",
+      "unsure": "Not sure yet",
+      "message": "Your project",
+      "hint": "The big idea, the tricky part, a link or two",
+      "send": "Write the email",
+      "note": "Opens your email app with everything filled in.",
+      "subject": "Freelance project"
+    }
+  }
+}
