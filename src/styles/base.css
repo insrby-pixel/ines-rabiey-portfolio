@@ -7,11 +7,15 @@
   --card: #fffaf0;
   --rust: #a8432c;
   --serif: Marcellus, Georgia, serif;
+  /* The arrow from the computer screen. It turns honey over anything that can be opened. */
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='36' viewBox='0 0 32 36'%3E%3Cpath d='M4 4v24.5l6.3-5.5 4.3 9.6 5-2.3-4.3-9.2 8.2-.6z' fill='%23fbf0d3' stroke='%232e2a1e' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
+  --point: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='36' viewBox='0 0 32 36'%3E%3Cpath d='M4 4v24.5l6.3-5.5 4.3 9.6 5-2.3-4.3-9.2 8.2-.6z' fill='%23f7b733' stroke='%232e2a1e' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, pointer;
 }
 * {
   box-sizing: border-box;
 }
 html {
+  cursor: var(--arrow);
   -webkit-text-size-adjust: 100%;
 }
 [hidden] {
@@ -53,11 +57,19 @@ h3 {
 }
 a {
   color: inherit;
+  cursor: var(--point);
+}
+input,
+textarea {
+  cursor: text;
+}
+select {
+  cursor: var(--point);
 }
 button {
   font: inherit;
   color: inherit;
-  cursor: pointer;
+  cursor: var(--point);
 }
 :focus-visible {
   outline: 3px solid currentColor;

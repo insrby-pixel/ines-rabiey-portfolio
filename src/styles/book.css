@@ -110,7 +110,7 @@
   opacity: calc((1 - var(--cl, 0)) * 40);
 }
 .shut .pg.cover {
-  cursor: pointer;
+  cursor: var(--point);
 }
 .turn1 {
   transform: rotateY(calc(-180deg * (1 - var(--cl, 0))));

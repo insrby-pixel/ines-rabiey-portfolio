@@ -96,7 +96,7 @@
   outline: 0;
   font-size: 1rem;
   z-index: 2;
-  cursor: pointer;
+  cursor: var(--point);
 }
 .spot b {
   position: absolute;

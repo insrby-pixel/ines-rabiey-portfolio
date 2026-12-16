@@ -395,3 +395,6 @@
     top: max(28%, calc(12% + 138px));
   }
 }
+#ws.over {
+  cursor: var(--point);
+}

@@ -245,7 +245,7 @@ scroller.addEventListener("click", (event) => {
 });
 scroller.addEventListener("pointerleave", () => anyDesk()?.pointOut());
 scroller.addEventListener("pointermove", (event) => {
-  if (at && !isBook() && event.pointerType !== "touch") scroller.style.cursor = anyDesk().point(event) ? "pointer" : "";
+  if (at && !isBook() && event.pointerType !== "touch") scroller.classList.toggle("over", anyDesk().point(event));
 });
 
 world.addEventListener("click", (event) => {
