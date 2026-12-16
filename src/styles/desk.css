@@ -307,21 +307,28 @@
 }
 /* first visit only */
 #hello {
-  text-wrap: balance;
   position: absolute;
+  left: var(--dx);
+  top: var(--dy);
   z-index: 3;
-  transform: translate(-50%, calc(-100% - 12px));
+  transform: translate(-50%, calc(-100% - 4px)) scale(0.94);
   width: max-content;
-  max-width: min(27vw, 460px);
-  text-align: center;
-  font: 400 clamp(1.1rem, 1.55vw, 1.6rem)/1.2 var(--serif);
+  padding: 11px 22px 12px;
+  border-radius: 99px;
+  background: #fffaf0;
+  box-shadow: 0 8px 24px #3a1c0866;
+  font: 400 clamp(1.1rem, 1.45vw, 1.45rem)/1.2 var(--serif);
   color: #33230f;
+  white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.7s;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
   pointer-events: none;
 }
 #hello.on {
   opacity: 1;
+  transform: translate(-50%, calc(-100% - 12px));
 }
 #hello .to {
   display: none;

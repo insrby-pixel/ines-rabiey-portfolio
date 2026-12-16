@@ -44,6 +44,7 @@ const list = (items, draw) => items.map(draw).join("\n");
 
 // A mouse click, not an arrow: the button opens something, it does not scroll.
 const CLICK_ICON = `<svg class="ck" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.2 9.2l3.9 11.2 2.2-4.9 4.9-2.2z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 3v3M3 8.4h3M4.6 4.6l2.1 2.1M12.3 4.6l-1.6 1.9M4.6 12.3l1.9-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const SCROLL_ICON = `<svg viewBox="0 0 20 28" width="18" height="25" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="25" rx="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 7v5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 const CODE_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.5 6.5L3 12l5.5 5.5M15.5 6.5L21 12l-5.5 5.5M13.6 4.5l-3.2 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 // Invisible buttons over the objects. Their place comes from the 3D scene itself (tools/stills.mjs measures it).
@@ -134,7 +135,8 @@ function worldLayer(c, track, pictures, assets) {
             `<button class="ctb" type="button" data-n="${i + 1}" aria-label="${t(p.name)}. ${t(p.caseStudy.title)}"><span>${t(p.name)}</span></button>`,
         );
   return `<div class="wset" id="w-${track}" data-track="${track}" hidden>
-<div class="wc"><article class="intro" data-i="0"><h3>${t(c.objects[track].line)}</h3>${cartridges}</article>
+<div class="wc"><article class="intro" data-i="0"><h3>${t(c.objects[track].line)}</h3>${cartridges}
+<button class="begin" type="button" data-n="1">${SCROLL_ICON}<span class="pt">${t(c.objects[track].start)}</span><span class="to">${t(c.objects[track].startTouch)}</span></button></article>
 ${list(projects, (p, i) => projectText(c, track, p, i))}</div>
 <nav class="wn" aria-label="${t(c.objects[track].label)}"><button type="button" class="ar" data-d="-1" aria-label="${t(c.ui.prev)}">←</button>${projects.map((p, i) => `<button type="button" data-n="${i + 1}">${t(p.name)}</button>`).join("")}<button type="button" class="ar" data-d="1" aria-label="${t(c.ui.next)}">→</button></nav>
 </div>
@@ -232,7 +234,7 @@ ${loadingScreen(c.loading, paths.assets, t)}
 <div id="scene">
 <div class="cam" id="cam"><picture><source media="(max-width:760px)" srcset="${paths.assets}scene/desk-mobile${suffix}.webp"><img src="${paths.assets}scene/desk-desktop${suffix}.webp" alt="${t(ALT[lang])}" fetchpriority="high"></picture>
 ${spots(c, lang, positions, links)}
-<p id="hello" style="left:${(monitor[0] + monitor[2] / 2).toFixed(2)}%;top:${monitor[1]}%"><span class="pt">${t(ui.hello)}</span><span class="to">${t(ui.helloT)}</span></p>
+<p id="hello" style="--dx:${(monitor[0] + monitor[2] / 2).toFixed(2)}%;--dy:${monitor[1]}%;--my:${positions.mobile.ux[1]}%"><span class="pt">${t(ui.hello)}</span><span class="to">${t(ui.helloT)}</span></p>
 </div>
 <nav class="nav" aria-label="Menu"><a class="src" href="${REPOSITORY}" ${NEW_TAB} aria-label="${t(SOURCE[lang][1])}" title="${t(SOURCE[lang][1])}">${CODE_ICON}<span>${SOURCE[lang][0]}</span></a><a href="${links.resume}" ${NEW_TAB}>${t(ui.resume)}</a><a href="${links[other]}" lang="${other}" hreflang="${other}">${t(c.otherLanguage)}</a><a class="cta" href="mailto:${EMAIL}" data-mail>${t(ui.email)}</a></nav>
 <div class="tag"><p class="me"><img src="${paths.assets}lettering/plate${suffix}.webp" alt="Ines Rabiey, ${t(ui.mytitle)}" width="1120" height="392"></p><h1>${tagline}</h1><p>${t(c.place)}<span><i aria-hidden="true"></i>${t(c.availability)}</span></p></div>

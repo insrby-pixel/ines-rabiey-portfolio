@@ -28,7 +28,7 @@
 #loader.open {
   --hole: 80vmax;
   pointer-events: none;
-  transition: --hole 0.8s cubic-bezier(0.6, 0, 0.3, 1);
+  transition: --hole 0.42s cubic-bezier(0.6, 0, 0.3, 1);
 }
 #loader.open > * {
   opacity: 0;
@@ -73,12 +73,12 @@
   border-radius: 9px;
   background: #f2b33d;
   transform: translateX(-96%);
-  animation: ld-bar 6s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
+  animation: ld-bar 1.3s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
 }
 #loader.full .bar i {
   animation: none;
   transform: none;
-  transition: transform 0.24s;
+  transition: transform 0.1s;
 }
 @keyframes ld-bar {
   to {
@@ -87,25 +87,22 @@
 }
 
 .plane {
-  position: absolute;
-  left: 0;
-  top: 0;
-  offset-path: path("M164 103Q126 18 80 106");
-  offset-anchor: center;
-  animation: ld-fly 2.9s cubic-bezier(0.45, 0.05, 0.4, 1) infinite;
+  transform-box: view-box;
+  transform-origin: 131.6px 135.8px;
+  animation: ld-fly 0.75s 0.05s cubic-bezier(0.45, 0.05, 0.5, 1) both;
 }
 @keyframes ld-fly {
-  0% {
-    offset-distance: 2%;
-    scale: 0.5;
+  to {
+    transform: rotate(-145.8deg);
   }
-  40% {
-    scale: 1;
-  }
-  80%,
-  100% {
-    offset-distance: 98%;
-    scale: 0.5;
+}
+.route {
+  stroke-dasharray: 1;
+  animation: ld-route 0.75s 0.05s cubic-bezier(0.45, 0.05, 0.5, 1) both;
+}
+@keyframes ld-route {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 .bees {
@@ -170,25 +167,23 @@
   color: #fbf5e6;
   font: 400 3.4rem/1 var(--serif);
   transform-origin: 50% 130%;
-  animation: ld-deal 2.6s ease-in-out infinite;
+  animation: ld-deal 0.7s ease-out both;
 }
 @keyframes ld-deal {
-  0%,
-  100% {
+  from {
     transform: none;
   }
-  35%,
-  75% {
+  to {
     transform: rotate(calc((var(--i) - 1.5) * 21deg));
   }
 }
 .say {
   transform-origin: 60px 140px;
-  animation: ld-pop 0.45s 0.15s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation: ld-pop 0.35s 0.05s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 .say.two {
   transform-origin: 180px 220px;
-  animation-delay: 0.9s;
+  animation-delay: 0.35s;
 }
 .say text {
   font: 400 34px var(--serif);

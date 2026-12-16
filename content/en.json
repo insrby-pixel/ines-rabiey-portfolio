@@ -8,15 +8,21 @@
   "objects": {
     "games": {
       "label": "Game portfolio",
-      "line": "Game on!"
+      "line": "Game on!",
+      "start": "Scroll or pick a game",
+      "startTouch": "Swipe or pick a game"
     },
     "ux": {
       "label": "UX portfolio",
-      "line": "Let’s monitor the situation"
+      "line": "Let’s monitor the situation",
+      "start": "Scroll or pick a project",
+      "startTouch": "Swipe or pick a project"
     },
     "marketing": {
       "label": "Marketing portfolio",
-      "line": "A good call to action"
+      "line": "A good call to action",
+      "start": "Scroll or pick an app",
+      "startTouch": "Swipe or pick an app"
     },
     "books": {
       "label": "Freelance",

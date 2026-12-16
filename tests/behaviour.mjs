@@ -93,6 +93,8 @@ for (const [width, height, file] of [
     await page.keyboard.press("Enter");
     await wait(2000);
     check(!(await worldClosed()), `${at}${track} opens`);
+    const invite = await page.locator(`#w-${track} .begin`).boundingBox();
+    check(invite && invite.x >= 0 && invite.x + invite.width <= width && invite.y + invite.height <= height, `${at}${track}: no "scroll or pick" message`);
 
     if (track === "games") {
       await wait(1500);

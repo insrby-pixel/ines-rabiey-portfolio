@@ -587,40 +587,38 @@ document.addEventListener("click", (event) => {
 });
 
 // ---------- the loading screen ----------
-// It leaves when the 3D desk is ready, but stays long enough to read the fact. A click or a key skips it.
+// It is short on purpose: about a second, then it opens on the desk. If the 3D needs more time than that
+// we stop waiting for it: the still picture is already there. A click or a key skips it.
 const loader = $("loader");
-const LOADING = { shortest: 2800, longest: 9000 };
+const LOADING = { shortest: 850, longest: 1500, emergency: 8000 };
+const shownAt = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now();
 let loadingDone;
 const loaded = new Promise((resolve) => (loadingDone = resolve));
 function finishLoading() {
-  if (!loader?.isConnected || loader.classList.contains("open")) return loadingDone();
+  if (!loader?.isConnected || loader.classList.contains("full")) return;
   loader.classList.add("full"); // fills the bar
   setTimeout(() => {
     loader.classList.add("open");
     setTimeout(() => {
       loader.remove();
       loadingDone();
-    }, 850);
-  }, 260);
+    }, 430);
+  }, 100);
 }
-const finishWhenRead = () => setTimeout(finishLoading, Math.max(0, LOADING.shortest - performance.now()));
+const finishAfter = (ms) => setTimeout(finishLoading, Math.max(0, shownAt + ms - performance.now()));
 if (loader) {
   loader.addEventListener("click", finishLoading);
   addEventListener("keydown", finishLoading, { once: true });
-  setTimeout(finishLoading, LOADING.longest); // a slow connection still gets the still picture
+  addEventListener("load", () => finishAfter(LOADING.longest));
+  finishAfter(LOADING.emergency);
 } else loadingDone();
 
-// First visit of the session: one short line above the computer, for five seconds.
+// Every time someone lands on the desk: one short line above the computer, for five seconds.
+// It does not come back after a visit to a portfolio.
 let greeted = false;
 function greet() {
-  if (greeted || at || panelOpen || phone.matches) return;
+  if (greeted || at || panelOpen || location.hash) return;
   greeted = true;
-  try {
-    if (sessionStorage.getItem("hello")) return;
-    sessionStorage.setItem("hello", "1");
-  } catch {
-    /* private window: just show it */
-  }
   const hello = $("hello");
   hello.classList.add("on");
   const timer = setTimeout(() => hello.classList.remove("on"), 5000);
@@ -636,12 +634,13 @@ function greet() {
   }
 }
 
+loaded.then(greet);
+
 // ---------- the 3D desk loads last ----------
 function showDesk() {
   desk = loadedDesk;
   loadedDesk = null;
   stage.classList.add("live");
-  loaded.then(greet);
 }
 
 async function loadDesk() {
@@ -671,11 +670,11 @@ async function loadDesk() {
   } catch (error) {
     console.warn("The 3D desk did not load, so the still picture stays.", error);
   }
-  finishWhenRead();
+  finishAfter(LOADING.shortest);
   openFromAddress();
 }
 
 if (calm.matches || navigator.connection?.saveData) {
-  finishWhenRead();
+  finishAfter(LOADING.shortest);
   openFromAddress();
 } else addEventListener("load", () => setTimeout(loadDesk, 60));

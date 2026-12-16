@@ -320,6 +320,68 @@
 .incase .more {
   opacity: 0;
 }
+/* On the first screen of every device: you can scroll, or pick something. */
+.begin {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(10px, 2.2svh, 20px) + 64px); /* just above the bar with the projects */
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: #ffd27a;
+  box-shadow: 0 8px 24px #0005;
+  color: #2b2a1f;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.wset[data-track="games"] .begin {
+  bottom: clamp(10px, 2.2svh, 20px); /* no bar there, the cartridges do that job */
+}
+.begin:hover {
+  background: #fff0c8;
+}
+.begin .to {
+  display: none;
+}
+.begin path {
+  animation: wheel 1.5s ease-in-out infinite;
+}
+@keyframes wheel {
+  0%,
+  20% {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  71% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@media (hover: none) {
+  .begin .pt {
+    display: none;
+  }
+  .begin .to {
+    display: inline;
+  }
+  .begin {
+    padding-left: 22px;
+  }
+  .begin svg {
+    display: none; /* no mouse on a phone */
+  }
+}
 /* The full title of the thesis, under "MSc thesis". */
 .wc h3 small {
   display: block;

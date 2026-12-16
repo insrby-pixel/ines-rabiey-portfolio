@@ -8,15 +8,21 @@
   "objects": {
     "games": {
       "label": "Portfolio de Jeux",
-      "line": "À vous de jouer!"
+      "line": "À vous de jouer!",
+      "start": "Faites défiler ou choisissez un jeu",
+      "startTouch": "Glissez ou choisissez un jeu"
     },
     "ux": {
       "label": "Portfolio UX",
-      "line": "Des projets qui crèvent l’écran"
+      "line": "Des projets qui crèvent l’écran",
+      "start": "Faites défiler ou choisissez un projet",
+      "startTouch": "Glissez ou choisissez un projet"
     },
     "marketing": {
       "label": "Portfolio marketing",
-      "line": "Un bon appel à l’action"
+      "line": "Un bon appel à l’action",
+      "start": "Faites défiler ou choisissez une appli",
+      "startTouch": "Glissez ou choisissez une appli"
     },
     "books": {
       "label": "Freelance",

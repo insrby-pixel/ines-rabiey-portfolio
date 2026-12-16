@@ -154,7 +154,8 @@
 }
 @media (max-width: 760px) {
   #hello {
-    display: none;
+    left: 50%;
+    top: var(--my);
   }
   .stage {
     height: auto;
@@ -436,6 +437,14 @@
   }
   .wn {
     background: #1c140cc0;
+  }
+  .begin {
+    bottom: auto;
+    top: calc(53.5svh + 62px);
+  }
+  .wset[data-track="games"] .begin {
+    bottom: auto;
+    top: calc(53.5svh - 54px);
   }
   .more {
     right: auto;
