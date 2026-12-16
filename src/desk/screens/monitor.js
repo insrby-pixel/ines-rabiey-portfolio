@@ -96,7 +96,12 @@ function drawWindow(g, w, h, t, { project: open, projects, act, hover, slides, n
   g.roundRect(left + 20, top + 18, right - left - 40, bottom - top - 34, 16);
   g.clip();
   box(g, left + 26, y, right - left - 52, bottom - top, 16, C.paper);
-  text(g, project.headline, left + 72, y + 108, project.headline.length > 30 ? 68 : 84, SERIF, C.ink, 490, 0.98, "left", 5);
+  const { headline } = project;
+  if (project.subtitle) {
+    // The thesis: say what it is, then its full title.
+    text(g, project.name, left + 72, y + 92, 40, `600 ${SANS}`, FOLDER_COLORS[open], 490, 1, "left", 1);
+    text(g, headline, left + 72, y + 152, 54, SERIF, C.ink, 500, 1.06, "left", 7);
+  } else text(g, headline, left + 72, y + 108, headline.length > 30 ? 68 : 84, SERIF, C.ink, 490, 0.98, "left", 5);
   box(g, left + 72, y + 452, 400, 108, 24, FOLDER_COLORS[open]);
   text(g, project.result.value, left + 100, y + 526, 66, SERIF, open > 2 ? C.ink : C.cream, 350, 1, "left", 1);
 

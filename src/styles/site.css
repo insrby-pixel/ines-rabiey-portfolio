@@ -1,5 +1,6 @@
 /* Order matters: small-screens.css overrides the rest. */
 @import "./base.css";
+@import "./loader.css";
 @import "./desk.css";
 @import "./buttons.css";
 @import "./panel.css";

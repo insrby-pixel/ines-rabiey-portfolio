@@ -12,7 +12,7 @@ I work in three fields that usually need three portfolios: game design, UX and m
 
 A few rules guided every decision:
 
-- **Fast first.** You see the desk right away as a picture. The 3D arrives after, on top of it, and lines up with it exactly.
+- **A soft landing.** A short loading screen shares one fact about me, a different one each visit, while the 3D gets ready. Behind it there is already a still picture of the desk, so the page works even if the 3D never arrives.
 - **Nobody gets stuck.** Every project is also in a plain list ("Show Outline"), the resume and email are one click away from anywhere, and Escape always goes back.
 - **The text is real text.** Nothing important is only inside the 3D. Search engines, screen readers and people without 3D get everything.
 - **Both languages are equal.** French is written, not translated word for word.
@@ -24,7 +24,7 @@ A few rules guided every decision:
 | ![The console turned on its side, showing a phone game](docs/console.jpg) | ![The computer, showing Plush Parade in a folder window](docs/computer.jpg) |
 
 1. `build.mjs` turns the text in `content/` into two complete HTML pages, one per language.
-2. The browser shows a still picture of the desk, with invisible buttons placed over each object.
+2. The browser shows the loading screen, then a still picture of the desk with invisible buttons placed over each object.
 3. Once the page has loaded, `src/desk/` starts the 3D scene in the same position and fades it in.
 4. When you open an object, the device leaves the desk and floats in front of you. Scrolling moves from one project to the next, and one more scroll after the last project takes you back to the desk.
 
@@ -56,6 +56,7 @@ The 3D models are a first version. The plan is to remake them one by one, starti
 content/          every word on the site (en.json, fr.json) and which pictures go where
 src/
   html.mjs        turns the content into HTML
+  loader.mjs      the loading screen and its small scenes
   page.js         opening, closing, scrolling, the keyboard, the book and its form
   desk/
     desk.js       the 3D scene

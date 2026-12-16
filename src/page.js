@@ -237,7 +237,11 @@ scroller.addEventListener("click", (event) => {
   if (!at || dragged || isBook()) return;
   const hit = anyDesk().tap(event);
   if (hit === "menu") pressStart();
-  else if (hit) goTo(hit);
+  else if (hit) {
+    const n = hit === "home" ? 0 : hit;
+    anyDesk().skipTo(n); // the projects in between fly past, but their text stays out of the way
+    goTo(n);
+  }
 });
 scroller.addEventListener("pointerleave", () => anyDesk()?.pointOut());
 scroller.addEventListener("pointermove", (event) => {
@@ -582,6 +586,30 @@ document.addEventListener("click", (event) => {
     .catch(() => {});
 });
 
+// ---------- the loading screen ----------
+// It leaves when the 3D desk is ready, but stays long enough to read the fact. A click or a key skips it.
+const loader = $("loader");
+const LOADING = { shortest: 2800, longest: 9000 };
+let loadingDone;
+const loaded = new Promise((resolve) => (loadingDone = resolve));
+function finishLoading() {
+  if (!loader?.isConnected || loader.classList.contains("open")) return loadingDone();
+  loader.classList.add("full"); // fills the bar
+  setTimeout(() => {
+    loader.classList.add("open");
+    setTimeout(() => {
+      loader.remove();
+      loadingDone();
+    }, 850);
+  }, 260);
+}
+const finishWhenRead = () => setTimeout(finishLoading, Math.max(0, LOADING.shortest - performance.now()));
+if (loader) {
+  loader.addEventListener("click", finishLoading);
+  addEventListener("keydown", finishLoading, { once: true });
+  setTimeout(finishLoading, LOADING.longest); // a slow connection still gets the still picture
+} else loadingDone();
+
 // First visit of the session: one short line above the computer, for five seconds.
 let greeted = false;
 function greet() {
@@ -613,7 +641,7 @@ function showDesk() {
   desk = loadedDesk;
   loadedDesk = null;
   stage.classList.add("live");
-  greet();
+  loaded.then(greet);
 }
 
 async function loadDesk() {
@@ -643,8 +671,11 @@ async function loadDesk() {
   } catch (error) {
     console.warn("The 3D desk did not load, so the still picture stays.", error);
   }
+  finishWhenRead();
   openFromAddress();
 }
 
-if (calm.matches || navigator.connection?.saveData) openFromAddress();
-else addEventListener("load", () => setTimeout(loadDesk, 60));
+if (calm.matches || navigator.connection?.saveData) {
+  finishWhenRead();
+  openFromAddress();
+} else addEventListener("load", () => setTimeout(loadDesk, 60));

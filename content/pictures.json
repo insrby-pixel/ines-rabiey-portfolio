@@ -12,7 +12,7 @@
       "plush-parade": ["plush-parade-key-art", "plush-parade-outfits", "plush-parade-themes"],
       "lucky-me": ["lucky-me-key-art", "lucky-me-level", "lucky-me-dojo"],
       "card-game": [],
-      "fire-keeper": ["fire-keeper-gameplay", "fire-keeper-logo"]
+      "fire-keeper": ["fire-keeper-logo", "fire-keeper-gameplay"]
     },
     "ux": {
       "reckless-rivals": ["reckless-rivals-three-screens", "reckless-rivals-map", "reckless-rivals-key-art"],

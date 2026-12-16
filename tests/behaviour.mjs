@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
-const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", mp4: "video/mp4" };
+const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", svg: "image/svg+xml", png: "image/png", mp4: "video/mp4" };
 const server = createServer((request, response) => {
   const path = new URL(request.url, "http://x").pathname;
   try {
@@ -44,7 +44,9 @@ for (const [width, height, file] of [
   page.on("pageerror", (error) => problems.push(at + error.message));
   page.on("response", (response) => response.status() > 399 && !response.url().includes("favicon") && problems.push(response.url()));
   await page.goto(URL_OF(file));
+  check((await page.locator("#loader figure:visible").count()) === 1, `${at}the loading screen shows one fact`);
   await page.waitForFunction(() => window.desk3d, null, { timeout: 90000 });
+  await page.waitForFunction(() => !document.getElementById("loader"), null, { timeout: 12000 }); // it always leaves
   await wait(1200);
 
   // ---------- the desk ----------
@@ -161,6 +163,27 @@ for (const [width, height, file] of [
     }
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${width}-${track}.png` });
 
+    if (track === "marketing") {
+      // The arrow at the top of the phone screen goes back to all the apps.
+      await wait(1200);
+      const arrow = await run(() => {
+        for (let y = 30; y < innerHeight / 2; y += 12)
+          for (let x = innerWidth * 0.25; x < innerWidth * 0.7; x += 12)
+            if (window.desk3d.tap({ clientX: x, clientY: y }) === "home") return [x + 8, y + 8];
+        return null;
+      });
+      check(arrow, `${at}no back arrow on the phone`);
+      if (arrow) await page.mouse.click(...arrow);
+      await wait(2800);
+      check((await run(() => document.querySelector("#w-marketing").dataset.at)) === "0", `${at}the arrow goes back to the apps`);
+      await run(() => {
+        const scroll = document.getElementById("ws");
+        scroll.scrollTop = scroll.clientHeight * 0.9 * 5;
+        scroll.focus();
+      });
+      await wait(2200);
+    }
+
     // One more step after the last project leads back to the desk, with the focus where it was.
     await page.keyboard.press("ArrowDown");
     await wait(3600);
@@ -200,6 +223,7 @@ for (const [width, height, file] of [
 const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
 await page.goto(URL_OF("index"));
+check((await page.locator("#loader").count()) === 0, "reduced motion: no loading screen");
 await page.click("#spot-games");
 check((await page.locator("#p-list [data-n]").count()) === 15, "reduced motion: list");
 await page.click('#p-list [data-open=games][data-n="2"]');

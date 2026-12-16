@@ -12,7 +12,7 @@ import { chromium } from "playwright";
 const WIDTH = 2760;
 const HEIGHT = 1500;
 const SCENE = "public/assets/scene";
-const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp" };
+const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", webp: "image/webp" };
 
 const server = createServer((request, response) => {
   const path = new URL(request.url, "http://x").pathname;
@@ -41,23 +41,18 @@ for (const [file, suffix] of [
   writeFileSync("/tmp/desk.png", Buffer.from(url.split(",")[1], "base64"));
   execFileSync("convert", ["/tmp/desk.png", "-quality", "82", `${SCENE}/desk-desktop${suffix}.webp`]);
 
+  // The picture people see when the link is shared, on LinkedIn for example.
+  const share = await page.evaluate(() => window.desk3d.tools.share(2400, 1260));
+  writeFileSync("/tmp/share.png", Buffer.from(share.split(",")[1], "base64"));
+  execFileSync("convert", ["/tmp/share.png", "-resize", "1200x630", "-quality", "88", `${SCENE}/share${suffix}.jpg`]);
+
   if (!suffix) {
-    // The picture people see when the link is shared.
-    execFileSync("convert", [
-      "/tmp/desk.png",
-      "-resize",
-      "1200x630^",
-      "-gravity",
-      "center",
-      "-extent",
-      "1200x630",
-      "-quality",
-      "86",
-      `${SCENE}/share.jpg`,
-    ]);
     const positions = JSON.parse(readFileSync("content/positions.json", "utf8"));
-    positions.desktop = await page.evaluate(([w, h]) => window.desk3d.tools.positions(w, h), [WIDTH, HEIGHT]);
-    writeFileSync("content/positions.json", `${JSON.stringify(positions, null, 2)}\n`);
+    const measured = await page.evaluate(([w, h]) => window.desk3d.tools.positions(w, h), [WIDTH, HEIGHT]);
+    if (JSON.stringify(measured) !== JSON.stringify(positions.desktop)) {
+      positions.desktop = measured;
+      writeFileSync("content/positions.json", `${JSON.stringify(positions, null, 2)}\n`);
+    }
   }
   await page.close();
 }

@@ -100,6 +100,17 @@
     "uxP": "UX portfolio",
     "marketP": "Marketing portfolio"
   },
+  "loading": {
+    "label": "Loading",
+    "question": "Did you know?",
+    "facts": {
+      "globe": "I moved from France to Canada by myself, at 16!",
+      "bees": "I drew more than 30 bee emotes for a Discord server.",
+      "campfire": "My team made a game called Fire Keeper in one weekend.",
+      "cards": "I designed, printed and cut a whole card game to test it with real players.",
+      "translation": "I translated a full game into Quebec French."
+    }
+  },
   "projects": {
     "games": [
       {
@@ -420,7 +431,8 @@
       {
         "slug": "thesis",
         "name": "MSc thesis",
-        "headline": "When more senses make games better",
+        "subtitle": "The Impact of Multisensory Integration on Decision, Cognition and User Experience",
+        "headline": "The Impact of Multisensory Integration on Decision, Cognition and User Experience",
         "challenge": "There was little evidence on when engaging other senses helps players, and when it gets in their way.",
         "whatIDid": "Interviewed 10 players to design 5 sensory scenarios, then ran a survey where 96 players rated them.",
         "result": {
@@ -428,7 +440,7 @@
           "label": "in the study"
         },
         "caseStudy": {
-          "title": "When more senses make games better (and when they don’t)",
+          "title": "The Impact of Multisensory Integration on Decision, Cognition and User Experience",
           "role": "Researcher",
           "team": "Solo, with a faculty supervisor",
           "where": "MSc thesis, HEC Montréal",

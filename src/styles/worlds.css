@@ -320,3 +320,16 @@
 .incase .more {
   opacity: 0;
 }
+/* The full title of the thesis, under "MSc thesis". */
+.wc h3 small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.5em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+@media (min-width: 761px) {
+  .wc article:has(h3 small) .c0 {
+    top: max(28%, calc(12% + 138px));
+  }
+}

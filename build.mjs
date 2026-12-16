@@ -46,6 +46,8 @@ const paths = {
   styles: assets + versioned("css/site.css"),
   page: assets + versioned("js/page.js"),
   desk: `./${versioned("js/desk.js").replace("js/", "")}`, // relative to page.js
+  icon: assets + versioned("logos/icon.svg"),
+  share: { en: assets + versioned("scene/share.jpg"), fr: assets + versioned("scene/share-fr.jpg") },
   pages: preview ? { en: "index.html", fr: "fr.html" } : { en: "/", fr: "/fr/" },
   resume: preview ? `${SITE}/` : "/",
 };
@@ -67,6 +69,7 @@ if (serve) {
     json: "application/json",
     webp: "image/webp",
     png: "image/png",
+    svg: "image/svg+xml",
     jpg: "image/jpeg",
     mp4: "video/mp4",
     pdf: "application/pdf",

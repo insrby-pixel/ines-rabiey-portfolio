@@ -214,6 +214,28 @@ function drawHome(g, w, h, t, { text: ui, posts, mode, hover }) {
   });
 }
 
+// The arrow at the top of every post, back to the screen with all the apps.
+const HOME_ICON = 6; // its place in the hover list, after the five apps
+function drawBackArrow(g, shown, over) {
+  g.save();
+  g.translate(84 - (1 - shown) * 60, 88);
+  g.scale(1 + 0.12 * over, 1 + 0.12 * over);
+  g.globalAlpha = shown;
+  dot(g, 0, 5, 42, "rgba(46,42,30,.28)");
+  dot(g, 0, 0, 42, over > 0.5 ? C.honey : C.cream);
+  g.strokeStyle = C.ink;
+  g.lineWidth = 7;
+  g.lineCap = g.lineJoin = "round";
+  g.beginPath();
+  g.moveTo(18, 0);
+  g.lineTo(-18, 0);
+  g.moveTo(-3, -16);
+  g.lineTo(-19, 0);
+  g.lineTo(-3, 16);
+  g.stroke();
+  g.restore();
+}
+
 // position is how far the feed is scrolled: 0 is the home screen, 1 the first post, 2 the second...
 export function drawPhone(g, w, h, t, state) {
   const { mode, position = 0, act = 9, posts, text: ui } = state;
@@ -228,6 +250,7 @@ export function drawPhone(g, w, h, t, state) {
     return [];
   }
 
+  const { hover } = state;
   let tappable = [];
   if (position < 1) {
     g.save();
@@ -247,5 +270,10 @@ export function drawPhone(g, w, h, t, state) {
     POSTS[post.slug](g, w, h, t, Math.round(position) === i + 1 ? act : 0, { ...post, percent: ui.pct });
     g.restore();
   });
+  if (position > 0.6) {
+    const shown = clamp((position - 0.6) / 0.4);
+    drawBackArrow(g, shown, hover?.[HOME_ICON] || 0);
+    if (shown === 1) tappable = [{ x: 0, y: 0, w: 170, h: 170, go: "home", icon: HOME_ICON }];
+  }
   return tappable;
 }

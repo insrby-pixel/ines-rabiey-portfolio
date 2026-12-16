@@ -1,0 +1,210 @@
+/* The loading screen. src/loader.mjs draws the scenes, page.js takes it away. */
+@property --hole {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+#loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  place-content: center;
+  justify-items: center;
+  gap: 30px;
+  padding: 24px;
+  color: #fdf1d6;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, #fff3d017 0 min(38vmin, 340px), #0000 calc(min(38vmin, 340px) + 1px)),
+    radial-gradient(circle at 50% 42%, #fff3d00d 0 min(52vmin, 460px), #0000 calc(min(52vmin, 460px) + 1px)), #2c4634;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #0000 var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, #0000 var(--hole), #000 calc(var(--hole) + 1px));
+}
+#loader.on {
+  display: grid;
+}
+/* A round hole opens on the desk, like at the start of a level. */
+#loader.open {
+  --hole: 80vmax;
+  pointer-events: none;
+  transition: --hole 0.8s cubic-bezier(0.6, 0, 0.3, 1);
+}
+#loader.open > * {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#loader figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+#loader .art {
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+#loader figcaption {
+  max-width: min(88vw, 620px);
+  min-height: 5.4rem;
+  font: 400 clamp(1.5rem, 2.6vw, 2.05rem)/1.18 var(--serif);
+  text-wrap: balance;
+}
+#loader figcaption b {
+  display: block;
+  margin-bottom: 10px;
+  font:
+    600 1rem/1.2 Geist,
+    system-ui,
+    sans-serif;
+  color: #f5cf8a;
+}
+#loader .bar {
+  width: min(260px, 60vw);
+  height: 12px;
+  border-radius: 9px;
+  background: #ffffff24;
+  overflow: hidden;
+}
+#loader .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: #f2b33d;
+  transform: translateX(-96%);
+  animation: ld-bar 6s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
+}
+#loader.full .bar i {
+  animation: none;
+  transform: none;
+  transition: transform 0.24s;
+}
+@keyframes ld-bar {
+  to {
+    transform: translateX(-12%);
+  }
+}
+
+.plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  offset-path: path("M164 103Q126 18 80 106");
+  offset-anchor: center;
+  animation: ld-fly 2.9s cubic-bezier(0.45, 0.05, 0.4, 1) infinite;
+}
+@keyframes ld-fly {
+  0% {
+    offset-distance: 2%;
+    scale: 0.5;
+  }
+  40% {
+    scale: 1;
+  }
+  80%,
+  100% {
+    offset-distance: 98%;
+    scale: 0.5;
+  }
+}
+.bees {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bees i {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  margin: 0 -5px;
+  border: 5px solid #fbf5e6;
+  border-radius: 50%;
+  background-color: #9cc7bd;
+  background-size: 600% 100%;
+  background-position-x: calc(var(--n) * 20%);
+  animation: ld-hop 0.9s calc(var(--n) * -0.15s) ease-in-out infinite alternate;
+}
+.bees i:nth-child(2) {
+  width: 144px;
+  height: 144px;
+}
+@keyframes ld-hop {
+  from {
+    transform: translateY(14px) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-14px) rotate(5deg);
+  }
+}
+.flame {
+  transform-origin: 120px 178px;
+  animation: ld-flame 0.7s ease-in-out infinite alternate;
+}
+.flame.small {
+  animation-duration: 0.5s;
+}
+@keyframes ld-flame {
+  from {
+    transform: scale(0.94, 1.04) skewX(-2deg);
+  }
+  to {
+    transform: scale(1.04, 0.93) skewX(3deg);
+  }
+}
+.cards {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.cards i {
+  grid-area: 1 / 1;
+  width: 92px;
+  height: 134px;
+  display: grid;
+  place-items: center;
+  border: 7px solid #fbf5e6;
+  border-radius: 14px;
+  background: var(--c);
+  color: #fbf5e6;
+  font: 400 3.4rem/1 var(--serif);
+  transform-origin: 50% 130%;
+  animation: ld-deal 2.6s ease-in-out infinite;
+}
+@keyframes ld-deal {
+  0%,
+  100% {
+    transform: none;
+  }
+  35%,
+  75% {
+    transform: rotate(calc((var(--i) - 1.5) * 21deg));
+  }
+}
+.say {
+  transform-origin: 60px 140px;
+  animation: ld-pop 0.45s 0.15s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.say.two {
+  transform-origin: 180px 220px;
+  animation-delay: 0.9s;
+}
+.say text {
+  font: 400 34px var(--serif);
+  text-anchor: middle;
+  fill: #2e2a1e;
+}
+@keyframes ld-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@media (max-height: 560px) {
+  #loader .art {
+    zoom: 0.65;
+  }
+  #loader {
+    gap: 14px;
+  }
+}

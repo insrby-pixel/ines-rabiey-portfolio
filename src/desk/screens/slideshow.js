@@ -2,14 +2,23 @@
 import { C, MEDIA, box, dot, isTall, picture, sizeOf } from "./draw.js";
 
 const STILL = 4200; // how long a picture stays, in ms
+const OPENING = 1500; // the key art on the console: a quick title screen, then straight to the gameplay
 const CHANGE = 600; // how long the move to the next one takes
 
 export class Slideshow {
-  constructor(names, now) {
+  constructor(names, now, { opening = false } = {}) {
     this.names = names;
+    this.opening = opening && names.length > 1;
     this.index = 0;
     this.previous = -1;
     this.startedAt = now;
+  }
+
+  // How long the picture on screen stays. A video plays once, then we move on.
+  get stay() {
+    const media = MEDIA[this.current];
+    if (media?.duration) return media.duration * 1000 - 150;
+    return this.opening && this.index === 0 ? OPENING : STILL;
   }
 
   get current() {
@@ -35,9 +44,7 @@ export class Slideshow {
   }
 
   update(now) {
-    const media = MEDIA[this.current];
-    const stay = media?.duration ? media.duration * 1000 - 150 : STILL; // a video plays once, then we move on
-    if (now - this.startedAt > stay) this.next(now);
+    if (now - this.startedAt > this.stay) this.next(now);
     // Only the video on screen plays. The others wait, so they cost nothing.
     for (const name of this.names) {
       const m = MEDIA[name];
@@ -56,7 +63,7 @@ export class Slideshow {
     const change = Math.min(1, age / CHANGE);
     const before = this.previous >= 0 ? this.names[this.previous] : null;
     const bothTall = before && this.tall && isTall(before);
-    const zoom = MEDIA[this.current].play ? 0 : Math.min(1, age / STILL);
+    const zoom = MEDIA[this.current].play ? 0 : Math.min(1, age / this.stay);
 
     if (bothTall && change < 1) {
       // Phone screenshots swipe to the left, like in an app store.

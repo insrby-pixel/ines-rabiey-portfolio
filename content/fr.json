@@ -100,6 +100,17 @@
     "uxP": "Portfolio UX",
     "marketP": "Portfolio marketing"
   },
+  "loading": {
+    "label": "Chargement",
+    "question": "Le saviez-vous?",
+    "facts": {
+      "globe": "J’ai quitté la France pour le Canada toute seule, à 16 ans!",
+      "bees": "J’ai dessiné plus de 30 emotes d’abeilles pour un serveur Discord.",
+      "campfire": "Mon équipe a créé un jeu, Fire Keeper, en une seule fin de semaine.",
+      "cards": "J’ai conçu, imprimé et découpé tout un jeu de cartes pour le tester avec de vrais joueurs.",
+      "translation": "J’ai traduit un jeu complet en français québécois."
+    }
+  },
   "projects": {
     "games": [
       {
@@ -420,7 +431,8 @@
       {
         "slug": "thesis",
         "name": "Mémoire",
-        "headline": "Quand stimuler plus de sens améliore un jeu",
+        "subtitle": "The Impact of Multisensory Integration on Decision, Cognition and User Experience",
+        "headline": "The Impact of Multisensory Integration on Decision, Cognition and User Experience",
         "challenge": "Il y avait peu de données sur les moments où stimuler d’autres sens aide les joueurs, et ceux où cela leur nuit.",
         "whatIDid": "J’ai mené 10 entrevues pour concevoir 5 scénarios sensoriels, puis un sondage où 96 joueurs les ont évalués.",
         "result": {
@@ -428,7 +440,7 @@
           "label": "dans l’étude"
         },
         "caseStudy": {
-          "title": "Quand stimuler plus de sens améliore un jeu (et quand ça nuit)",
+          "title": "The Impact of Multisensory Integration on Decision, Cognition and User Experience",
           "role": "Chercheuse",
           "team": "En solo, avec une directrice de recherche",
           "where": "Mémoire de maîtrise, HEC Montréal",

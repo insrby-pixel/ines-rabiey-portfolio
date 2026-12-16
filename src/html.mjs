@@ -1,5 +1,6 @@
 // Turns the text in content/ into the HTML of the page. All of it is in the page from the start,
 // so search engines, screen readers and people without 3D get everything.
+import { loadingScreen } from "./loader.mjs";
 
 export const EMAIL = "inesrabiey@yahoo.com";
 export const REPOSITORY = "https://github.com/insrby-pixel/ines-rabiey-portfolio";
@@ -91,7 +92,7 @@ function spots(c, lang, positions, links) {
 function projectText(c, track, project, i) {
   const { ui } = c;
   return `<article data-i="${i + 1}" hidden>
-<h3>${t(project.name)}</h3>
+<h3>${t(project.name)}${project.subtitle ? `<small lang="en">${t(project.subtitle)}</small>` : ""}</h3>
 <div class="co c0"><h4>${t(ui.a)}</h4><p>${t(project.challenge)}</p></div>
 <div class="co c1"><h4>${t(ui.b)}</h4><p>${t(project.whatIDid)}</p></div>
 <div class="co c2"><h4>${t(ui.c)}</h4><p class="num">${t(project.result.value)}</p><p>${t(project.result.label)}</p></div>
@@ -208,8 +209,8 @@ export function renderPage({ lang, content: c, positions, pictures, paths, live,
   const here = lang === "fr" ? "/fr/" : "/";
   const head = live
     ? `<link rel="canonical" href="${site}${here}"><link rel="alternate" hreflang="en" href="${site}/"><link rel="alternate" hreflang="fr" href="${site}/fr/">
-<meta property="og:type" content="website"><meta property="og:url" content="${site}${here}"><meta property="og:title" content="${t(c.title)}"><meta property="og:description" content="${plainTagline}"><meta property="og:image" content="${site}/assets/scene/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">`
+<meta property="og:type" content="website"><meta property="og:url" content="${site}${here}"><meta property="og:title" content="${t(c.title)}"><meta property="og:description" content="${plainTagline}"><meta property="og:image" content="${site}${paths.share[lang]}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t(ALT[lang])}"><meta property="og:site_name" content="Ines Rabiey">`
     : `<meta name="robots" content="noindex">`;
 
   return `<!DOCTYPE html>
@@ -218,10 +219,12 @@ export function renderPage({ lang, content: c, positions, pictures, paths, live,
 <meta name="description" content="${plainTagline} ${t(c.place)}">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#cdbb92">
 ${head}
+<link rel="icon" type="image/svg+xml" href="${paths.icon}"><link rel="icon" type="image/png" sizes="32x32" href="${paths.icon.replace("icon.svg", "icon-32.png")}"><link rel="apple-touch-icon" href="${paths.icon.replace("icon.svg", "icon-180.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Marcellus&display=swap">
 <link rel="stylesheet" href="${paths.styles}">
 </head><body>
+${loadingScreen(c.loading, paths.assets, t)}
 
 <!-- The desk -->
 <div class="stage" id="stage" style="--cx0:${cx0};--cy0:${cy0};--cw:${cw};--ch:${ch}">

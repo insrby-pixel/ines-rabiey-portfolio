@@ -422,7 +422,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   let stop = -1; // the project we are resting on
   let stopAt = 0;
   let leaving = 0;
-  let target = 0; // a cartridge was clicked: skip the projects in between
+  let target = null; // a cartridge was clicked: skip the projects in between
   let targetUntil = 0;
   let caseOpen = 0;
   let caseOpenGoal = 0;
@@ -915,8 +915,8 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     hooks.leaving?.(leaving);
 
     let n = Math.round(shownPosition());
-    if (target) {
-      if (n === target || now > targetUntil) target = 0;
+    if (target !== null) {
+      if (n === target || now > targetUntil) target = null;
       else n = stop;
     }
     if (n !== stop) {
@@ -934,7 +934,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   function openSlides(now) {
     slides?.stop();
     const names = stop > 0 ? pictures[world]?.[projects[world][stop - 1].slug] : null;
-    slides = world !== "marketing" && names?.length ? new Slideshow(names, now) : null;
+    slides = world !== "marketing" && names?.length ? new Slideshow(names, now, { opening: world === "games" }) : null;
   }
 
   function moveIcons(dt) {
@@ -952,7 +952,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     let moving = false;
     const inserted = world === "games" ? stop - 1 : -1;
     cartridges.forEach((c, i) => {
-      const besideGoal = world === "games" && stop === 0 && !target && devices.games.held > 0.35 ? 1 : 0;
+      const besideGoal = world === "games" && stop === 0 && target === null && devices.games.held > 0.35 ? 1 : 0;
       if (c.beside !== besideGoal) {
         // They arrive one after the other and leave together.
         c.beside = clamp(c.beside + ((besideGoal ? 1 : -1) * dt) / (besideGoal ? 0.5 + i * 0.05 : 0.22));
@@ -1140,7 +1140,8 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       world = track;
       position = positionGoal = n;
       lean = leanGoal = leaving = caseOpen = caseOpenGoal = hint = standing = 0;
-      hoveredIcon = target = 0;
+      hoveredIcon = 0;
+      target = null;
       peeked = stop = -1;
       menuOpen = false;
       visible = true;
@@ -1203,7 +1204,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     point(event) {
       if (!world || caseOpenGoal) return false;
       const area = whatIsAt(event);
-      const icon = area && world !== "games" && (world !== "marketing" || position < 0.5) ? area.go : 0;
+      const icon = area && world !== "games" ? (area.icon ?? area.go) : 0;
       if (icon !== hoveredIcon) {
         hoveredIcon = icon;
         wake();
@@ -1214,7 +1215,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       if (hoveredIcon) wake();
       hoveredIcon = 0;
     },
-    // Returns the project number that was tapped, "menu" for START, or nothing.
+    // Returns the project number that was tapped, "home" for the back arrow on the phone, "menu" for START, or nothing.
     tap(event) {
       if (!world || caseOpenGoal) return null;
       const area = whatIsAt(event);
@@ -1246,7 +1247,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
 
     framesDrawn: () => renderer.info.render.frame,
 
-    // Only used by tools/stills.mjs: the still picture of the desk, and where each object is in it (in %).
+    // Only used by tools/stills.mjs: the picture people see when the link is shared, the still picture of the desk, and where each object is in it (in %).
     tools: {
       picture(w, h) {
         lookFromHome(w, h);
@@ -1255,6 +1256,29 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
         renderer.clear();
         renderer.render(deskScene, camera);
         const url = canvas.toDataURL("image/png");
+        resize();
+        return url;
+      },
+      // The three devices lifted towards you, with their names on, closer than on the real desk.
+      share(w, h) {
+        const { rest, shadow } = devices.marketing;
+        const place = rest.clone();
+        rest.set(3.02, -0.1, 0.75); // next to the name plate instead of in front of it
+        shadow.visible = false;
+        for (const d of Object.values(devices)) {
+          d.hover = 1;
+          placeDevice(d);
+        }
+        paintScreens(performance.now());
+        lookFromHome(w, h, { x: 0.22, y: 1.2, closer: 0.7 });
+        renderer.setPixelRatio(1);
+        renderer.setSize(w, h, false);
+        renderer.clear();
+        renderer.render(deskScene, camera);
+        const url = canvas.toDataURL("image/png");
+        rest.copy(place);
+        shadow.visible = true;
+        for (const d of Object.values(devices)) d.hover = 0;
         resize();
         return url;
       },
@@ -1293,13 +1317,14 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     },
   };
 
-  function lookFromHome(w, h) {
+  function lookFromHome(w, h, { x = HOME.target.x, y = HOME.target.y, closer = 1 } = {}) {
     camera.fov = DESK_FOV;
     camera.aspect = w / h;
     camera.setViewOffset(w, h, 0, 0, w, h);
-    const { elevation, distance, target: t } = HOME;
-    camera.position.set(t.x, t.y + distance * Math.sin(elevation), t.z + distance * Math.cos(elevation));
-    camera.lookAt(t);
+    const { elevation, target } = HOME;
+    const distance = HOME.distance * closer;
+    camera.position.set(x, y + distance * Math.sin(elevation), target.z + distance * Math.cos(elevation));
+    camera.lookAt(x, y, target.z);
     camera.updateMatrixWorld();
   }
 }
