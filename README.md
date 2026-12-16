@@ -31,6 +31,10 @@ A few rules guided every decision:
 Some details I like:
 
 - **The console turns on its side for phone games.** Reckless Rivals is a mobile game, so its screenshots are tall. The console rotates to fit them, then turns back for its wide key art.
+- **Phones get their own layout.** The desk becomes a tall picture with my name plate hanging above the shelf, the three portfolios stay under your thumb, and a project is one swipe away. I rebuilt it after testing on my own iPhone.
+
+  ![The phone version: the desk, the console, the phone and a case study](docs/phone.jpg)
+
 - **The screens are live drawings.** The console, the phone and the computer are 2D canvases mapped onto the 3D models. That is why folders can open and emotes can pop in.
 - **No real-time light.** The evening light is baked into textures in Blender, so the graphics card only has to show pictures.
 - **Nothing moves, nothing is drawn.** The desk stops rendering when it is still, and a slow computer automatically gets fewer pixels.

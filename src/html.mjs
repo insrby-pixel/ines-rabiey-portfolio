@@ -45,6 +45,26 @@ const list = (items, draw) => items.map(draw).join("\n");
 // A mouse click, not an arrow: the button opens something, it does not scroll.
 const CLICK_ICON = `<svg class="ck" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.2 9.2l3.9 11.2 2.2-4.9 4.9-2.2z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 3v3M3 8.4h3M4.6 4.6l2.1 2.1M12.3 4.6l-1.6 1.9M4.6 12.3l1.9-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const SCROLL_ICON = `<svg viewBox="0 0 20 28" width="18" height="25" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="25" rx="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 7v5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const LIST_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+// The three devices, small, for the menu at the bottom of a phone screen.
+const DEVICE_ICON = {
+  games: `<circle cx="10" cy="9" r="5"/><circle cx="30" cy="9" r="5"/><rect x="3" y="8" width="34" height="28" rx="11"/><rect class="sc" x="9" y="13" width="22" height="11" rx="4"/><circle class="sc" cx="14" cy="30" r="2"/><circle class="sc" cx="26" cy="30" r="2"/>`,
+  ux: `<rect x="2" y="6" width="36" height="24" rx="6"/><rect class="sc" x="7" y="11" width="26" height="14" rx="3"/><path d="M16 29h8v5h5v3H11v-3h5z"/>`,
+  marketing: `<rect x="9" y="2" width="22" height="36" rx="7"/><rect class="sc" x="13" y="7" width="14" height="24" rx="3"/>`,
+};
+const deviceIcon = (track) => `<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="currentColor">${DEVICE_ICON[track]}</svg>`;
+// One small picture per project, for the bar that replaces the names on a phone.
+const FOLDERS = ["#b54a30", "#6b4a86", "#2f6b7c", "#d99a36", "#b3c08a"];
+const APP = { video: "tiktok", chat: "discord", launch: "steam", mail: "linkedin" };
+function thumbnail(track, slug, i, assets) {
+  if (track === "ux")
+    return `<svg viewBox="0 0 40 40"><path d="M3 11a5 5 0 0 1 5-5h8l4 5h12a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="${FOLDERS[i]}"/><rect x="8" y="15" width="24" height="5" rx="1.5" fill="#f3ecd6"/></svg>`;
+  if (slug === "card-game") return "?";
+  if (slug === "creators")
+    return `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#2f6b7c"/><circle cx="20" cy="15" r="6" fill="#f6ead6"/><rect x="9" y="24" width="22" height="9" rx="4.5" fill="#f6ead6"/></svg>`;
+  const file = track === "games" ? `images/label-${slug}` : `logos/${APP[slug]}`;
+  return `<img src="${assets}${file}.webp" alt="" loading="lazy">`;
+}
 const CODE_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.5 6.5L3 12l5.5 5.5M15.5 6.5L21 12l-5.5 5.5M13.6 4.5l-3.2 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 // Invisible buttons over the objects. Their place comes from the 3D scene itself (tools/stills.mjs measures it).
@@ -97,7 +117,7 @@ function projectText(c, track, project, i) {
 <div class="co c0"><h4>${t(ui.a)}</h4><p>${t(project.challenge)}</p></div>
 <div class="co c1"><h4>${t(ui.b)}</h4><p>${t(project.whatIDid)}</p></div>
 <div class="co c2"><h4>${t(ui.c)}</h4><p class="num">${t(project.result.value)}</p><p>${t(project.result.label)}</p></div>
-<button class="go" type="button" data-case="${i + 1}">${t(ui.read)} ${CLICK_ICON}</button>
+<button class="go" type="button" data-case="${i + 1}"><span class="wide">${t(ui.read)}</span><span class="narrow">${t(ui.tap)}</span> ${CLICK_ICON}</button>
 </article>`;
 }
 
@@ -114,7 +134,7 @@ function caseStudy(c, track, project, i, pictures, assets) {
     [ui.when, s.platform],
   ];
   return `<article class="case" id="case-${id}" data-k="${track}" aria-labelledby="title-${id}" tabindex="-1" hidden><div class="cin">
-<header><p class="kick">${t(project.name)}</p><h2 id="title-${id}">${t(s.title)}</h2><dl>${facts.map(([name, value]) => `<div><dt>${t(name)}</dt><dd>${t(value)}</dd></div>`).join("")}</dl></header>
+<header><p class="kick">${t(s.title === project.name ? c.objects[track].label : project.name)}</p><h2 id="title-${id}">${t(s.title)}</h2><dl>${facts.map(([name, value]) => `<div><dt>${t(name)}</dt><dd>${t(value)}</dd></div>`).join("")}</dl></header>
 <div class="shots n${files.length}">${files.map((file) => `<button type="button" data-zoom aria-label="${t(ENLARGE[lang])}: ${t(project.name)}"><img data-src="${assets}images/${file}.webp" alt=""${pictures.showWhole.includes(file) ? ' class="whole"' : ""}></button>`).join("")}</div>
 <ul class="stats s${s.numbers.length}">${s.numbers.map((n) => `<li><strong>${t(n.value)}</strong><span>${t(n.label)}</span></li>`).join("")}</ul>
 <section class="why"><h3>${t(ui.problem)}</h3><p>${t(s.problem)}</p><h3>${t(ui.goal)}</h3><p>${t(s.goal)}</p></section>
@@ -138,7 +158,8 @@ function worldLayer(c, track, pictures, assets) {
 <div class="wc"><article class="intro" data-i="0"><h3>${t(c.objects[track].line)}</h3>${cartridges}
 <button class="begin" type="button" data-n="1">${SCROLL_ICON}<span class="pt">${t(c.objects[track].start)}</span><span class="to">${t(c.objects[track].startTouch)}</span></button></article>
 ${list(projects, (p, i) => projectText(c, track, p, i))}</div>
-<nav class="wn" aria-label="${t(c.objects[track].label)}"><button type="button" class="ar" data-d="-1" aria-label="${t(c.ui.prev)}">←</button>${projects.map((p, i) => `<button type="button" data-n="${i + 1}">${t(p.name)}</button>`).join("")}<button type="button" class="ar" data-d="1" aria-label="${t(c.ui.next)}">→</button></nav>
+<nav class="wn" aria-label="${t(c.objects[track].label)}"><button type="button" class="ar" data-d="-1" aria-label="${t(c.ui.prev)}">←</button>${projects.map((p, i) => `<button type="button" data-n="${i + 1}"><i class="th" aria-hidden="true">${thumbnail(track, p.slug, i, assets)}</i><span>${t(p.name)}</span></button>`).join("")}<button type="button" class="ar" data-d="1" aria-label="${t(c.ui.next)}">→</button></nav>
+<p class="swipe" aria-hidden="true"><i>←</i> ${t(c.ui.swipe)} <i>→</i></p>
 </div>
 ${list(projects, (p, i) => caseStudy(c, track, p, i, pictures, assets))}`;
 }
@@ -206,7 +227,7 @@ export function renderPage({ lang, content: c, positions, pictures, paths, live,
   const suffix = lang === "fr" ? "-fr" : "";
   const [cx0, cy0, cw, ch] = positions.desktop.content.map((v) => (v / 100).toFixed(4));
   const monitor = positions.desktop.ux;
-  const tagline = t(c.tagline).replace(/\*(.+?)\*/g, "<em>$1</em>"); // *words* become the sticker
+  const tagline = t(c.tagline).replace(/\*(.+?)\*([,.]?)/g, '<span class="keep"><em>$1</em>$2</span>'); // *words* become the sticker
   const plainTagline = escape(c.tagline.replace(/\*/g, ""));
   const here = lang === "fr" ? "/fr/" : "/";
   const head = live
@@ -236,10 +257,10 @@ ${loadingScreen(c.loading, paths.assets, t)}
 ${spots(c, lang, positions, links)}
 <p id="hello" style="--dx:${(monitor[0] + monitor[2] / 2).toFixed(2)}%;--dy:${monitor[1]}%;--my:${positions.mobile.ux[1]}%"><span class="pt">${t(ui.hello)}</span><span class="to">${t(ui.helloT)}</span></p>
 </div>
-<nav class="nav" aria-label="Menu"><a class="src" href="${REPOSITORY}" ${NEW_TAB} aria-label="${t(SOURCE[lang][1])}" title="${t(SOURCE[lang][1])}">${CODE_ICON}<span>${SOURCE[lang][0]}</span></a><a href="${links.resume}" ${NEW_TAB}>${t(ui.resume)}</a><a href="${links[other]}" lang="${other}" hreflang="${other}">${t(c.otherLanguage)}</a><a class="cta" href="mailto:${EMAIL}" data-mail>${t(ui.email)}</a></nav>
+<nav class="nav" aria-label="Menu"><button class="toc" type="button" data-open="list" aria-label="${t(ui.skip)}">${LIST_ICON}<span>${t(ui.outline)}</span></button><a class="src" href="${REPOSITORY}" ${NEW_TAB} aria-label="${t(SOURCE[lang][1])}" title="${t(SOURCE[lang][1])}">${CODE_ICON}<span>${SOURCE[lang][0]}</span></a><a href="${links.resume}" ${NEW_TAB}>${t(ui.resume)}</a><a href="${links[other]}" lang="${other}" hreflang="${other}">${t(c.otherLanguage)}</a><a class="cta" href="mailto:${EMAIL}" data-mail>${t(ui.email)}</a></nav>
 <div class="tag"><p class="me"><img src="${paths.assets}lettering/plate${suffix}.webp" alt="Ines Rabiey, ${t(ui.mytitle)}" width="1120" height="392"></p><h1>${tagline}</h1><p>${t(c.place)}<span><i aria-hidden="true"></i>${t(c.availability)}</span></p></div>
 <button class="skip" type="button" data-open="list">${t(ui.skip)}</button>
-<div id="ask" role="status"><p>${t(ui.nudge)}</p>${TRACKS.map((track) => `<button type="button" data-open="${track}" style="--c:${TRACK_COLOR[track]}">${t(c.objects[track].label)}</button>`).join("")}</div>
+<div id="ask" role="status"><p>${t(ui.nudge)}</p>${TRACKS.map((track) => `<button type="button" data-open="${track}" style="--c:${TRACK_COLOR[track]}">${deviceIcon(track)}<span>${t(c.objects[track].label)}</span></button>`).join("")}</div>
 </div>
 <div class="panel" id="panel" role="dialog" tabindex="-1" aria-label="${t(ui.list)}"><button class="back" id="back" type="button">← ${t(ui.back)}</button><div id="p-list">${projectList(c)}</div></div>
 </div>
@@ -252,7 +273,7 @@ ${list(TRACKS, (track) => worldLayer(c, track, pictures, paths.assets))}
 ${freelanceBook(c, lang, live)}
 <p class="more">${t(ui.more)} <i aria-hidden="true">↓</i></p>
 <div class="wt"><button class="back" id="wback" type="button">← ${t(ui.back)}</button><a class="ic" href="${links.resume}" ${NEW_TAB}><img src="${paths.assets}scene/icon-resume.webp" alt="" width="96" height="96">${t(ui.resume)}</a><a class="ic" href="mailto:${EMAIL}" data-mail><img src="${paths.assets}scene/icon-letter.webp" alt="" width="96" height="96">${t(ui.email)}</a></div>
-<div id="cbar" hidden><button type="button" data-c="-1">← ${t(ui.prev)}</button><button type="button" id="cback">↑ ${t(ui.close)}</button><button type="button" data-c="1">${t(ui.next)} →</button></div>
+<div id="cbar" hidden><button type="button" data-c="-1">← <span>${t(ui.prev)}</span></button><button type="button" id="cback">↑ ${t(ui.close)}</button><button type="button" data-c="1"><span>${t(ui.next)}</span> →</button></div>
 </div>
 <dialog id="zoom"><button type="button" aria-label="${t(CLOSE[lang])}"><img alt=""></button></dialog>
 <div id="toast" role="status"></div>

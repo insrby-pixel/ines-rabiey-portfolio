@@ -25,7 +25,7 @@ import {
   Vector2,
   WebGLRenderer,
 } from "three";
-import { ANCHORS, ANCHORS_STANDING, BACKGROUND, CARTRIDGES, DEG, DESK_FOV, DEVICES, HOME, TILT, WORLD_FOV, turn, vec } from "./layout.js";
+import { ANCHORS, ANCHORS_STANDING, BACKGROUND, CARTRIDGES, DEG, DESK_FOV, DEVICES, HOME, PHONE, TILT, WORLD_FOV, turn, vec } from "./layout.js";
 import { loadFonts, loadImage, loadModel, loadTexture, loadVideo } from "./load.js";
 import { clamp } from "./screens/draw.js";
 import { Slideshow } from "./screens/slideshow.js";
@@ -118,10 +118,10 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   deskScene.updateMatrixWorld(true);
 
   // A mesh whose texture is a canvas we can draw on.
-  function canvasOn(target, w, h, owner, options = {}) {
+  function canvasOn(target, w, h, owner, options = {}, density = 1) {
     const element = document.createElement("canvas");
-    element.width = w;
-    element.height = h;
+    element.width = w * density; // more pixels than units, where a screen is shown large
+    element.height = h * density;
     const texture = new CanvasTexture(element);
     texture.flipY = false;
     texture.colorSpace = SRGBColorSpace;
@@ -129,12 +129,14 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     texture.minFilter = LinearFilter;
     texture.generateMipmaps = false;
     target.material = register(new MeshBasicMaterial({ map: texture, color: 0xfff6e6, ...options }), owner);
-    return { mesh: target, g: element.getContext("2d"), texture, w, h };
+    const g = element.getContext("2d");
+    g.scale(density, density);
+    return { mesh: target, g, texture, w, h };
   }
 
   const screens = {
     games: canvasOn(model.getObjectByName("SCR_console"), 930, 544, "games"),
-    marketing: canvasOn(model.getObjectByName("SCR_phone"), 512, 1000, "marketing"),
+    marketing: canvasOn(model.getObjectByName("SCR_phone"), 512, 1000, "marketing", {}, 1.5),
     ux: canvasOn(model.getObjectByName("SCR_monitor"), 1464, 818, "ux"),
   };
   mesh.console.attach(screens.games.mesh);
@@ -327,11 +329,12 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       g.fill();
     };
     g.fillStyle = "rgba(255,243,208,.09)";
-    circle(800, 480, 400);
+    const onPhone = innerWidth <= 760;
+    circle(800, onPhone ? 500 : 480, onPhone ? 360 : 400);
     g.fillStyle = "rgba(255,243,208,.06)";
-    circle(800, 480, 520);
-    // Dots that grow towards the corners.
-    for (let row = 0; row < 22; row++) {
+    circle(800, onPhone ? 500 : 480, onPhone ? 490 : 520);
+    // Dots that grow towards the corners. Not on phones, where they would stop at the bars of the browser.
+    for (let row = 0; row < 22 && !onPhone; row++) {
       for (let column = 0; column < 34; column++) {
         const far = Math.hypot(column * 48 - 800, row * 48 - 480) / 900;
         const r = Math.max(0, far - 0.5) * 11;
@@ -446,8 +449,10 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   let lost = false;
 
   const small = () => innerWidth <= 760;
-  const viewW = () => (world && small() ? innerWidth : stage.clientWidth);
-  const viewH = () => (world && small() ? innerHeight : stage.clientHeight);
+  // On a phone the canvas fills the screen once a device is open. Safari changes that size when its bar
+  // folds away, so we always ask the canvas itself.
+  const viewW = () => (world && small() ? canvas.clientWidth : stage.clientWidth);
+  const viewH = () => (world && small() ? canvas.clientHeight : stage.clientHeight);
   const lastStop = () => (world ? projects[world].length : 9);
   const shownPosition = () => Math.min(position, lastStop());
 
@@ -521,6 +526,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   // ---------- placing a device ----------
   const forward = vec(0, 0, 0);
   const up = vec(0, 0, 0);
+  const right = vec(0, 0, 0);
   const devicePosition = vec(0, 0, 0);
   const deviceTurn = new Quaternion();
   const heldPosition = vec(0, 0, 0);
@@ -560,6 +566,24 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     if (d.shadow) d.shadow.material.opacity = (1 - 0.65 * raised) * (1 - d.held);
   }
 
+  // On a phone the device sits between the top buttons and the card, as big as it can be.
+  // The computer and the phone are allowed to run off the edges: their screen is what matters.
+  function roomOnPhone(d, at, reach, aspect) {
+    const h = viewH();
+    const project = clamp(at);
+    const pick = (intro, open) => mix(intro, open, project);
+    const tall = d.size[1] * d.scale;
+    const wide = d.size[0] * d.scale;
+    const side = d.track === "games" ? ease(standing) : 0;
+    const top = (PHONE.top + (d.track === "games" ? PHONE.cartridge * project * (1 - side) : 0)) / h;
+    const bottom = pick(d.track === "games" ? 0.43 : 0.65, 1 - PHONE.card / h);
+    const width = pick(...PHONE.width[d.track]);
+    const visible = d.track === "marketing" ? pick(1, 0.8) : 1; // the bottom of the phone slides behind the card
+    const near = Math.max((tall * visible) / (2 * reach * (bottom - top)), wide / (2 * reach * aspect * width));
+    const share = tall / (2 * reach * near); // how much of the screen height it takes
+    return { near, middle: d.track === "marketing" ? pick((top + bottom) / 2, top + share / 2) : (top + bottom) / 2 };
+  }
+
   // Works out where the device floats in front of the camera, between the two columns of text.
   function holdDevice(d) {
     const at = shownPosition();
@@ -571,9 +595,10 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     const margin = Math.max(64, Math.min(110, viewW() * 0.065));
     const column = Math.max(190, Math.min(280, viewW() * 0.19));
     const free = viewW() / 2 - margin - column - 22;
-    const maxWidth = phone ? 0.9 : Math.min(d.track === "ux" ? 0.56 : 0.5, (2 * free) / viewW() + 0.03);
-    const maxHeight = phone ? 0.385 : { ux: 0.72, games: 0.74, marketing: 0.8 }[d.track];
-    const near = Math.max((d.size[1] * d.scale) / (2 * reach * maxHeight), (d.size[0] * d.scale) / (2 * reach * aspect * maxWidth));
+    const room = phone ? roomOnPhone(d, at, reach, aspect) : null;
+    const maxWidth = Math.min(d.track === "ux" ? 0.56 : 0.5, (2 * free) / viewW() + 0.03);
+    const maxHeight = { ux: 0.72, games: 0.74, marketing: 0.8 }[d.track];
+    const near = room?.near ?? Math.max((d.size[1] * d.scale) / (2 * reach * maxHeight), (d.size[0] * d.scale) / (2 * reach * aspect * maxWidth));
 
     const tilts = TILT[d.track];
     const i = Math.min(tilts.length - 1, Math.floor(at));
@@ -597,11 +622,12 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       .multiply(turn(pitch, (phone ? 0.55 : 1) * yaw + swing + lean * 0.3, roll))
       .multiply(turn(0, 0, side * 90 * DEG))
       .multiply(d.facing);
-    const height = (phone ? 0.205 : games ? -0.012 : -0.01) + ease(caseOpen) * 1.25; // a case study pushes it off the top
+    const height = (phone ? 0.5 - room.middle : games ? -0.012 : -0.01) + ease(caseOpen) * 1.25; // a case study pushes it off the top
     heldPosition
       .copy(camera.position)
       .addScaledVector(forward, distance)
       .addScaledVector(up, height * 2 * reach * distance)
+      .addScaledVector(right.set(1, 0, 0).applyQuaternion(camera.quaternion), phone ? side * 0.07 * 2 * reach * aspect * distance : 0)
       .sub(d.center.clone().multiplyScalar(d.scale).applyQuaternion(heldTurn));
   }
 
@@ -618,11 +644,11 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     if (small()) {
       const size = Math.min(h * 0.125, w * 0.25);
       seats = [
-        [0.2, 0.655],
-        [0.5, 0.655],
-        [0.8, 0.655],
-        [0.34, 0.85],
-        [0.66, 0.85],
+        [0.2, 0.66],
+        [0.5, 0.66],
+        [0.8, 0.66],
+        [0.32, 0.86],
+        [0.68, 0.86],
       ].map(([x, y]) => [x * w, y * h, size]);
     } else {
       const half = Math.min(0.4 * h, 0.25 * w); // half the width of the console
@@ -709,7 +735,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       const { g, w, h } = screen;
       const time = here ? t : 0;
       const act = (now - Math.max(stopAt, pressedAt)) / 1000;
-      const common = { text: content.ui, now, here };
+      const common = { text: content.ui, now, here, compact: small() };
 
       let areas;
       if (track === "games") {
@@ -754,15 +780,18 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   // ---------- the loop ----------
   // If frames come too slowly we draw fewer pixels. The desk is still most of the time, so it can afford more than the worlds.
   let slowness = 0;
-  let worldPixels = Math.min(devicePixelRatio || 1, innerWidth * innerHeight > 1.3e6 ? 1.25 : 1.5);
+  // Phones have dense screens and few pixels overall, so they get a sharper picture and never drop below 2.
+  const handheld = small();
+  let worldPixels = Math.min(devicePixelRatio || 1, handheld ? 2.5 : innerWidth * innerHeight > 1.3e6 ? 1.25 : 1.5);
+  const fewest = handheld ? 2 : 0.75;
   let deskPixels = Math.min(devicePixelRatio || 1, 2);
   let wasMoving = false;
   function watchSpeed(ms) {
     if (ms > 250) return;
-    slowness = Math.max(0, slowness + (ms > 24 ? 1 : -0.6));
+    slowness = Math.max(0, slowness + (ms > (handheld ? 45 : 24) ? 1 : -0.6));
     if (slowness < 14) return;
     slowness = 0;
-    if (world && worldPixels > 0.8) worldPixels = Math.max(0.75, worldPixels * 0.8);
+    if (world && worldPixels > fewest + 0.05) worldPixels = Math.max(fewest, worldPixels * 0.8);
     else if (!world && deskPixels > 1) deskPixels = Math.max(1, deskPixels * 0.8);
     resize();
   }
@@ -983,6 +1012,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   }
 
   // ---------- drawing a frame ----------
+  let tint = "";
   const colorA = new Color();
   const colorB = new Color();
   const point = vec(0, 0, 0);
@@ -998,6 +1028,10 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     const at = shownPosition();
     const i = Math.min(colors.length - 1, Math.floor(at));
     backdrop.material.color.copy(colorA.set(colors[i]).lerp(colorB.set(colors[Math.min(colors.length - 1, i + 1)]), at - i));
+    if (world && small()) {
+      const color = `#${backdrop.material.color.getHexString()}`;
+      if (color !== tint) hooks.tint?.((tint = color)); // the page shows it behind the bars of the browser
+    }
     backdrop.material.opacity = backdropDots.material.opacity = small() ? 1 : clamp(held.arrived * 1.8 - 0.25);
 
     const height = 2 * Math.tan((view.fov / 2) * DEG) * 40;
@@ -1010,7 +1044,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       .copy(backdrop.position)
       .addScaledVector(up.set(0, 1, 0).applyQuaternion(camera.quaternion), ease(caseOpen) * height * 0.22);
     backdropDots.quaternion.copy(backdrop.quaternion);
-    const cover = Math.max(width, height * 1.6);
+    const cover = small() ? height * 1.25 : Math.max(width, height * 1.6); // on a phone the circle stays inside the screen
     backdropDots.scale.set(cover, cover / 1.6, 1);
 
     renderer.render(backScene, camera);
@@ -1067,7 +1101,9 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     pointerGoal.set((event.clientX / innerWidth) * 2 - 1, (event.clientY / innerHeight) * 2 - 1);
     wake();
   });
-  new ResizeObserver(resize).observe(stage);
+  const watchSize = new ResizeObserver(resize);
+  watchSize.observe(stage);
+  watchSize.observe(canvas);
   addEventListener("resize", resize);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting || Boolean(world);
@@ -1138,6 +1174,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
 
     enter(track, n = 0) {
       world = track;
+      tint = "";
       position = positionGoal = n;
       lean = leanGoal = leaving = caseOpen = caseOpenGoal = hint = standing = 0;
       hoveredIcon = 0;

@@ -29,7 +29,7 @@ const POSTS = {
       heart(g, w - 78 + Math.sin(rise * 7 + i) * 22, 700 - rise * 420, 20 + (i % 3) * 7, i % 2 ? C.rust : C.cream);
       g.globalAlpha = 1;
     }
-    const views = Math.round(992 * clamp((act - 0.25) / 1.5));
+    const views = Math.round(992 * clamp((act - 0.1) / 0.7));
     text(g, `+${views}${post.percent}`, w / 2, 258, 130, SERIF, C.ink, w, 1, "center");
     text(g, post.result.label, w / 2, 310, 32, SANS, C.ink, w - 130, 1.05, "center", 2);
   },
@@ -152,6 +152,7 @@ const POSTS = {
 
 // The dark card with the big number, at the bottom of a post.
 function resultCard(g, w, post) {
+  if (post.compact) return; // on a small screen the page says it, right below
   box(g, 46, 736, w - 92, 150, 34, "rgba(46,42,30,.84)");
   text(g, post.result.value, w / 2, 802, 66, SERIF, C.cream, w - 120, 1, "center", 1);
   text(g, post.result.label, w / 2, 838, 27, SANS, "#f3d3ba", w - 130, 1.05, "center", 2);
@@ -168,7 +169,7 @@ function appIcon(g, kind) {
   box(g, -26, 8, 52, 22, 11, C.cream);
 }
 
-function drawHome(g, w, h, t, { text: ui, posts, mode, hover }) {
+function drawHome(g, w, h, t, { text: ui, posts, mode, hover, compact }) {
   g.fillStyle = C.cream;
   g.fillRect(0, 0, w, h);
   dot(g, 80, 900, 260, "#eccbb0");
@@ -208,7 +209,7 @@ function drawHome(g, w, h, t, { text: ui, posts, mode, hover }) {
     g.restore();
     if (mode === "world") {
       const font = over > 0.5 ? `600 ${SANS}` : SANS;
-      text(g, post.app, x, y + 82 + over * 6, 25 + over * 3, font, over > 0.5 ? C.rust : C.ink, 130, 1, "center", 1);
+      text(g, post.app, x, y + 82 + over * 6, (compact ? 29 : 25) + over * 3, font, over > 0.5 ? C.rust : C.ink, 130, 1, "center", 1);
     }
     return { x: x - 60, y: y - 60, w: 120, h: 150, go: i + 1 };
   });
@@ -238,7 +239,7 @@ function drawBackArrow(g, shown, over) {
 
 // position is how far the feed is scrolled: 0 is the home screen, 1 the first post, 2 the second...
 export function drawPhone(g, w, h, t, state) {
-  const { mode, position = 0, act = 9, posts, text: ui } = state;
+  const { mode, position = 0, act = 9, posts, compact, text: ui } = state;
   if (mode === "idle") {
     g.fillStyle = "#5a3a30";
     g.fillRect(0, 0, w, h);
@@ -267,7 +268,7 @@ export function drawPhone(g, w, h, t, state) {
     g.rect(0, y, w, h);
     g.clip();
     g.translate(0, y);
-    POSTS[post.slug](g, w, h, t, Math.round(position) === i + 1 ? act : 0, { ...post, percent: ui.pct });
+    POSTS[post.slug](g, w, h, t, Math.round(position) === i + 1 ? act : 0, { ...post, percent: ui.pct, compact });
     g.restore();
   });
   if (position > 0.6) {

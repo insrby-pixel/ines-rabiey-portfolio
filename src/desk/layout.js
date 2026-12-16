@@ -19,6 +19,11 @@ export const DEVICES = {
   ux: { rest: null, yaw: 0, scale: 1, lift: 0, center: vec(0, 1.01, 0.1), size: [2.36, 1.72], lying: false },
 };
 
+// The same on a phone. top and card are in px: what the buttons above and the card below need,
+// plus room for the cartridge that sticks out of the console.
+// width = part of the screen width the device may take, on the first screen and on a project.
+export const PHONE = { top: 72, card: 248, cartridge: 50, width: { games: [0.86, 0.95], ux: [0.95, 1.13], marketing: [0.72, 0.8] } };
+
 // Every project shows the device from another side: [yaw, pitch, roll]. The first one is the intro.
 export const TILT = {
   games: [

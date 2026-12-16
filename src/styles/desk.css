@@ -366,6 +366,9 @@
 h1 {
   font-size: clamp(1.26rem, min(1.932vw, 3.528svh), 1.848rem);
 }
+.keep {
+  white-space: nowrap;
+}
 h1 em {
   font-style: normal;
   display: inline-block;
@@ -464,4 +467,9 @@ h1 em {
 }
 .nav .src svg {
   flex: none;
+}
+/* Only used on phones (see phone.css). */
+.nav .toc,
+#ask svg {
+  display: none;
 }

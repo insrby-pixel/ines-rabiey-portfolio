@@ -398,3 +398,9 @@
 #ws.over {
   cursor: var(--point);
 }
+/* Only used on phones (see phone.css). */
+.th,
+.swipe,
+.go .narrow {
+  display: none;
+}

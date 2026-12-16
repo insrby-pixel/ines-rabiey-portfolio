@@ -18,6 +18,7 @@ export function drawMonitor(g, w, h, t, state) {
     cursor(g, 986, 610);
     return [];
   }
+  if (state.compact) return mode === "desk" ? drawDesktopOnPhone(g, w, t, ui, projects) : drawWindowOnPhone(g, w, h, t, state);
   return mode === "desk" ? drawDesktop(g, w, t, ui, projects, state.hover) : drawWindow(g, w, h, t, state);
 }
 
@@ -65,6 +66,56 @@ function drawDesktop(g, w, t, ui, projects, hover) {
     text(g, project.name, x, y + 142, 31, SANS, over > 0.5 ? "#ffdf9a" : C.cream, 250, 1.1, "center", 2);
     return { x: x - 120, y: y - 110, w: 240, h: 300, go: i + 1 };
   });
+}
+
+// ---------- on a phone the computer is small, so it shows less, bigger ----------
+function drawDesktopOnPhone(g, w, t, ui, projects) {
+  text(g, ui.uxP, w / 2, 150, 130, SERIF, C.cream, w, 1, "center", 1);
+  return projects.map((project, i) => {
+    const firstRow = i < 3;
+    const x = firstRow ? 280 + i * 452 : 506 + (i - 3) * 452;
+    const y = (firstRow ? 320 : 590) + Math.sin(t * 1.6 + i) * 5;
+    folder(g, x, y, 180, FOLDER_COLORS[i]);
+    text(g, project.name, x, y + 142, 50, SANS, C.cream, 420, 1, "center", 1);
+    return { x: x - 210, y: y - 100, w: 420, h: 262, go: i + 1 };
+  });
+}
+
+function drawWindowOnPhone(g, w, h, t, { project: open, projects, act, slides, now }) {
+  const left = 30;
+  const right = w - 30;
+  const top = 138;
+  const bottom = h - 28;
+  const tappable = [];
+  let x = left + 24;
+  let openTab;
+  projects.forEach((project, i) => {
+    const width = i === open ? 676 : 148;
+    if (i === open) openTab = [x, width];
+    else box(g, x, top - 70, width, 110, 24, FOLDER_COLORS[i]);
+    tappable.push({ x, y: 0, w: width, h: 150, go: i + 1 });
+    x += width + 14;
+  });
+  box(g, openTab[0], top - 96, openTab[1], 140, 28, FOLDER_COLORS[open]);
+  text(g, projects[open].name, openTab[0] + openTab[1] / 2, top - 30, 58, `600 ${SANS}`, darkTextOn(open) ? C.ink : C.cream, 620, 1, "center", 1);
+  box(g, left, top - 4, right - left, bottom - top + 8, 28, FOLDER_COLORS[open]);
+
+  const y = top + 20 + (1 - clamp(act * 2.4)) * 260;
+  g.save();
+  g.beginPath();
+  g.roundRect(left + 20, top + 16, right - left - 40, bottom - top - 32, 18);
+  g.clip();
+  box(g, left + 20, y, right - left - 40, bottom - top, 18, C.paper);
+  const room = [right - left - 40, bottom - top - 32];
+  const width = Math.min(room[0], (room[1] * 1920) / 1056); // the pictures are 1920 x 1056: show them whole
+  if (slides?.ready) slides.draw(g, (w - width) / 2, y - 4, width, room[1], now);
+  else if (projects[open].slug === "thesis") {
+    g.translate(left + 60, y + 4);
+    g.scale(1.22, 1.22);
+    drawSurvey(g, 0, 0, (right - left - 120) / 1.22, t);
+  }
+  g.restore();
+  return tappable;
 }
 
 function drawWindow(g, w, h, t, { project: open, projects, act, hover, slides, now }) {

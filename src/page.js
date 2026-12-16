@@ -71,6 +71,14 @@ const isBook = () => at === "books";
 const count = () => (isBook() ? book.pages : content.projects[at].length);
 const step = () => scroller.clientHeight * 0.9; // scroll distance of one project
 
+// On a phone, Safari shows the page behind its own bars. This paints that part in the colour of the project.
+const themeColor = document.querySelector("meta[name=theme-color]");
+const deskColor = themeColor.content;
+function paintBars(color) {
+  root.style.setProperty("--tint", color);
+  themeColor.content = color;
+}
+
 let goal = 0;
 let goalSetAt = -9e9;
 function goTo(n) {
@@ -103,6 +111,7 @@ function enter(track, n = 0, opener) {
   world.setAttribute("aria-label", nameOf(track));
   world.style.setProperty("--ex", 0);
   world.style.setProperty("--bg", COLORS[track]);
+  paintBars(COLORS[track]);
   world.className = isBook() ? "bk" : "";
   world.hidden = false;
   root.classList.add("inworld");
@@ -135,6 +144,7 @@ function leave() {
   }
   caseOnly = false;
   root.classList.remove("inworld");
+  themeColor.content = deskColor;
   stage.classList.remove("zoomed");
   scene.inert = false;
   setTimeout(() => {
@@ -230,6 +240,11 @@ scroller.addEventListener(
   { passive: true },
 );
 
+// When the bar of the browser folds away the screen gets taller. Stay on the same project.
+addEventListener("resize", () => {
+  if (at && !isBook() && stop >= 0) scroller.scrollTop = headedTo() * step();
+});
+
 let pressedAt = null;
 scroller.addEventListener("pointerdown", (event) => (pressedAt = [event.clientX, event.clientY]));
 scroller.addEventListener("click", (event) => {
@@ -318,12 +333,30 @@ function keepFocusInside(event) {
 }
 
 // On a phone, swiping on the text card moves between projects once the card itself has nothing left to scroll.
+// Swiping sideways works everywhere: on the device, on the card and in a case study.
 let touchY = 0;
-world.addEventListener("touchstart", (event) => (touchY = event.touches[0].clientY), { passive: true });
+let touchX = 0;
+world.addEventListener(
+  "touchstart",
+  (event) => {
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+  },
+  { passive: true },
+);
 world.addEventListener(
   "touchend",
   (event) => {
-    if (!at || !phone.matches) return;
+    if (!at || !phone.matches || isBook()) return;
+    const sideways = touchX - event.changedTouches[0].clientX;
+    const fromEdge = touchX < 22 || touchX > innerWidth - 22; // that is the browser's own back gesture
+    const isSwipe = Math.abs(sideways) > 46 && Math.abs(sideways) > 1.5 * Math.abs(touchY - event.changedTouches[0].clientY);
+    if (isSwipe && !fromEdge && !event.target.closest(".shots")) {
+      const next = Math.sign(sideways);
+      if (openedCase) $("cbar").querySelector(`[data-c="${next}"]`).click();
+      else goTo(clamp(headedTo() + next, 0, count()));
+      return;
+    }
     const card = event.target.closest(openedCase ? ".case" : "article:not(.intro)");
     if (!card) return;
     const moved = touchY - event.changedTouches[0].clientY;
@@ -348,6 +381,7 @@ function openCase(track, n) {
     world.hidden = false;
     world.className = "solo";
     world.style.setProperty("--bg", COLORS[track]);
+    paintBars(COLORS[track]);
     root.classList.add("inworld");
     scene.inert = true;
     requestAnimationFrame(() => world.classList.add("on"));
@@ -656,6 +690,7 @@ async function loadDesk() {
         stop: setStop,
         seats: placeCartridgeButtons,
         anchors: drawLines,
+        tint: paintBars,
         leaving: (x) => world.style.setProperty("--ex", x),
         lost() {
           // The browser took the graphics card back. Return to the still picture.

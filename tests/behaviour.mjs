@@ -121,6 +121,34 @@ for (const [width, height, file] of [
       await wait(2200);
     }
 
+    if (!big) {
+      // On a phone the 3D covers the whole screen, and swiping sideways changes project.
+      const covered = await run(() => {
+        const r = document.getElementById("c3").getBoundingClientRect();
+        return r.top <= 0 && r.left <= 0 && r.right >= innerWidth && r.bottom >= innerHeight;
+      });
+      check(covered, `${at}${track}: the device does not fill the screen`);
+      const touch = await page.context().newCDPSession(page);
+      const swipe = async (from, to) => {
+        await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from, y: 350 }] });
+        for (let k = 1; k <= 4; k++) await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: from + ((to - from) * k) / 4, y: 352 }] });
+        await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        await wait(2200);
+      };
+      const here = () => run((k) => document.querySelector(`#w-${k}`).dataset.at, track);
+      await swipe(300, 110);
+      check((await here()) === "1", `${at}${track}: swiping opens the first project`);
+      const fits = await run(() => {
+        const card = document.querySelector(".wset:not([hidden]) article:not([hidden])").getBoundingClientRect();
+        const bar = document.querySelector(".wset:not([hidden]) .wn").getBoundingClientRect();
+        return card.bottom <= bar.top && bar.bottom <= innerHeight && card.left >= 0 && card.right <= innerWidth;
+      });
+      check(fits, `${at}${track}: the card does not fit`);
+      await swipe(110, 300);
+      check((await here()) === "0", `${at}${track}: swiping back`);
+      await run(() => document.getElementById("ws").focus());
+    }
+
     for (let i = 1; i <= 5; i++) {
       await page.keyboard.press("ArrowDown");
       await wait(1500);
