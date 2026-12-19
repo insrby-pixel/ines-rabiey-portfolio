@@ -17,8 +17,8 @@ const TRACK_COLOR = { games: "#6b4a86", ux: "#256072", marketing: "#a8432c" };
 const NEW_TAB = 'target="_blank" rel="noreferrer"';
 
 const ALT = {
-  en: "A stylized 3D desk: a gold name plate that reads Ines Rabiey, Games, UX Design and Marketing, next to a monitor, a purple handheld console and a phone. On the wall, an envelope marked Email, a LinkedIn polaroid, a shelf with books and a framed diploma, and sticky notes.",
-  fr: "Un bureau 3D stylisé : une plaque dorée où l’on lit Ines Rabiey, jeux, design UX et marketing, à côté d’un écran, d’une console portable violette et d’un téléphone. Au mur, une enveloppe marquée Courriel, un polaroïd LinkedIn, une étagère avec des livres et un diplôme encadré, et des papillons adhésifs.",
+  en: "A close-up of a clear acrylic name plate on a walnut base, on a 3D desk: Ines Rabiey in calligraphy, with Games, UX Design and Marketing underneath.",
+  fr: "Gros plan sur une plaque en acrylique transparent sur un socle en noyer, sur un bureau 3D : Ines Rabiey en calligraphie, avec Jeux, Design UX et Marketing en dessous.",
 };
 const ENLARGE = { en: "Enlarge the picture", fr: "Agrandir l’image" };
 const CLOSE = { en: "Close the picture", fr: "Fermer l’image" };
@@ -52,7 +52,8 @@ const DEVICE_ICON = {
   ux: `<rect x="2" y="6" width="36" height="24" rx="6"/><rect class="sc" x="7" y="11" width="26" height="14" rx="3"/><path d="M16 29h8v5h5v3H11v-3h5z"/>`,
   marketing: `<rect x="9" y="2" width="22" height="36" rx="7"/><rect class="sc" x="13" y="7" width="14" height="24" rx="3"/>`,
 };
-const deviceIcon = (track) => `<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="currentColor">${DEVICE_ICON[track]}</svg>`;
+const deviceIcon = (track) =>
+  `<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="currentColor">${DEVICE_ICON[track]}</svg>`;
 // One small picture per project, for the bar that replaces the names on a phone.
 const FOLDERS = ["#b54a30", "#6b4a86", "#2f6b7c", "#d99a36", "#b3c08a"];
 const APP = { video: "tiktok", chat: "discord", launch: "steam", mail: "linkedin" };

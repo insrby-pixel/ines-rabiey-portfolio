@@ -647,7 +647,7 @@ if (loader) {
   finishAfter(LOADING.emergency);
 } else loadingDone();
 
-// Every time someone lands on the desk: one short line above the computer, for five seconds.
+// Every time someone lands on the desk: one short line above the computer, for five seconds at most.
 // It does not come back after a visit to a portfolio.
 let greeted = false;
 function greet() {
@@ -656,15 +656,14 @@ function greet() {
   const hello = $("hello");
   hello.classList.add("on");
   const timer = setTimeout(() => hello.classList.remove("on"), 5000);
+  // It fades as soon as the visitor does what it says: points at (or taps) anything on the desk.
+  const done = () => {
+    clearTimeout(timer);
+    hello.classList.remove("on");
+  };
   for (const spot of spots) {
-    spot.addEventListener(
-      "click",
-      () => {
-        clearTimeout(timer);
-        hello.classList.remove("on");
-      },
-      { once: true },
-    );
+    spot.addEventListener("pointerenter", done, { once: true });
+    spot.addEventListener("click", done, { once: true });
   }
 }
 

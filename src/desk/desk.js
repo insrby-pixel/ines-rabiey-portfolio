@@ -1337,25 +1337,22 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
         return url;
       },
       // The three devices lifted towards you, with their names on, closer than on the real desk.
-      share(w, h) {
-        const { rest, shadow } = devices.marketing;
-        const place = rest.clone();
-        rest.set(3.02, -0.1, 0.75); // next to the name plate instead of in front of it
-        shadow.visible = false;
-        for (const d of Object.values(devices)) {
-          d.hover = 1;
-          placeDevice(d);
-        }
+      // The link preview (LinkedIn and others): a close-up of the name plate, so it reads "Ines Rabiey, portfolio" at a glance.
+      share(w, h, look = { x: 2.13, y: 0.5, closer: 0.2 }) {
         paintScreens(performance.now());
-        lookFromHome(w, h, { x: 0.22, y: 1.2, closer: 0.7 });
+        lookFromHome(w, h, look);
+        const { node: phoneNode, shadow: phoneShadow } = devices.marketing; // it would only peek in at the bottom
+        phoneNode.visible = phoneShadow.visible = false;
+        const lines = [...Object.values(outlines).flat(), ...Object.values(devices).map((d) => d.outline)];
+        const shown = lines.map((line) => line.visible);
+        lines.forEach((line) => (line.visible = false)); // a still picture has nothing to point at
         renderer.setPixelRatio(1);
         renderer.setSize(w, h, false);
         renderer.clear();
         renderer.render(deskScene, camera);
         const url = canvas.toDataURL("image/png");
-        rest.copy(place);
-        shadow.visible = true;
-        for (const d of Object.values(devices)) d.hover = 0;
+        phoneNode.visible = phoneShadow.visible = true;
+        lines.forEach((line, i) => (line.visible = shown[i]));
         resize();
         return url;
       },

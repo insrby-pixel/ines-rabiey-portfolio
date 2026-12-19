@@ -50,15 +50,15 @@ const DRAW = {
     g.strokeStyle = C.honey;
     g.lineWidth = 14;
     g.strokeRect(24, 24, w - 48, h - 48);
-    centered(g, ui.dipA, w / 2, h * 0.512, 250, SERIF, C.rust, w - 130);
-    centered(g, ui.dipB, w / 2, h * 0.727, 92, SERIF, C.ink, w - 110);
-    star(g, w / 2, h * 0.855, 42, C.honey);
+    // Big and easy to read from the desk: this is the way to the resume.
+    centered(g, ui.plate, w / 2, h * 0.6, 150, SERIF, C.rust, w - 110);
+    star(g, w / 2, h * 0.8, 42, C.honey);
   },
 
   "diploma-plate"(g, w, h, ui) {
     g.fillStyle = C.honey;
     g.fillRect(0, 0, w, h);
-    centered(g, ui.plate, w / 2, 60, 66, SERIF, C.ink, w - 20);
+    centered(g, `${ui.dipA} ${ui.dipB}`, w / 2, 56, 48, SERIF, C.ink, w - 24);
   },
 
   spine(g, w, h, ui) {

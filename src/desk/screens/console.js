@@ -11,7 +11,7 @@ import { cartridgeLabel } from "./emblems.js";
 // Returns the areas that can be tapped, in canvas pixels.
 export function drawConsole(g, w, h, t, state) {
   const { mode, text: ui, games } = state;
-  if (mode === "title") return band(g, w, h, C.plumDark, (bh) => drawTitle(g, w, bh, ui, state.here, games));
+  if (mode === "title") return drawTitle(g, w, h, ui, state.here, games);
   if (mode === "peek") return drawPeek(g, w, h, t, games[state.game]);
   if (mode === "menu") return band(g, w, h, C.plumDark, (bh) => drawMenu(g, w, bh, t, ui, games));
   if (mode === "game") {
@@ -53,23 +53,24 @@ function drawTitle(g, w, h, ui, here, games = []) {
   const cx = w / 2;
   g.fillStyle = C.plumDark;
   g.fillRect(0, 0, w, h);
-  text(g, ui.gameP, cx, 178, 158, SERIF, C.cream, w * 0.8, 0.95, "center", 1);
-  const size = 108;
-  const gap = 26;
+  text(g, ui.gameP, cx, h * 0.36, 214, SERIF, C.cream, w * 0.84, 0.95, "center", 1);
+  const size = 156;
+  const gap = 34;
   const left = cx - (games.length * size + (games.length - 1) * gap) / 2;
   games.forEach((game, i) => {
     const x = left + i * (size + gap);
-    const y = 236;
+    const y = h * 0.47;
     box(g, x, y, size, size * 1.18, 16, C.cream);
     g.save();
     g.beginPath();
-    g.roundRect(x + 9, y + 9, size - 18, size * 0.74, 9);
+    const inset = size * 0.083;
+    g.roundRect(x + inset, y + inset, size - 2 * inset, size * 0.74, 12);
     g.clip();
-    cartridgeLabel(g, game.slug, x + 9, y + 9, size - 18, size * 0.74);
+    cartridgeLabel(g, game.slug, x + inset, y + inset, size - 2 * inset, size * 0.74);
     g.restore();
-    for (let pin = 0; pin < 3; pin++) box(g, x + 22 + pin * 24, y + size * 0.93, 16, 17, 5, C.rust);
+    for (let pin = 0; pin < 3; pin++) box(g, x + size * (0.2 + pin * 0.22), y + size * 0.93, size * 0.15, size * 0.16, 6, C.rust);
   });
-  if (here) text(g, ui.pickSub, cx, 448, 36, SANS, "#f3d9a4", w * 0.7, 1, "center", 1);
+  if (here) text(g, ui.pickSub, cx, h * 0.89, 46, SANS, "#f3d9a4", w * 0.7, 1, "center", 1);
   return [];
 }
 
