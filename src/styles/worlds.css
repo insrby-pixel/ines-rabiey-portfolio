@@ -32,12 +32,15 @@
   scrollbar-width: none;
   outline: 0;
   touch-action: pan-y;
+  scroll-snap-type: y mandatory; /* one project at a time, never stuck halfway */
 }
 #ws::-webkit-scrollbar {
   display: none;
 }
 #ws div {
   height: 90%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 #ws div:last-child {
   height: 100%;

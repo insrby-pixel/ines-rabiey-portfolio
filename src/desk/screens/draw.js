@@ -8,7 +8,8 @@ export const MEDIA = {};
 
 export const SERIF = "Marcellus, Georgia, serif";
 export const SANS = "Geist, system-ui, sans-serif";
-export const ENGRAVED = '"Bebas Neue", Impact, sans-serif'; // the gold name plate
+export const ENGRAVED = '"Bebas Neue", Impact, sans-serif';
+export const SCRIPT = '"Great Vibes", cursive'; // the name on the acrylic plate
 export const HANDWRITTEN = '"Caveat Brush", cursive'; // the sticky notes
 
 // The whole site uses these colours. They were picked from one reference photo of a kitchen.

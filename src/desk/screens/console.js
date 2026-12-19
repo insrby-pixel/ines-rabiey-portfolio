@@ -1,5 +1,5 @@
-// The handheld console, 930 x 544. My own design: two ears, a direction pad, two buttons and START.
-import { C, SANS, SERIF, box, clamp, dot, picture, poly, text } from "./draw.js";
+// The handheld console, 1280 x 720 (a 16:9 screen, so wide games fit whole and tall ones fill it standing up). My own design: two ears, a direction pad, two buttons and START.
+import { C, SANS, SERIF, box, clamp, picture, poly, text } from "./draw.js";
 import { cartridgeLabel } from "./emblems.js";
 
 // state.mode says what to show:
@@ -11,10 +11,15 @@ import { cartridgeLabel } from "./emblems.js";
 // Returns the areas that can be tapped, in canvas pixels.
 export function drawConsole(g, w, h, t, state) {
   const { mode, text: ui, games } = state;
-  if (mode === "title") return drawTitle(g, w, h, ui, state.here);
+  if (mode === "title") return band(g, w, h, C.plumDark, (bh) => drawTitle(g, w, bh, ui, state.here, games));
   if (mode === "peek") return drawPeek(g, w, h, t, games[state.game]);
-  if (mode === "menu") return drawMenu(g, w, h, t, ui, games);
-  if (mode === "game") return drawGame(g, w, h, t, state, games[state.game]);
+  if (mode === "menu") return band(g, w, h, C.plumDark, (bh) => drawMenu(g, w, bh, t, ui, games));
+  if (mode === "game") {
+    if (state.loading >= 1 && state.slides?.ready) return drawGame(g, w, h, t, state, games[state.game]);
+    return band(g, w, h, games[state.game]?.slug === "card-game" && state.loading >= 1 ? "#bda57a" : C.plumDark, (bh) =>
+      drawGame(g, w, bh, t, state, games[state.game]),
+    );
+  }
 
   g.fillStyle = "#4a3f52";
   g.fillRect(0, 0, w, h);
@@ -30,30 +35,41 @@ export function drawConsole(g, w, h, t, state) {
   return [];
 }
 
-function drawTitle(g, w, h, ui, here) {
+// The menus were laid out for a 544-pixel-tall screen; on the 16:9 screen they sit in a band in the middle.
+const BAND = 544;
+function band(g, w, h, fill, draw) {
+  const dy = Math.max(0, (h - BAND) / 2);
+  g.fillStyle = fill;
+  g.fillRect(0, 0, w, h);
+  g.save();
+  g.translate(0, dy);
+  const areas = draw(Math.min(h, BAND)) || [];
+  g.restore();
+  return areas.map((area) => ({ ...area, y: area.y + dy }));
+}
+
+// The title, big, with the five games waiting under it as little cartridges.
+function drawTitle(g, w, h, ui, here, games = []) {
   const cx = w / 2;
-  const cy = h / 2;
   g.fillStyle = C.plumDark;
   g.fillRect(0, 0, w, h);
-
-  // A big see-through play button behind the words.
-  dot(g, cx, cy, 214, "rgba(183,154,196,.15)");
-  g.strokeStyle = "rgba(183,154,196,.3)";
-  g.lineWidth = 9;
-  g.beginPath();
-  g.arc(cx, cy, 214, 0, Math.PI * 2);
-  g.stroke();
-  g.fillStyle = "rgba(183,154,196,.3)";
-  g.lineJoin = "round";
-  g.beginPath();
-  g.moveTo(cx - 66, cy - 112);
-  g.lineTo(cx + 122, cy);
-  g.lineTo(cx - 66, cy + 112);
-  g.closePath();
-  g.fill();
-
-  text(g, ui.gameP, cx, cy + (here ? 4 : 34), 128, SERIF, C.cream, w * 0.86, 0.95, "center", 1);
-  if (here) text(g, ui.pickSub, cx, cy + 88, 40, SANS, "#f3d9a4", w * 0.8, 1, "center", 1);
+  text(g, ui.gameP, cx, 178, 158, SERIF, C.cream, w * 0.8, 0.95, "center", 1);
+  const size = 108;
+  const gap = 26;
+  const left = cx - (games.length * size + (games.length - 1) * gap) / 2;
+  games.forEach((game, i) => {
+    const x = left + i * (size + gap);
+    const y = 236;
+    box(g, x, y, size, size * 1.18, 16, C.cream);
+    g.save();
+    g.beginPath();
+    g.roundRect(x + 9, y + 9, size - 18, size * 0.74, 9);
+    g.clip();
+    cartridgeLabel(g, game.slug, x + 9, y + 9, size - 18, size * 0.74);
+    g.restore();
+    for (let pin = 0; pin < 3; pin++) box(g, x + 22 + pin * 24, y + size * 0.93, 16, 17, 5, C.rust);
+  });
+  if (here) text(g, ui.pickSub, cx, 448, 36, SANS, "#f3d9a4", w * 0.7, 1, "center", 1);
   return [];
 }
 
@@ -83,8 +99,9 @@ function drawPeek(g, w, h, t, game) {
 function drawMenu(g, w, h, t, ui, games) {
   drawConfetti(g, w, h, t);
   text(g, ui.pick, w / 2, 92, 60, SERIF, C.cream, w - 80, 1, "center", 1);
+  const left = (w - (games.length * 170 - 12)) / 2; // the row stays in the middle of the wide screen
   return games.map((game, i) => {
-    const x = 46 + i * 170;
+    const x = left + i * 170;
     const y = 150 + Math.sin(t * 2 + i) * 5;
     if (Math.floor(t * 1.2) % 5 === i) box(g, x - 8, y - 8, 174, 226, 24, C.honey); // the highlight walks along the row
     box(g, x, y, 158, 210, 18, C.cream);

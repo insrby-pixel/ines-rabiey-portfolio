@@ -14,9 +14,9 @@ export const HOME = { target: vec(0.2, 1.3, -0.1), elevation: 15 * DEG, angle: 0
 // The three devices. rest = where they sit on the desk, yaw = how they are turned there (degrees),
 // lift = how high they rise on hover, size = width and height when you hold them up to your face.
 export const DEVICES = {
-  games: { rest: vec(-2.1, 0, 0.55), yaw: 12, scale: 1.2, lift: 0.62, center: vec(0, 0.1, 0), size: [1.38, 1.3], lying: true },
+  games: { rest: vec(-2.1, 0, 0.55), yaw: 12, scale: 1.2, lift: 0.62, center: vec(0, 0.2, 0), size: [1.38, 1.2], lying: true },
   marketing: { rest: vec(1.95, 0, 0.5), yaw: -24, scale: 1.2, lift: 0.72, center: vec(0, 0.06, 0), size: [0.6, 1.06], lying: true },
-  ux: { rest: null, yaw: 0, scale: 1, lift: 0, center: vec(0, 1.01, 0.1), size: [2.36, 1.72], lying: false },
+  ux: { rest: null, yaw: 0, scale: 1, lift: 0, center: vec(0, 1.33, 0.05), size: [2.4, 2.12], lying: false },
 };
 
 // The same on a phone. top and card are in px: what the buttons above and the card below need,
@@ -61,12 +61,12 @@ export const BACKGROUND = {
 
 // Where the pointer lines touch each device: challenge, what I did, result.
 export const ANCHORS = {
-  games: [vec(-0.56, 0.27, -0.13), vec(0.52, 0.29, 0.36), vec(-0.5, 0.3, 0.405)],
+  games: [vec(-0.56, 0.4, -0.13), vec(0.52, 0.4, 0.3), vec(-0.45, 0.4, 0.34)],
   marketing: [vec(-0.235, 0.13, -0.2), vec(0.235, 0.13, -0.02), vec(-0.2, 0.13, 0.3)],
-  ux: [vec(-1.05, 1.38, 0.1), vec(1.05, 1.23, 0.1), vec(-0.92, 0.38, 0.12)],
+  ux: [vec(-1.05, 1.62, 0.1), vec(1.05, 1.45, 0.1), vec(-0.92, 0.7, 0.12)],
 };
 // The same three points when the console stands on its side.
-export const ANCHORS_STANDING = [vec(0.3, 0.27, -0.47), vec(0.14, 0.29, 0.42), vec(-0.6, 0.25, -0.3)];
+export const ANCHORS_STANDING = [vec(0.3, 0.4, -0.45), vec(0.14, 0.4, 0.4), vec(-0.6, 0.4, -0.3)];
 
 // The five cartridges on the desk: x, z and how they are turned (degrees).
 export const CARTRIDGES = [

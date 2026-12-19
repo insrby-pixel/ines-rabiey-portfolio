@@ -25,7 +25,21 @@ import {
   Vector2,
   WebGLRenderer,
 } from "three";
-import { ANCHORS, ANCHORS_STANDING, BACKGROUND, CARTRIDGES, DEG, DESK_FOV, DEVICES, HOME, PHONE, TILT, WORLD_FOV, turn, vec } from "./layout.js";
+import {
+  ANCHORS,
+  ANCHORS_STANDING,
+  BACKGROUND,
+  CARTRIDGES,
+  DEG,
+  DESK_FOV,
+  DEVICES,
+  HOME,
+  PHONE,
+  TILT,
+  WORLD_FOV,
+  turn,
+  vec,
+} from "./layout.js";
 import { loadFonts, loadImage, loadModel, loadTexture, loadVideo } from "./load.js";
 import { clamp } from "./screens/draw.js";
 import { Slideshow } from "./screens/slideshow.js";
@@ -59,6 +73,8 @@ const PARTS = [
   "letter",
   "invite",
   "tag",
+  "glass", // the clear acrylic of the name plate
+  "mug", // its own light map, so the words on it stay sharp
 ];
 // Which link each object belongs to. Pointing at one dims all the others.
 const OWNER = {
@@ -72,6 +88,7 @@ const OWNER = {
   letter: "letter",
   invite: "invite",
   picture: "resume",
+  glass: "tag",
 };
 
 export async function start({ stage, frame, canvas, assets, content, hooks }) {
@@ -114,6 +131,9 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     mesh[part] = model.getObjectByName(part);
     mesh[part].material = register(new MeshBasicMaterial({ map }), OWNER[part] || part);
   });
+  // The plate's acrylic lets the wall show through. Drawn after the desk, it never hides what is behind it.
+  Object.assign(mesh.glass.material, { transparent: true, opacity: 0.38, depthWrite: false });
+  mesh.glass.renderOrder = 2;
   deskScene.add(model);
   deskScene.updateMatrixWorld(true);
 
@@ -135,7 +155,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   }
 
   const screens = {
-    games: canvasOn(model.getObjectByName("SCR_console"), 930, 544, "games"),
+    games: canvasOn(model.getObjectByName("SCR_console"), 1280, 720, "games"),
     marketing: canvasOn(model.getObjectByName("SCR_phone"), 512, 1000, "marketing", {}, 1.5),
     ux: canvasOn(model.getObjectByName("SCR_monitor"), 1464, 818, "ux"),
   };
@@ -170,6 +190,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   addPaper("SCR_env", mesh.letter, "letter", printed);
   addPaper("SCR_invite", mesh.invite, "invite", printed);
   addPaper("SCR_tag", mesh.tag, "tag", { transparent: true, color: 0xffffff });
+  addPaper("SCR_mug", mesh.mug, "mug", { transparent: true, color: 0xffffff });
   const startButton = addPaper("SCR_start", mesh.console, "games", { color: 0xffffff });
 
   // The notes are written on a copy of the note itself, so the ink bends with the paper.
@@ -221,7 +242,11 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
   const LYING = turn(90 * DEG, 0, 0); // the console and the phone lie on the desk, so facing you means standing up
   const UPRIGHT = turn(0, 0, 0);
   const makeDevice = (track, node) => {
-    const d = { track, node, ...DEVICES[track], hover: 0, held: 0, outline: addOutline(node) };
+    const shell = model.getObjectByName(`OUT_${track === "games" ? "console" : track}`); // a plain shell made in Blender, if there is one
+    shell?.removeFromParent();
+    const outline = shell ? new Mesh(shell.geometry, QUIET) : addOutline(node);
+    if (shell) node.add(outline);
+    const d = { track, node, ...DEVICES[track], hover: 0, held: 0, outline };
     d.rest ??= node.position.clone();
     d.facing = d.lying ? LYING : UPRIGHT;
     node.scale.setScalar(d.scale);
@@ -232,7 +257,11 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     marketing: makeDevice("marketing", mesh.phone),
     ux: makeDevice("ux", mesh.monitor),
   };
-  const keysOutline = addOutline(mesh.keys);
+  // The keyboard's outline follows a smooth hull (made in Blender), not every single key.
+  const keysHull = model.getObjectByName("OUT_keys");
+  keysHull?.removeFromParent();
+  const keysOutline = new Mesh((keysHull ?? mesh.keys).geometry, QUIET);
+  mesh.keys.add(keysOutline);
   keysOutline.visible = false;
 
   // Soft round shadows for what can leave the desk. The rest has its shadow baked in.
@@ -369,14 +398,24 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     item.node.quaternion.copy(item.rest).slerp(item.turn, k);
   }
 
+  // The diploma's outline follows a plain box round the frame (made in Blender), not every gold line inside it.
+  const picHull = model.getObjectByName("OUT_picture");
+  picHull?.removeFromParent();
+  const picOutline = picHull ? new Mesh(picHull.geometry, QUIET) : addOutline(mesh.picture);
+  if (picHull) mesh.picture.add(picOutline);
+  // Book me! too: one box round the book, not every band and cover edge.
+  const bookHull = model.getObjectByName("OUT_bookme");
+  bookHull?.removeFromParent();
+  const bookOutline = bookHull ? new Mesh(bookHull.geometry, QUIET) : addOutline(mesh.bookme);
+  if (bookHull) mesh.bookme.add(bookOutline);
   const outlines = {
     games: [devices.games.outline],
     ux: [devices.ux.outline, keysOutline],
     marketing: [devices.marketing.outline],
-    books: [addOutline(mesh.bookme)],
+    books: [bookOutline],
     letter: [addOutline(mesh.letter)],
     invite: [addOutline(mesh.invite)],
-    resume: [addOutline(mesh.picture)],
+    resume: [picOutline],
   };
   const setOutline = (line, loud) => {
     const flat = line.material === FLAT_QUIET || line.material === FLAT_LOUD;
@@ -598,7 +637,8 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
     const room = phone ? roomOnPhone(d, at, reach, aspect) : null;
     const maxWidth = Math.min(d.track === "ux" ? 0.56 : 0.5, (2 * free) / viewW() + 0.03);
     const maxHeight = { ux: 0.72, games: 0.74, marketing: 0.8 }[d.track];
-    const near = room?.near ?? Math.max((d.size[1] * d.scale) / (2 * reach * maxHeight), (d.size[0] * d.scale) / (2 * reach * aspect * maxWidth));
+    const near =
+      room?.near ?? Math.max((d.size[1] * d.scale) / (2 * reach * maxHeight), (d.size[0] * d.scale) / (2 * reach * aspect * maxWidth));
 
     const tilts = TILT[d.track];
     const i = Math.min(tilts.length - 1, Math.floor(at));
@@ -679,7 +719,7 @@ export async function start({ stage, frame, canvas, assets, content, hooks }) {
       const consoleNode = devices.games.node;
       c.light(1);
       worldScene.add(c.group);
-      c.group.position.copy(consoleNode.localToWorld(vec(0, 0.075, -mix(1.6, 0.66, down))));
+      c.group.position.copy(consoleNode.localToWorld(vec(0, 0.085, -mix(1.6, 0.57, down))));
       c.group.quaternion.copy(consoleNode.getWorldQuaternion(slotTurn));
       c.group.scale.setScalar(1.28);
       c.group.visible = c.inserted > 0.05;

@@ -82,10 +82,22 @@ export class Slideshow {
 
   drawDots(g, x, y, w, h, radius) {
     const n = this.names.length;
-    if (n < 2 || (this.tall && !radius)) return; // on tall screenshots the dots would sit on the slogan
+    if (n < 2) return;
     g.save();
+    if (this.tall && !radius) {
+      // On the standing console the dots go at the top, turned with the picture, so they stay off the slogan.
+      g.beginPath();
+      g.rect(x, y, w, h);
+      g.clip();
+      [w, h] = turnPage(g, x, y, w, h);
+      // The standing screen is seen smaller, so its dots are drawn bigger, near the top.
+      g.translate(x + w / 2, y + 96);
+      g.scale(1.8, 1.8);
+      g.translate(-(x + w / 2), -(y + 96));
+      h = 96 + 28;
+    }
     const cx = x + w / 2;
-    box(g, cx - n * 15 - 10, y + h - 42, n * 30 + 20, 28, 14, "rgba(32,24,16,.6)");
+    box(g, cx - n * 15 - 10, y + h - 42, n * 30 + 20, 28, 14, "rgba(32,24,16,.72)");
     for (let i = 0; i < n; i++)
       dot(g, cx + (i - (n - 1) / 2) * 30, y + h - 28, i === this.index ? 8 : 5, i === this.index ? C.honey : C.cream);
     g.restore();
@@ -100,8 +112,8 @@ function turnPage(g, x, y, w, h) {
   return [h, w];
 }
 
-// A phone screenshot on the standing console. The screen is wider than a phone, so a blown-up,
-// darkened copy of the same picture fills the sides. shift moves it sideways: -1 is off to the left, 1 off to the right.
+// A phone screenshot on the standing console. If the shapes ever differ a little, a blown-up,
+// darkened copy of the same picture fills what is left. shift moves it sideways: -1 is off to the left, 1 off to the right.
 function drawTall(g, name, x, y, w, h, shift) {
   const media = MEDIA[name];
   const [mw, mh] = sizeOf(media);
@@ -114,8 +126,10 @@ function drawTall(g, name, x, y, w, h, shift) {
   picture(g, name, x, y, pw + 1, ph, 1);
   g.fillStyle = "rgba(38,24,52,.72)";
   g.fillRect(x, y, pw + 1, ph);
-  const width = pw * 0.88;
-  const height = (width * mh) / mw;
+  // The standing screen is 9:16 like the screenshots, so the picture fills it (any extra comes off the top).
+  const scale = Math.max(pw / mw, ph / mh);
+  const width = mw * scale;
+  const height = mh * scale;
   // The bottom holds the slogan, so if something has to be cut it is the top.
   g.drawImage(media, x + (pw - width) / 2, y + ph - height, width, height);
   g.restore();

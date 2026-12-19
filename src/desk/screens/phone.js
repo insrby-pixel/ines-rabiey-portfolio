@@ -174,7 +174,7 @@ function drawHome(g, w, h, t, { text: ui, posts, mode, hover, compact }) {
   g.fillRect(0, 0, w, h);
   dot(g, 80, 900, 260, "#eccbb0");
   dot(g, 470, 120, 170, "#ecd9a4");
-  text(g, ui.marketP, w / 2, 240, 82, SERIF, C.rust, w - 90, 0.96, "center", 2);
+  text(g, ui.marketP, w / 2, 232, 104, SERIF, C.rust, w - 70, 0.92, "center", 2);
 
   if (mode === "title") {
     for (const [x, y, r, color, alpha] of [
@@ -239,6 +239,22 @@ function drawBackArrow(g, shown, over) {
 
 // position is how far the feed is scrolled: 0 is the home screen, 1 the first post, 2 the second...
 export function drawPhone(g, w, h, t, state) {
+  const areas = drawScreen(g, w, h, t, state);
+  // The camera: a black pill floating on the screen, like a recent phone.
+  const cw = w * 0.27;
+  const ch = cw * 0.29;
+  g.fillStyle = "#0a0a0c";
+  g.beginPath();
+  g.roundRect((w - cw) / 2, h * 0.024, cw, ch, ch / 2);
+  g.fill();
+  g.fillStyle = "#16181f";
+  g.beginPath();
+  g.arc((w + cw) / 2 - ch / 2, h * 0.024 + ch / 2, ch * 0.24, 0, Math.PI * 2);
+  g.fill();
+  return areas;
+}
+
+function drawScreen(g, w, h, t, state) {
   const { mode, position = 0, act = 9, posts, compact, text: ui } = state;
   if (mode === "idle") {
     g.fillStyle = "#5a3a30";

@@ -11,7 +11,7 @@ import { chromium } from "playwright";
 
 const ASSETS = "public/assets";
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat+Brush&family=Geist:wght@400;600&family=Marcellus&display=block";
+  "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat+Brush&family=Great+Vibes&family=Geist:wght@400;600&family=Marcellus&display=block";
 
 const entry = `
 export * from "./src/desk/screens/draw.js";
@@ -41,7 +41,7 @@ for (const lang of ["en", "fr"]) {
     async ({ content, pictures }) => {
       const { ART } = window;
       await Promise.all(
-        ["40px Marcellus", "30px Geist", "600 30px Geist", "30px 'Bebas Neue'", "30px 'Caveat Brush'"].map((f) => document.fonts.load(f)),
+        ["40px Marcellus", "30px Geist", "600 30px Geist", "30px 'Bebas Neue'", "30px 'Caveat Brush'", "30px 'Great Vibes'"].map((f) => document.fonts.load(f)),
       );
       for (const [name, url] of Object.entries(pictures)) {
         const image = new Image();
@@ -57,7 +57,7 @@ for (const lang of ["en", "fr"]) {
       };
       const { ui, projects } = content;
       for (const [mesh, kind, w, h] of ART.PAPERS) draw(mesh, w, h, (g) => ART.drawPaper(kind, g, w, h, content));
-      draw("SCR_console", 930, 512, (g, w, h) => ART.drawConsole(g, w, h, 0, { mode: "title", text: ui }));
+      draw("SCR_console", 1280, 720, (g, w, h) => ART.drawConsole(g, w, h, 0, { mode: "title", text: ui }));
       draw("SCR_phone", 512, 1000, (g, w, h) => ART.drawPhone(g, w, h, 0, { mode: "title", text: ui, posts: projects.marketing }));
       draw("SCR_monitor", 1464, 818, (g, w, h) => ART.drawMonitor(g, w, h, 0, { mode: "title", text: ui, projects: projects.ux }));
       for (const game of projects.games) draw(`art-${game.slug}`, 256, 231, (g, w, h) => ART.cartridgeLabel(g, game.slug, 0, 0, w, h));

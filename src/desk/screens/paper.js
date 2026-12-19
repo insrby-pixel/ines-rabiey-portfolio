@@ -1,16 +1,17 @@
 // Everything printed or written by hand: the name plate, the diploma, the book spine, the envelope,
 // the LinkedIn polaroid and the sticky notes.
-import { C, ENGRAVED, HANDWRITTEN, MEDIA, SANS, SERIF, star, text } from "./draw.js";
+import { C, HANDWRITTEN, MEDIA, SANS, SCRIPT, SERIF, star, text } from "./draw.js";
 
 // [mesh name in the 3D model, what to draw, canvas width, canvas height]
 export const PAPERS = [
   ["SCR_tag", "plate", 1120, 392],
-  ["SCR_picture", "diploma", 768, 512],
-  ["SCR_plate", "diploma-plate", 470, 76],
+  ["SCR_picture", "diploma", 768, 532],
+  ["SCR_plate", "diploma-plate", 432, 76],
   ["SCR_spine", "spine", 170, 512],
-  ["SCR_start", "start", 230, 76],
-  ["SCR_env", "envelope", 720, 178],
+  ["SCR_start", "start", 378, 76],
+  ["SCR_env", "envelope", 720, 140],
   ["SCR_invite", "polaroid", 384, 384],
+  ["SCR_mug", "mug", 600, 512],
   ["NOTE1", "note1", 256, 256],
   ["NOTE2", "note2", 256, 256],
   ["NOTE3", "note3", 256, 256],
@@ -32,18 +33,15 @@ export function drawPaper(kind, g, w, h, content) {
 const centered = (g, words, x, y, size, font, color, max) => text(g, words, x, y, size, font, color, max, 1, "center", 1);
 
 const DRAW = {
-  // Engraved letters: a dark edge above, a light edge below, then the letter itself.
+  // Printed on the clear acrylic: the name in calligraphy, a thin line, the role in spaced capitals.
   plate(g, w, h, ui) {
-    const engrave = (words, y, size, spacing) => {
-      g.letterSpacing = `${spacing}px`;
-      const x = w / 2 + spacing / 2;
-      centered(g, words, x - 2, y - 3, size, ENGRAVED, "#3a2002", w - 60);
-      centered(g, words, x + 2, y + 4, size, ENGRAVED, "#fffbd8", w - 60);
-      centered(g, words, x, y, size, ENGRAVED, "#5d3503", w - 60);
-      g.letterSpacing = "0px";
-    };
-    engrave("INES RABIEY", h * 0.6, 262, 8);
-    engrave(ui.tag.toUpperCase(), h * 0.88, 86, 5);
+    const ink = "#17130f";
+    centered(g, "Ines Rabiey", w / 2, h * 0.58, 230, SCRIPT, ink, w - 70);
+    g.fillStyle = ink;
+    g.fillRect(w * 0.2, h * 0.68, w * 0.6, 3);
+    g.letterSpacing = "9px";
+    centered(g, ui.tag.toUpperCase(), w / 2 + 4.5, h * 0.84, 44, `500 ${SANS}`, ink, w - 120);
+    g.letterSpacing = "0px";
   },
 
   diploma(g, w, h, ui) {
@@ -52,9 +50,9 @@ const DRAW = {
     g.strokeStyle = C.honey;
     g.lineWidth = 14;
     g.strokeRect(24, 24, w - 48, h - 48);
-    centered(g, ui.dipA, w / 2, 262, 250, SERIF, C.rust, w - 130);
-    centered(g, ui.dipB, w / 2, 372, 92, SERIF, C.ink, w - 110);
-    star(g, w / 2, 438, 42, C.honey);
+    centered(g, ui.dipA, w / 2, h * 0.512, 250, SERIF, C.rust, w - 130);
+    centered(g, ui.dipB, w / 2, h * 0.727, 92, SERIF, C.ink, w - 110);
+    star(g, w / 2, h * 0.855, 42, C.honey);
   },
 
   "diploma-plate"(g, w, h, ui) {
@@ -84,8 +82,15 @@ const DRAW = {
     centered(g, "START", w / 2, h * 0.72, h * 0.66, SANS, C.ink, w - 10);
   },
 
+  // Printed on the white mug in black, on a clear background so only the letters show.
+  mug(g, w, h) {
+    ["BEST", "DESIGNER", "EVER!"].forEach((word, i) =>
+      centered(g, word, w / 2, h * (0.3 + i * 0.25), 104, `700 ${SANS}`, "#17130f", w - 30),
+    );
+  },
   envelope(g, w, h, ui) {
-    centered(g, ui.env, w / 2, h * 0.82, 186, SERIF, C.ink, w - 120);
+    // a small handwritten line on the flap, in the sticky notes' hand
+    centered(g, ui.env, w / 2, h * 0.72, 112, HANDWRITTEN, C.ink, w - 60);
   },
 
   polaroid(g, w, h) {

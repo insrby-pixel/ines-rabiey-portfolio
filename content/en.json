@@ -26,7 +26,7 @@
     },
     "books": {
       "label": "Freelance",
-      "line": "Book me"
+      "line": "Book me!"
     },
     "letter": {
       "label": "Email me",
@@ -73,8 +73,8 @@
     "dipA": "MSc",
     "dipB": "User Experience",
     "plate": "My resume",
-    "spine": "Book me",
-    "env": "Email",
+    "spine": "Book me!",
+    "env": "Email me!",
     "tag": "Games, UX Design and Marketing",
     "mytitle": "Games, UX Design and Marketing",
     "a": "The challenge",
@@ -925,7 +925,7 @@
     ]
   },
   "book": {
-    "title": "Book me",
+    "title": "Book me!",
     "cover": "Freelance services",
     "price": "Small tasks from $15 | Projects from $400 | Custom work $35/hour, in USD",
     "services": [
