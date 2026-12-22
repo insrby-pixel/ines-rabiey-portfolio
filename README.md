@@ -69,7 +69,6 @@ src/
     screens/      what the console, phone, computer and papers show
   styles/         one file per part of the page
 public/           pictures, videos, the 3D model, and redirects from my old site
-blender/          the desk, as a Blender file
 tools/            scripts that redraw the lettering and the still pictures
 tests/            the walk-through test
 ```
