@@ -371,14 +371,6 @@ world.addEventListener(
 );
 
 // ---------- case studies: the device scrolls away, the background stays ----------
-// Some case studies have a picture that moves. It stays still for people who asked for less motion.
-function playClips(article, on) {
-  article.querySelectorAll(".moving video").forEach((clip) => {
-    if (on && !calm.matches) clip.play().catch(() => {});
-    else clip.pause();
-  });
-}
-
 function openCase(track, n) {
   const article = $(`case-${track}-${n}`);
   if (!at) {
@@ -396,14 +388,12 @@ function openCase(track, n) {
   }
   // Pictures only load when their case study opens.
   article.querySelectorAll("[data-src]").forEach((image) => {
-    image.src = image.dataset.src;
+    // Moving pictures stay still for people who asked for less motion.
+    const still = calm.matches && image.dataset.still;
+    image.src = still || image.dataset.src;
     image.removeAttribute("data-src");
   });
-  if (openedCase) {
-    openedCase.article.hidden = true;
-    playClips(openedCase.article, false);
-  }
-  playClips(article, true);
+  if (openedCase) openedCase.article.hidden = true;
   article.classList.remove("bye");
   article.hidden = false;
   article.scrollTop = 0;
@@ -424,7 +414,6 @@ function openCase(track, n) {
 function closeCase(atOnce) {
   if (!openedCase) return;
   const { article, n } = openedCase;
-  playClips(article, false);
   openedCase = null;
   world.classList.remove("incase");
   $("cbar").hidden = true;

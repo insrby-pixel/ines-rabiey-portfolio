@@ -72,8 +72,7 @@
 .shots.n2 {
   grid-template-columns: 1fr 1fr;
 }
-.shots img,
-.shots video {
+.shots img {
   width: 100%;
   height: clamp(120px, 21svh, 230px);
   object-fit: cover;
@@ -285,8 +284,7 @@
   font-size: 0.8rem;
   font-weight: 600;
 }
-.shots button:hover img,
-.shots button:hover video {
+.shots button:hover img {
   filter: brightness(1.06);
 }
 #zoom {

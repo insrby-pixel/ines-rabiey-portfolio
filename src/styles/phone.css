@@ -507,8 +507,7 @@
   .shots button:only-child {
     flex-basis: 100%;
   }
-  .shots img,
-  .shots video {
+  .shots img {
     height: auto;
     aspect-ratio: 16/10;
     border-radius: 18px;

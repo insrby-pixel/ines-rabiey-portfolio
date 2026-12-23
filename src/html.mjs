@@ -144,7 +144,7 @@ function caseStudy(c, track, project, i, pictures, assets) {
   const shot = (file) => {
     const film = films.find((one) => one.shot === file);
     if (film)
-      return `<button class="moving" type="button" ${filmData(film, assets)} aria-label="${t(film.text)}"><video data-src="${assets}video/${file}.mp4" poster="${assets}images/${file}.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span aria-hidden="true">▶ ${t(film.label)}</span></button>`;
+      return `<button class="moving" type="button" ${filmData(film, assets)} aria-label="${t(film.text)}"><img data-src="${assets}images/${file}-moving.webp" data-still="${assets}images/${file}.webp" alt=""><span aria-hidden="true">▶ ${t(film.label)}</span></button>`;
     const whole = pictures.showWhole.includes(file) ? ' class="whole"' : "";
     return `<button type="button" data-zoom aria-label="${t(ENLARGE[lang])}: ${t(project.name)}"><img data-src="${assets}images/${file}.webp" alt=""${whole}></button>`;
   };

@@ -22,6 +22,12 @@
 .inworld {
   overflow: hidden;
 }
+/* The page behind a project takes its colour. Chrome can leave a hole in the layers above
+   when something moves, and the desk's sand colour used to show through as a golden square. */
+.inworld body,
+.inworld .stage {
+  background: var(--tint);
+}
 .inworld .stage {
   z-index: 10;
 }
