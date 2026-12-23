@@ -123,6 +123,10 @@ function projectText(c, track, project, i) {
 </article>`;
 }
 
+// What the video player needs to know: the file, its first picture, and its shape.
+const filmData = (film, assets) =>
+  `data-film="${assets}video/${film.file}.mp4" data-still="${assets}images/${film.file}.webp" data-shape="${film.shape}"`;
+
 function caseStudy(c, track, project, i, pictures, assets) {
   const lang = c.lang.slice(0, 2);
   const { ui } = c;
@@ -135,14 +139,23 @@ function caseStudy(c, track, project, i, pictures, assets) {
     [ui.where, s.where],
     [ui.when, s.platform],
   ];
+  const films = s.films || [];
+  // A picture opens large. A picture that belongs to a video moves, and opens the video.
+  const shot = (file) => {
+    const film = films.find((one) => one.shot === file);
+    if (film)
+      return `<button class="moving" type="button" ${filmData(film, assets)} aria-label="${t(film.text)}"><video data-src="${assets}video/${file}.mp4" poster="${assets}images/${file}.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span aria-hidden="true">▶ ${t(film.label)}</span></button>`;
+    const whole = pictures.showWhole.includes(file) ? ' class="whole"' : "";
+    return `<button type="button" data-zoom aria-label="${t(ENLARGE[lang])}: ${t(project.name)}"><img data-src="${assets}images/${file}.webp" alt=""${whole}></button>`;
+  };
   return `<article class="case" id="case-${id}" data-k="${track}" aria-labelledby="title-${id}" tabindex="-1" hidden><div class="cin">
 <header><p class="kick">${t(s.title === project.name ? c.objects[track].label : project.name)}</p><h2 id="title-${id}">${t(s.title)}</h2><dl>${facts.map(([name, value]) => `<div><dt>${t(name)}</dt><dd>${t(value)}</dd></div>`).join("")}</dl></header>
-<div class="shots n${files.length}">${files.map((file) => `<button type="button" data-zoom aria-label="${t(ENLARGE[lang])}: ${t(project.name)}"><img data-src="${assets}images/${file}.webp" alt=""${pictures.showWhole.includes(file) ? ' class="whole"' : ""}></button>`).join("")}</div>
+<div class="shots n${files.length}">${files.map(shot).join("")}</div>
 <ul class="stats s${s.numbers.length}">${s.numbers.map((n) => `<li><strong>${t(n.value)}</strong><span>${t(n.label)}</span></li>`).join("")}</ul>
 <section class="why"><h3>${t(ui.problem)}</h3><p>${t(s.problem)}</p><h3>${t(ui.goal)}</h3><p>${t(s.goal)}</p></section>
 <section class="did"><h3>${t(ui.did)}</h3><ol>${s.steps.map((step) => `<li><h4>${t(step.title)}</h4><p>${t(step.text)}</p></li>`).join("")}</ol></section>
 <section class="res"><h3>${t(ui.outcome)}</h3><p>${t(s.outcome)}</p></section>
-<footer><ul class="chips" aria-label="${t(ui.skills)}">${s.skills.map((skill) => `<li>${t(skill)}</li>`).join("")}</ul>${s.film ? `<button class="pill film" type="button" data-film="${assets}video/${s.film.file}.mp4" data-still="${assets}images/${s.film.file}.webp"><span aria-hidden="true">▶</span> ${t(s.film.text)}</button>` : ""}${s.links.map((link) => `<a class="pill" href="${link.url}" ${NEW_TAB}>${t(link.text)} <span aria-hidden="true">↗</span></a>`).join("")}</footer>
+<footer><ul class="chips" aria-label="${t(ui.skills)}">${s.skills.map((skill) => `<li>${t(skill)}</li>`).join("")}</ul><div class="acts">${films.map((film) => `<button class="pill film" type="button" ${filmData(film, assets)}><span aria-hidden="true">▶</span> ${t(film.text)}</button>`).join("")}${s.links.map((link) => `<a class="pill" href="${link.url}" ${NEW_TAB}>${t(link.text)} <span aria-hidden="true">↗</span></a>`).join("")}</div></footer>
 </div></article>`;
 }
 

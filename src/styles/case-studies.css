@@ -72,7 +72,8 @@
 .shots.n2 {
   grid-template-columns: 1fr 1fr;
 }
-.shots img {
+.shots img,
+.shots video {
   width: 100%;
   height: clamp(120px, 21svh, 230px);
   object-fit: cover;
@@ -207,6 +208,11 @@
   align-items: center;
   gap: 8px;
 }
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -264,7 +270,23 @@
   background: none;
   cursor: zoom-in;
 }
-.shots button:hover img {
+.shots .moving {
+  position: relative;
+  cursor: pointer;
+}
+.moving span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #1c140cd9;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.shots button:hover img,
+.shots button:hover video {
   filter: brightness(1.06);
 }
 #zoom {
@@ -287,11 +309,11 @@
   cursor: zoom-out;
 }
 #film {
-  width: min(94vw, 1280px, 150svh);
+  width: min(94vw, 1280px, 86svh * var(--shape));
   padding: 0;
   border: 0;
   border-radius: 16px;
-  background: #ece9df;
+  background: #1c140c;
   overflow: hidden;
 }
 #film::backdrop {
@@ -300,7 +322,7 @@
 #film video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--shape);
 }
 #film button {
   position: absolute;

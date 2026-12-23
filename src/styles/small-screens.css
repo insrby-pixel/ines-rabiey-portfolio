@@ -138,7 +138,8 @@
   .did ol {
     gap: 8px;
   }
-  .shots img {
+  .shots img,
+  .shots video {
     height: 17svh;
   }
   .case {

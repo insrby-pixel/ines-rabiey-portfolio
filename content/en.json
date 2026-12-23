@@ -522,8 +522,8 @@
               "text": "Colour, occasion, allergies or cats at home: pick what matters, and see only the flowers that fit."
             },
             {
-              "title": "See it as you go",
-              "text": "Each flower lands in a 3D bouquet right away. I painted the sunflower’s textures myself in Substance Painter."
+              "title": "Flowers in 3D",
+              "text": "The bouquet grows in 3D with each flower. I painted the sunflower in Substance Painter, and it set the style for the others."
             },
             {
               "title": "Help when you’re stuck",
@@ -537,12 +537,31 @@
               "label": "from the first flower to the cart"
             }
           ],
-          "skills": ["Product design", "User flows", "UI design", "Competitor review", "Figma", "Substance Painter", "Blender"],
+          "skills": [
+            "Product design",
+            "User flows",
+            "UI design",
+            "Competitor review",
+            "Figma",
+            "3D and texturing",
+            "Substance Painter",
+            "Blender"
+          ],
           "links": [],
-          "film": {
-            "text": "Watch the demo",
-            "file": "stemwise-reel"
-          }
+          "films": [
+            {
+              "text": "Watch the demo",
+              "file": "stemwise-reel",
+              "shape": "16/9"
+            },
+            {
+              "text": "See the 3D process",
+              "file": "sunflower-breakdown",
+              "shape": "4/5",
+              "shot": "stemwise-sunflower",
+              "label": "3D and texturing"
+            }
+          ]
         },
         "challengeLabel": "The problem"
       },

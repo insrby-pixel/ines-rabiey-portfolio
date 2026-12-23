@@ -371,6 +371,14 @@ world.addEventListener(
 );
 
 // ---------- case studies: the device scrolls away, the background stays ----------
+// Some case studies have a picture that moves. It stays still for people who asked for less motion.
+function playClips(article, on) {
+  article.querySelectorAll(".moving video").forEach((clip) => {
+    if (on && !calm.matches) clip.play().catch(() => {});
+    else clip.pause();
+  });
+}
+
 function openCase(track, n) {
   const article = $(`case-${track}-${n}`);
   if (!at) {
@@ -391,7 +399,11 @@ function openCase(track, n) {
     image.src = image.dataset.src;
     image.removeAttribute("data-src");
   });
-  if (openedCase) openedCase.article.hidden = true;
+  if (openedCase) {
+    openedCase.article.hidden = true;
+    playClips(openedCase.article, false);
+  }
+  playClips(article, true);
   article.classList.remove("bye");
   article.hidden = false;
   article.scrollTop = 0;
@@ -412,6 +424,7 @@ function openCase(track, n) {
 function closeCase(atOnce) {
   if (!openedCase) return;
   const { article, n } = openedCase;
+  playClips(article, false);
   openedCase = null;
   world.classList.remove("incase");
   $("cbar").hidden = true;
@@ -452,6 +465,7 @@ world.addEventListener("click", (event) => {
   if (!button) return;
   player.poster = button.dataset.still;
   player.src = button.dataset.film;
+  film.style.setProperty("--shape", button.dataset.shape); // wide or tall
   film.showModal();
   player.play().catch(() => {}); // some browsers wait for a click on play, and the controls are there for that
 });

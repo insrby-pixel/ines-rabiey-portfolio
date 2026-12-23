@@ -522,8 +522,8 @@
               "text": "Couleur, occasion, allergies ou chats à la maison : on choisit ce qui compte, et seules les fleurs adaptées s’affichent."
             },
             {
-              "title": "Aperçu en direct",
-              "text": "Chaque fleur arrive aussitôt dans le bouquet en 3D. J’ai peint moi-même les textures du tournesol dans Substance Painter."
+              "title": "Fleurs en 3D",
+              "text": "Le bouquet se compose en 3D, fleur par fleur. J’ai peint le tournesol dans Substance Painter, et il a donné le style des autres."
             },
             {
               "title": "Coup de pouce",
@@ -543,14 +543,25 @@
             "Design d’interface",
             "Analyse de la concurrence",
             "Figma",
+            "3D et textures",
             "Substance Painter",
             "Blender"
           ],
           "links": [],
-          "film": {
-            "text": "Voir la démo",
-            "file": "stemwise-reel"
-          }
+          "films": [
+            {
+              "text": "Voir la démo",
+              "file": "stemwise-reel",
+              "shape": "16/9"
+            },
+            {
+              "text": "Voir la création 3D",
+              "file": "sunflower-breakdown",
+              "shape": "4/5",
+              "shot": "stemwise-sunflower",
+              "label": "3D et textures"
+            }
+          ]
         },
         "challengeLabel": "Le problème"
       },
