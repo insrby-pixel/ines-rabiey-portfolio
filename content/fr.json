@@ -499,42 +499,42 @@
         "name": "Stemwise",
         "headline": "Un bouquet sans fleurs toxiques pour les chats",
         "challenge": "Pour offrir des fleurs à quelqu’un qui a des chats, il faut vérifier chaque fleur, sans voir le bouquet avant de commander.",
-        "whatIDid": "J’ai conçu un outil que les fleuristes pourraient ajouter à leur site : bouquet en 3D, fleurs toxiques masquées et prix toujours visible.",
+        "whatIDid": "J’ai conçu un outil que les fleuristes pourraient ajouter à leur site : bouquet en 3D, filtres pour chaque besoin et prix toujours visible.",
         "result": {
-          "value": "Concept",
-          "label": "pas encore testé"
+          "value": "Démo 3D",
+          "label": "de la première fleur au panier"
         },
         "caseStudy": {
-          "title": "Un bouquet sans fleurs toxiques pour les chats, à voir avant d’acheter",
+          "title": "Un bouquet sans fleurs toxiques pour les chats, que l’on peut voir avant d’acheter",
           "role": "Conceptrice UX et produit",
           "team": "En solo",
           "where": "Concept personnel",
           "platform": "Web | 2026",
           "problem": "Mes amis habitent à 5 heures de route et m’envoient des fleurs, mais j’ai des chats. Ils doivent vérifier chaque fleur, et ne voient pas le bouquet avant de commander.",
-          "goal": "Permettre à tout le monde de composer un bouquet adapté à une maison avec des chats, et de le voir avant de l’acheter.",
+          "goal": "Aider à composer un bouquet adapté à la personne qui le reçoit : ses chats, ses allergies, ses couleurs préférées et l’occasion. Et le voir avant de l’offrir, pour être sûr qu’il est à son goût.",
           "steps": [
             {
               "title": "Recherche",
               "text": "Essai de 2 outils en ligne. Aucun ne montrait le bouquet entier pendant sa création, et je n’y ai vu aucune information sur les chats."
             },
             {
-              "title": "Sécurité par défaut",
-              "text": "Les fleurs que l’ASPCA classe comme toxiques pour les chats sont masquées dès le départ. Un clic suffit pour les afficher."
+              "title": "Filtres pour chaque besoin",
+              "text": "Couleur, occasion, allergies ou chats à la maison : on choisit ce qui compte, et seules les fleurs adaptées s’affichent."
             },
             {
-              "title": "Tout voir en direct",
-              "text": "Chaque fleur arrive aussitôt dans le bouquet en 3D, avec le prix à côté. On fixe un budget, et le bouquet peut se compléter tout seul."
+              "title": "Aperçu en direct",
+              "text": "Chaque fleur arrive aussitôt dans le bouquet en 3D. J’ai peint moi-même les textures du tournesol dans Substance Painter."
             },
             {
-              "title": "Petits détails",
-              "text": "Il a fallu 4 essais pour « Start over » : le papier ne bouge plus, seules les fleurs s’effacent. J’ai aussi peint les textures du tournesol."
+              "title": "Coup de pouce",
+              "text": "Le fleuriste virtuel suggère une fleur qui va bien avec les autres. On fixe un budget, et le bouquet peut se compléter tout seul."
             }
           ],
-          "outcome": "Une démo 3D fonctionnelle, de la première fleur au panier. C’est un concept, pas encore testé auprès d’utilisateurs.",
+          "outcome": "Plus besoin de deviner : on voit le bouquet, son prix et s’il convient à la personne, avant de l’envoyer.",
           "numbers": [
             {
-              "value": "Concept",
-              "label": "avec une démo 3D fonctionnelle"
+              "value": "Démo 3D",
+              "label": "de la première fleur au panier"
             }
           ],
           "skills": [
@@ -542,11 +542,13 @@
             "Parcours utilisateurs",
             "Design d’interface",
             "Analyse de la concurrence",
-            "Textures 3D",
-            "Figma"
+            "Figma",
+            "Substance Painter",
+            "Blender"
           ],
           "links": []
-        }
+        },
+        "challengeLabel": "Le problème"
       },
       {
         "slug": "plush-parade",

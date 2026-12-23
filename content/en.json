@@ -499,10 +499,10 @@
         "name": "Stemwise",
         "headline": "A cat-safe bouquet you can see before you buy",
         "challenge": "Friends who send flowers to a cat owner have to look up every flower, and can’t see the bouquet before they order.",
-        "whatIDid": "Designed a bouquet builder that flower shops could add to their site: live 3D bouquet, cat-safe flowers by default, price always in view.",
+        "whatIDid": "Designed a bouquet builder that flower shops could add to their site: live 3D bouquet, filters for different needs, price always in view.",
         "result": {
-          "value": "Concept",
-          "label": "not user-tested yet"
+          "value": "3D demo",
+          "label": "from the first flower to the cart"
         },
         "caseStudy": {
           "title": "A cat-safe bouquet you can see before you buy",
@@ -511,35 +511,36 @@
           "where": "Personal concept",
           "platform": "Web | 2026",
           "problem": "My friends live 5 hours away and send me flowers, but I have cats. They have to look up every flower, and they can’t see the bouquet before they order.",
-          "goal": "Let anyone build a bouquet that is safe for a home with cats, and see it before buying.",
+          "goal": "Help anyone build a bouquet that fits the person receiving it: their cats, allergies, favourite colours and the occasion. And see it first, to be sure it’s to their taste.",
           "steps": [
             {
               "title": "Research",
               "text": "Tried 2 online bouquet builders. Neither showed the whole bouquet while you build it, and I saw no cat-safety information."
             },
             {
-              "title": "Safe by default",
-              "text": "Flowers the ASPCA lists as toxic to cats are hidden from the start. One click shows them, so nothing disappears without a reason."
+              "title": "Filters for every need",
+              "text": "Colour, occasion, allergies or cats at home: pick what matters, and see only the flowers that fit."
             },
             {
               "title": "See it as you go",
-              "text": "Each flower lands in a 3D bouquet right away, with the price in view. Set a budget, and “Fill it for me” does the rest."
+              "text": "Each flower lands in a 3D bouquet right away. I painted the sunflower’s textures myself in Substance Painter."
             },
             {
-              "title": "Small details",
-              "text": "“Start over” took 4 tries: the paper now stays still and only the flowers fade. I also painted the sunflower’s textures."
+              "title": "Help when you’re stuck",
+              "text": "“Ask the florist” suggests a flower that goes well with the others. Set a budget, and “Fill it for me” completes the bouquet."
             }
           ],
-          "outcome": "A working 3D demo, from the first flower to the cart. It’s a concept, not user-tested yet.",
+          "outcome": "No more guessing. You see how the bouquet looks, what it costs and whether it suits the person, all before you send it.",
           "numbers": [
             {
-              "value": "Concept",
-              "label": "with a working 3D demo"
+              "value": "3D demo",
+              "label": "from the first flower to the cart"
             }
           ],
-          "skills": ["Product design", "User flows", "UI design", "Competitor review", "3D texturing", "Figma"],
+          "skills": ["Product design", "User flows", "UI design", "Competitor review", "Figma", "Substance Painter", "Blender"],
           "links": []
-        }
+        },
+        "challengeLabel": "The problem"
       },
       {
         "slug": "plush-parade",

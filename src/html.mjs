@@ -115,7 +115,7 @@ function projectText(c, track, project, i) {
   const { ui } = c;
   return `<article data-i="${i + 1}" hidden>
 <h3>${t(project.name)}${project.subtitle ? `<small lang="en">${t(project.subtitle)}</small>` : ""}</h3>
-<div class="co c0"><h4>${t(ui.a)}</h4><p>${t(project.challenge)}</p></div>
+<div class="co c0"><h4>${t(project.challengeLabel || ui.a)}</h4><p>${t(project.challenge)}</p></div>
 <div class="co c1"><h4>${t(ui.b)}</h4><p>${t(project.whatIDid)}</p></div>
 <div class="co c2"><h4>${t(ui.c)}</h4><p class="num">${t(project.result.value)}</p><p>${t(project.result.label)}</p></div>
 <button class="go" type="button" data-case="${i + 1}"><span class="wide">${t(ui.read)}</span><span class="narrow">${t(ui.tap)}</span> ${CLICK_ICON}</button>
