@@ -495,6 +495,53 @@
         }
       },
       {
+        "slug": "stemwise",
+        "name": "Stemwise",
+        "headline": "A cat-safe bouquet you can see before you buy",
+        "challenge": "Friends who send flowers to a cat owner have to look up every flower, and can’t see the bouquet before they order.",
+        "whatIDid": "Designed a bouquet builder that flower shops could add to their site: live 3D bouquet, cat-safe flowers by default, price always in view.",
+        "result": {
+          "value": "Concept",
+          "label": "not user-tested yet"
+        },
+        "caseStudy": {
+          "title": "A cat-safe bouquet you can see before you buy",
+          "role": "Product and UX designer",
+          "team": "Solo",
+          "where": "Personal concept",
+          "platform": "Web | 2026",
+          "problem": "My friends live 5 hours away and send me flowers, but I have cats. They have to look up every flower, and they can’t see the bouquet before they order.",
+          "goal": "Let anyone build a bouquet that is safe for a home with cats, and see it before buying.",
+          "steps": [
+            {
+              "title": "Research",
+              "text": "Tried 2 online bouquet builders. Neither showed the whole bouquet while you build it, and I saw no cat-safety information."
+            },
+            {
+              "title": "Safe by default",
+              "text": "Flowers the ASPCA lists as toxic to cats are hidden from the start. One click shows them, so nothing disappears without a reason."
+            },
+            {
+              "title": "See it as you go",
+              "text": "Each flower lands in a 3D bouquet right away, with the price in view. Set a budget, and “Fill it for me” does the rest."
+            },
+            {
+              "title": "Small details",
+              "text": "“Start over” took 4 tries: the paper now stays still and only the flowers fade. I also painted the sunflower’s textures."
+            }
+          ],
+          "outcome": "A working 3D demo, from the first flower to the cart. It’s a concept, not user-tested yet.",
+          "numbers": [
+            {
+              "value": "Concept",
+              "label": "with a working 3D demo"
+            }
+          ],
+          "skills": ["Product design", "User flows", "UI design", "Competitor review", "3D texturing", "Figma"],
+          "links": []
+        }
+      },
+      {
         "slug": "plush-parade",
         "name": "Plush Parade",
         "headline": "A cozy shop sim people play for hours",
@@ -604,53 +651,6 @@
               "url": "https://store.steampowered.com/app/1712270/Lucky_Me/"
             }
           ]
-        }
-      },
-      {
-        "slug": "cravemate",
-        "name": "CraveMate",
-        "headline": "Ending the “where should we eat?” debate",
-        "challenge": "Groups get stuck when everyone has different cravings and dietary needs.",
-        "whatIDid": "Designed preference chips, invite links and real-time group matching.",
-        "result": {
-          "value": "Concept",
-          "label": "not user-tested yet"
-        },
-        "caseStudy": {
-          "title": "Ending the “where should we eat?” debate",
-          "role": "UX and UI designer",
-          "team": "Solo",
-          "where": "Personal concept",
-          "platform": "Figma",
-          "problem": "The idea came from my own struggle to find something a big group of friends all want to eat. Recommendation apps are made for one person.",
-          "goal": "Design the shortest path from “what should we eat?” to “let’s go”.",
-          "steps": [
-            {
-              "title": "Preferences",
-              "text": "Quick chips for cravings, diet, distance, and walking or ordering in."
-            },
-            {
-              "title": "Invite",
-              "text": "Friends join the group through a shared link."
-            },
-            {
-              "title": "Match",
-              "text": "Compares everyone’s cravings, then suggests a nearby restaurant or a list of places that fit, to go or in person."
-            },
-            {
-              "title": "Input",
-              "text": "Chat-style input, with filters for special diets."
-            }
-          ],
-          "outcome": "A concept, not user-tested yet.",
-          "numbers": [
-            {
-              "value": "Concept",
-              "label": "designed in Figma"
-            }
-          ],
-          "skills": ["Product design", "User flows", "UI design", "Mobile app", "Figma"],
-          "links": []
         }
       }
     ],

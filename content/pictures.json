@@ -1,5 +1,5 @@
 {
-  "videos": ["plush-parade-outfits", "plush-parade-themes", "lucky-me-level", "lucky-me-dojo"],
+  "videos": ["plush-parade-outfits", "plush-parade-themes", "lucky-me-level", "lucky-me-dojo", "stemwise-build", "stemwise-sunflower"],
   "screens": {
     "games": {
       "reckless-rivals": [
@@ -19,7 +19,7 @@
       "thesis": [],
       "plush-parade": ["plush-parade-outfits", "plush-parade-collections", "plush-parade-themes"],
       "lucky-me": ["lucky-me-dojo", "lucky-me-level", "lucky-me-key-art"],
-      "cravemate": ["cravemate-match", "cravemate-screens"]
+      "stemwise": ["stemwise-build", "stemwise-bouquet", "stemwise-sunflower"]
     }
   },
   "covers": { "fire-keeper": "fire-keeper-logo", "card-game": "card-game" },
@@ -36,7 +36,7 @@
       "thesis": ["thesis-model"],
       "plush-parade": ["plush-parade-outfits", "plush-parade-collections"],
       "lucky-me": ["lucky-me-dojo", "lucky-me-level"],
-      "cravemate": ["cravemate-match", "cravemate-screens"]
+      "stemwise": ["stemwise-bouquet", "stemwise-sunflower"]
     },
     "marketing": {
       "video": ["plush-parade-themes", "plush-parade-key-art"],
@@ -46,5 +46,5 @@
       "mail": ["newsletter-banner"]
     }
   },
-  "showWhole": ["thesis-model", "cravemate-match"]
+  "showWhole": ["thesis-model"]
 }

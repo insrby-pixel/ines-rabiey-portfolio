@@ -39,10 +39,15 @@
 /work/fire-keeper/          /#games/fire-keeper           301
 /work/fire-keeper/fr        /fr/#games/fire-keeper        301
 /work/fire-keeper/fr/       /fr/#games/fire-keeper        301
-/work/cravemate             /#ux/cravemate                301
-/work/cravemate/            /#ux/cravemate                301
-/work/cravemate/fr          /fr/#ux/cravemate             301
-/work/cravemate/fr/         /fr/#ux/cravemate             301
+# Stemwise took the place of CraveMate (Dec 2026).
+/work/stemwise              /#ux/stemwise                 301
+/work/stemwise/             /#ux/stemwise                 301
+/work/stemwise/fr           /fr/#ux/stemwise              301
+/work/stemwise/fr/          /fr/#ux/stemwise              301
+/work/cravemate             /#ux/stemwise                 301
+/work/cravemate/            /#ux/stemwise                 301
+/work/cravemate/fr          /fr/#ux/stemwise              301
+/work/cravemate/fr/         /fr/#ux/stemwise              301
 
 # The old icon and share picture.
 /favicon.ico                /assets/logos/icon-32.png     301

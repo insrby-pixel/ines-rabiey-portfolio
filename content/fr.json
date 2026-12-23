@@ -495,6 +495,60 @@
         }
       },
       {
+        "slug": "stemwise",
+        "name": "Stemwise",
+        "headline": "Un bouquet sans fleurs toxiques pour les chats",
+        "challenge": "Pour offrir des fleurs à quelqu’un qui a des chats, il faut vérifier chaque fleur, sans voir le bouquet avant de commander.",
+        "whatIDid": "J’ai conçu un outil que les fleuristes pourraient ajouter à leur site : bouquet en 3D, fleurs toxiques masquées et prix toujours visible.",
+        "result": {
+          "value": "Concept",
+          "label": "pas encore testé"
+        },
+        "caseStudy": {
+          "title": "Un bouquet sans fleurs toxiques pour les chats, à voir avant d’acheter",
+          "role": "Conceptrice UX et produit",
+          "team": "En solo",
+          "where": "Concept personnel",
+          "platform": "Web | 2026",
+          "problem": "Mes amis habitent à 5 heures de route et m’envoient des fleurs, mais j’ai des chats. Ils doivent vérifier chaque fleur, et ne voient pas le bouquet avant de commander.",
+          "goal": "Permettre à tout le monde de composer un bouquet adapté à une maison avec des chats, et de le voir avant de l’acheter.",
+          "steps": [
+            {
+              "title": "Recherche",
+              "text": "Essai de 2 outils en ligne. Aucun ne montrait le bouquet entier pendant sa création, et je n’y ai vu aucune information sur les chats."
+            },
+            {
+              "title": "Sécurité par défaut",
+              "text": "Les fleurs que l’ASPCA classe comme toxiques pour les chats sont masquées dès le départ. Un clic suffit pour les afficher."
+            },
+            {
+              "title": "Tout voir en direct",
+              "text": "Chaque fleur arrive aussitôt dans le bouquet en 3D, avec le prix à côté. On fixe un budget, et le bouquet peut se compléter tout seul."
+            },
+            {
+              "title": "Petits détails",
+              "text": "Il a fallu 4 essais pour « Start over » : le papier ne bouge plus, seules les fleurs s’effacent. J’ai aussi peint les textures du tournesol."
+            }
+          ],
+          "outcome": "Une démo 3D fonctionnelle, de la première fleur au panier. C’est un concept, pas encore testé auprès d’utilisateurs.",
+          "numbers": [
+            {
+              "value": "Concept",
+              "label": "avec une démo 3D fonctionnelle"
+            }
+          ],
+          "skills": [
+            "Design de produit",
+            "Parcours utilisateurs",
+            "Design d’interface",
+            "Analyse de la concurrence",
+            "Textures 3D",
+            "Figma"
+          ],
+          "links": []
+        }
+      },
+      {
         "slug": "plush-parade",
         "name": "Plush Parade",
         "headline": "Un jeu cozy auquel on joue des heures",
@@ -604,53 +658,6 @@
               "url": "https://store.steampowered.com/app/1712270/Lucky_Me/"
             }
           ]
-        }
-      },
-      {
-        "slug": "cravemate",
-        "name": "CraveMate",
-        "headline": "En finir avec « On mange où? »",
-        "challenge": "Les groupes restent bloqués quand chacun a ses envies et ses restrictions alimentaires.",
-        "whatIDid": "J’ai conçu des étiquettes de préférences, des invitations par lien et un matching de groupe en temps réel.",
-        "result": {
-          "value": "Concept",
-          "label": "pas encore testé"
-        },
-        "caseStudy": {
-          "title": "En finir avec le débat « On mange où? »",
-          "role": "Conceptrice UX et UI",
-          "team": "En solo",
-          "where": "Concept personnel",
-          "platform": "Figma",
-          "problem": "L’idée vient de ma propre difficulté à trouver quelque chose qui plaît à tout un groupe d’amis. Les applications de recommandation sont pensées pour une seule personne.",
-          "goal": "Concevoir le chemin le plus court entre « On mange quoi? » et « On y va! ».",
-          "steps": [
-            {
-              "title": "Préférences",
-              "text": "Des étiquettes rapides : envies, régime, distance, à pied ou en livraison."
-            },
-            {
-              "title": "Invitation",
-              "text": "Les amis rejoignent le groupe avec un lien partagé."
-            },
-            {
-              "title": "Matching",
-              "text": "Comparaison des envies de chacun, puis un restaurant à proximité ou une liste de choix, sur place ou à emporter."
-            },
-            {
-              "title": "Saisie",
-              "text": "Une saisie façon chat, avec des filtres pour les régimes particuliers."
-            }
-          ],
-          "outcome": "Un concept, pas encore testé auprès d’utilisateurs.",
-          "numbers": [
-            {
-              "value": "Concept",
-              "label": "conçu dans Figma"
-            }
-          ],
-          "skills": ["Design de produit", "Parcours utilisateurs", "Design d’interface", "Application mobile", "Figma"],
-          "links": []
         }
       }
     ],
