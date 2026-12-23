@@ -444,6 +444,22 @@ world.addEventListener("click", (event) => {
 });
 zoom.addEventListener("click", () => zoom.close());
 
+// "Watch the demo" plays a video over the page. The file only loads when someone asks for it.
+const film = $("film");
+const player = film.querySelector("video");
+world.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-film]");
+  if (!button) return;
+  player.poster = button.dataset.still;
+  player.src = button.dataset.film;
+  film.showModal();
+  player.play().catch(() => {}); // some browsers wait for a click on play, and the controls are there for that
+});
+film.addEventListener("click", (event) => {
+  if (event.target !== player) film.close(); // the cross, or anywhere around the video
+});
+film.addEventListener("close", () => player.pause());
+
 // Scrolling up past the top of a case study closes it. It takes a real pull, not a nudge.
 let pulled = 0;
 world.addEventListener(
@@ -543,7 +559,7 @@ for (const spot of spots) {
 $("wback").addEventListener("click", leave);
 $("back").addEventListener("click", () => hidePanel());
 addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || zoom.open) return;
+  if (event.key !== "Escape" || zoom.open || film.open) return;
   if (openedCase) closeCase();
   else if (panelOpen) hidePanel();
   else leave();

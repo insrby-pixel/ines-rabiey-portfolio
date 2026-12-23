@@ -22,6 +22,7 @@ const ALT = {
 };
 const ENLARGE = { en: "Enlarge the picture", fr: "Agrandir l’image" };
 const CLOSE = { en: "Close the picture", fr: "Fermer l’image" };
+const CLOSE_FILM = { en: "Close the video", fr: "Fermer la vidéo" };
 const SOURCE = { en: ["Code", "Source code of this site, on GitHub"], fr: ["Code", "Code source de ce site, sur GitHub"] };
 // On the live site the form sends the request itself, so the button and the note say something else.
 const LIVE_FORM = {
@@ -141,7 +142,7 @@ function caseStudy(c, track, project, i, pictures, assets) {
 <section class="why"><h3>${t(ui.problem)}</h3><p>${t(s.problem)}</p><h3>${t(ui.goal)}</h3><p>${t(s.goal)}</p></section>
 <section class="did"><h3>${t(ui.did)}</h3><ol>${s.steps.map((step) => `<li><h4>${t(step.title)}</h4><p>${t(step.text)}</p></li>`).join("")}</ol></section>
 <section class="res"><h3>${t(ui.outcome)}</h3><p>${t(s.outcome)}</p></section>
-<footer><ul class="chips" aria-label="${t(ui.skills)}">${s.skills.map((skill) => `<li>${t(skill)}</li>`).join("")}</ul>${s.links.map((link) => `<a class="pill" href="${link.url}" ${NEW_TAB}>${t(link.text)} <span aria-hidden="true">↗</span></a>`).join("")}</footer>
+<footer><ul class="chips" aria-label="${t(ui.skills)}">${s.skills.map((skill) => `<li>${t(skill)}</li>`).join("")}</ul>${s.film ? `<button class="pill film" type="button" data-film="${assets}video/${s.film.file}.mp4" data-still="${assets}images/${s.film.file}.webp"><span aria-hidden="true">▶</span> ${t(s.film.text)}</button>` : ""}${s.links.map((link) => `<a class="pill" href="${link.url}" ${NEW_TAB}>${t(link.text)} <span aria-hidden="true">↗</span></a>`).join("")}</footer>
 </div></article>`;
 }
 
@@ -277,6 +278,7 @@ ${freelanceBook(c, lang, live)}
 <div id="cbar" hidden><button type="button" data-c="-1">← <span>${t(ui.prev)}</span></button><button type="button" id="cback">↑ ${t(ui.close)}</button><button type="button" data-c="1"><span>${t(ui.next)}</span> →</button></div>
 </div>
 <dialog id="zoom"><button type="button" aria-label="${t(CLOSE[lang])}"><img alt=""></button></dialog>
+<dialog id="film"><button type="button" aria-label="${t(CLOSE_FILM[lang])}">×</button><video controls playsinline preload="none"></video></dialog>
 <div id="toast" role="status"></div>
 
 <script type="application/json" id="content">${JSON.stringify(scriptContent(c, lang, pictures, paths)).replace(/</g, "\\u003c")}</script>

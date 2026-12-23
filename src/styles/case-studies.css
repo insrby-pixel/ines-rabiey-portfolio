@@ -286,6 +286,43 @@
   background: none;
   cursor: zoom-out;
 }
+#film {
+  width: min(94vw, 1280px, 150svh);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #ece9df;
+  overflow: hidden;
+}
+#film::backdrop {
+  background: #1c140cd9;
+}
+#film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+#film button {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #1c140cb3;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+}
+/* The one thing to click in a case study that has a video, so it stands out from the skills. */
+.cin .pill.film {
+  border-color: transparent;
+  background: #ffd27a;
+  color: #2b2a1f;
+  font-weight: 600;
+}
 #zoom img {
   display: block;
   width: auto;

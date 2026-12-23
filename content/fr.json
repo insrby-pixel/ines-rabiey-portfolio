@@ -546,7 +546,11 @@
             "Substance Painter",
             "Blender"
           ],
-          "links": []
+          "links": [],
+          "film": {
+            "text": "Voir la démo",
+            "file": "stemwise-reel"
+          }
         },
         "challengeLabel": "Le problème"
       },

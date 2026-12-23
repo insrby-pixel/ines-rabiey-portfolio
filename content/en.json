@@ -538,7 +538,11 @@
             }
           ],
           "skills": ["Product design", "User flows", "UI design", "Competitor review", "Figma", "Substance Painter", "Blender"],
-          "links": []
+          "links": [],
+          "film": {
+            "text": "Watch the demo",
+            "file": "stemwise-reel"
+          }
         },
         "challengeLabel": "The problem"
       },
